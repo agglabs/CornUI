@@ -1,0 +1,66 @@
+{
+	"name": "cornui",
+	"version": "0.1.0",
+	"description": "React UI library built with Tailwind CSS 4",
+	"type": "module",
+	"main": "./dist/cornui.cjs",
+	"module": "./dist/cornui.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/cornui.js",
+			"require": "./dist/cornui.cjs"
+		},
+		"./styles.css": "./dist/cornui.css",
+		"./theme.css": "./dist/theme.css",
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"dist"
+	],
+	"sideEffects": [
+		"*.css"
+	],
+	"scripts": {
+		"dev": "vite",
+		"build": "tsc --noEmit && vite build",
+		"build:watch": "vite build --watch",
+		"typecheck": "tsc --noEmit",
+		"prepare": "npm run build"
+	},
+	"keywords": [
+		"react",
+		"ui",
+		"tailwindcss",
+		"components"
+	],
+	"license": "UNLICENSED",
+	"peerDependencies": {
+		"react": ">=18",
+		"react-dom": ">=18"
+	},
+	"devDependencies": {
+		"@tailwindcss/vite": "^4.3.5",
+		"@types/react": "^19.3.4",
+		"@types/react-dom": "^19.3.0",
+		"@vitejs/plugin-react": "^6.3.1",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"tailwindcss": "^4.3.5",
+		"typescript": "^6.0.3",
+		"vite": "^8.4.5",
+		"vite-plugin-dts": "^5.1.2"
+	},
+	"dependencies": {
+		"class-variance-authority": "^0.7.1",
+		"clsx": "^2.1.1",
+		"tailwind-merge": "^3.7.3"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/agglabs/CornUI.git"
+	},
+	"homepage": "https://github.com/agglabs/CornUI#readme",
+	"bugs": "https://github.com/agglabs/CornUI/issues"
+}

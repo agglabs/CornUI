@@ -1,0 +1,391 @@
+import { useMemo, useState, type ReactNode } from "react";
+import { cn } from "../../lib/cn";
+import { Checkbox } from "../Checkbox";
+import { Pagination } from "../Pagination";
+import { Skeleton } from "../Skeleton";
+
+type SortValue = string | number | Date | boolean | null | undefined;
+
+export interface TableColumn<T> {
+	/** Klucz pola w wierszu albo dowolna nazwa, gdy kolumna ma własne `cell`. */
+	key: string;
+	header: ReactNode;
+	/** Własna treść komórki. Domyślnie wartość pola `key`. */
+	cell?: (row: T) => ReactNode;
+	/** Kliknięcie w nagłówek sortuje: rosnąco, malejąco, bez sortowania. */
+	sortable?: boolean;
+	/** Wartość do sortowania, gdy inna niż pole `key`. */
+	sortValue?: (row: T) => SortValue;
+	/** `right` pasuje do liczb. */
+	align?: "left" | "center" | "right";
+	/** Klasy dla nagłówka i komórek kolumny, np. szerokość. */
+	className?: string;
+}
+
+export interface TableSort {
+	key: string;
+	direction: "asc" | "desc";
+}
+
+export interface TableProps<T> {
+	columns: TableColumn<T>[];
+	data: T[];
+	/** Stałe id wiersza. Potrzebne do zaznaczania i Reacta. */
+	getRowId: (row: T) => string;
+	/** Nazwa tabeli dla czytnika ekranu. */
+	"aria-label": string;
+	/** Sortowanie na start. */
+	defaultSort?: TableSort;
+	/** Liczba wierszy na stronie. Bez niej widać wszystkie. */
+	pageSize?: number;
+	/** Id zaznaczonych wierszy. Podanie włącza kolumnę z checkboxami. */
+	selectedIds?: string[];
+	onSelectionChange?: (ids: string[]) => void;
+	/** Nazwa wiersza przy checkboxie. Domyślnie wartość pierwszej kolumny. */
+	getRowLabel?: (row: T) => string;
+	/** Pokazuje szare wiersze zamiast danych. */
+	loading?: boolean;
+	/** Treść, gdy nie ma danych. */
+	emptyMessage?: ReactNode;
+	size?: "sm" | "md" | "lg";
+	className?: string;
+}
+
+const cellSizes = {
+	sm: "h-10 px-4 text-xs",
+	md: "h-14 px-5 text-sm",
+	lg: "h-16 px-6 text-base",
+} as const;
+
+const alignText = {
+	left: "text-left",
+	center: "text-center",
+	right: "text-right tabular-nums",
+} as const;
+
+const field = (row: unknown, key: string) =>
+	(row as Record<string, unknown>)[key];
+
+function compare(a: SortValue, b: SortValue): number {
+	if (typeof a === "string" && typeof b === "string")
+		return a.localeCompare(b, undefined, { numeric: true });
+	return Number(a) - Number(b);
+}
+
+function SortIcon({ direction }: { direction?: "asc" | "desc" }) {
+	return (
+		<svg
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth={2.5}
+			strokeLinecap="round"
+			strokeLinejoin="round"
+			aria-hidden="true"
+			className="size-3.5 shrink-0"
+		>
+			<path
+				d="m7 9 5-5 5 5"
+				opacity={direction === "asc" ? 1 : direction ? 0.25 : 0.5}
+			/>
+			<path
+				d="m7 15 5 5 5-5"
+				opacity={direction === "desc" ? 1 : direction ? 0.25 : 0.5}
+			/>
+		</svg>
+	);
+}
+
+/**
+ * Tabela danych z sortowaniem, zaznaczaniem i stronami. Sortuje i dzieli na strony
+ * w przeglądarce, więc `data` to wszystkie wiersze. Na wąskim ekranie przewija się w bok.
+ */
+export function Table<T>({
+	columns,
+	data,
+	getRowId,
+	"aria-label": ariaLabel,
+	defaultSort,
+	pageSize,
+	selectedIds,
+	onSelectionChange,
+	getRowLabel,
+	loading = false,
+	emptyMessage = "No results",
+	size = "md",
+	className,
+}: TableProps<T>) {
+	const [sort, setSort] = useState<TableSort | undefined>(defaultSort);
+	const [requestedPage, setPage] = useState(1);
+
+	const sorted = useMemo(() => {
+		const column = columns.find((c) => c.key === sort?.key);
+		if (!sort || !column) return data;
+		const valueOf = (row: T) =>
+			column.sortValue
+				? column.sortValue(row)
+				: (field(row, column.key) as SortValue);
+		const sign = sort.direction === "asc" ? 1 : -1;
+		return [...data].sort((rowA, rowB) => {
+			const a = valueOf(rowA);
+			const b = valueOf(rowB);
+			// Puste wartości zawsze na końcu, niezależnie od kierunku.
+			if (a == null || b == null)
+				return Number(a == null) - Number(b == null);
+			return sign * compare(a, b);
+		});
+	}, [data, columns, sort]);
+
+	const pageCount = pageSize
+		? Math.max(1, Math.ceil(sorted.length / pageSize))
+		: 1;
+	// Po odfiltrowaniu danych obecna strona może już nie istnieć.
+	const page = Math.min(requestedPage, pageCount);
+	const start = pageSize ? (page - 1) * pageSize : 0;
+	const rows = pageSize ? sorted.slice(start, start + pageSize) : sorted;
+
+	const toggleSort = (key: string) => {
+		setPage(1);
+		setSort((prev) => {
+			if (prev?.key !== key) return { key, direction: "asc" };
+			return prev.direction === "asc"
+				? { key, direction: "desc" }
+				: undefined;
+		});
+	};
+
+	const selectable = selectedIds !== undefined;
+	const selected = new Set(selectedIds);
+	const pageIds = rows.map(getRowId);
+	const selectedOnPage = pageIds.filter((id) => selected.has(id)).length;
+	const allOnPage = rows.length > 0 && selectedOnPage === rows.length;
+
+	const setSelected = (ids: string[], on: boolean) => {
+		const next = new Set(selected);
+		for (const id of ids) {
+			if (on) next.add(id);
+			else next.delete(id);
+		}
+		onSelectionChange?.([...next]);
+	};
+
+	const rowLabel = (row: T) =>
+		getRowLabel?.(row) ?? String(field(row, columns[0]?.key ?? "") ?? "");
+
+	const cellClass = cellSizes[size];
+	const checkClass = cn(cellClass, "w-px pr-0");
+	const showFooter =
+		!loading && data.length > 0 && (pageSize !== undefined || selectable);
+
+	return (
+		<div
+			className={cn(
+				"w-full overflow-hidden rounded-panel border border-border bg-surface text-foreground",
+				className,
+			)}
+		>
+			<div className="relative overflow-x-auto">
+				<table
+					aria-label={ariaLabel}
+					aria-busy={loading || undefined}
+					className="w-full border-collapse"
+				>
+					<thead>
+						<tr className="border-b border-border">
+							{selectable && (
+								<th scope="col" className={checkClass}>
+									<Checkbox
+										size="sm"
+										aria-label="Select all rows on this page"
+										className="align-middle"
+										checked={allOnPage}
+										indeterminate={
+											selectedOnPage > 0 && !allOnPage
+										}
+										disabled={loading || rows.length === 0}
+										onChange={() =>
+											setSelected(pageIds, !allOnPage)
+										}
+									/>
+								</th>
+							)}
+							{columns.map((column) => {
+								const direction =
+									sort?.key === column.key
+										? sort.direction
+										: undefined;
+								return (
+									<th
+										key={column.key}
+										scope="col"
+										aria-sort={
+											direction &&
+											(direction === "asc"
+												? "ascending"
+												: "descending")
+										}
+										className={cn(
+											cellClass,
+											"h-11 whitespace-nowrap text-xs font-medium text-muted-foreground",
+											alignText[column.align ?? "left"],
+											column.className,
+										)}
+									>
+										{column.sortable ? (
+											<button
+												type="button"
+												onClick={() =>
+													toggleSort(column.key)
+												}
+												className={cn(
+													"-mx-2 inline-flex cursor-pointer items-center gap-1.5 rounded-control px-2 py-1 transition-colors hover:text-foreground",
+													"focus-visible:outline-2 focus-visible:outline-primary",
+													direction &&
+														"text-foreground",
+												)}
+											>
+												{column.header}
+												<SortIcon
+													direction={direction}
+												/>
+											</button>
+										) : (
+											column.header
+										)}
+									</th>
+								);
+							})}
+						</tr>
+					</thead>
+					<tbody className="[&>tr:last-child]:border-b-0">
+						{loading &&
+							Array.from(
+								{ length: Math.min(pageSize ?? 5, 10) },
+								(_, i) => (
+									<tr
+										key={i}
+										className="border-b border-border"
+									>
+										{selectable && (
+											<td className={checkClass}>
+												<Skeleton className="size-4 rounded-md" />
+											</td>
+										)}
+										{columns.map((column) => (
+											<td
+												key={column.key}
+												className={cn(
+													cellClass,
+													column.className,
+												)}
+											>
+												<Skeleton
+													className={cn(
+														"h-3 w-2/3 min-w-12",
+														column.align ===
+															"right" &&
+															"ml-auto",
+														column.align ===
+															"center" &&
+															"mx-auto",
+													)}
+												/>
+											</td>
+										))}
+									</tr>
+								),
+							)}
+						{!loading && rows.length === 0 && (
+							<tr>
+								<td
+									colSpan={
+										columns.length + (selectable ? 1 : 0)
+									}
+									className="h-40 px-5 text-center text-sm text-muted-foreground"
+								>
+									{emptyMessage}
+								</td>
+							</tr>
+						)}
+						{!loading &&
+							rows.map((row) => {
+								const id = getRowId(row);
+								const isSelected = selected.has(id);
+								return (
+									<tr
+										key={id}
+										className={cn(
+											"border-b border-border transition-colors hover:bg-foreground/[0.03]",
+											isSelected &&
+												"bg-foreground/[0.06] hover:bg-foreground/[0.08]",
+										)}
+									>
+										{selectable && (
+											<td className={checkClass}>
+												<Checkbox
+													size="sm"
+													aria-label={`Select ${rowLabel(row)}`}
+													className="align-middle"
+													checked={isSelected}
+													onChange={() =>
+														setSelected(
+															[id],
+															!isSelected,
+														)
+													}
+												/>
+											</td>
+										)}
+										{columns.map((column) => (
+											<td
+												key={column.key}
+												className={cn(
+													cellClass,
+													"whitespace-nowrap",
+													alignText[
+														column.align ?? "left"
+													],
+													column.className,
+												)}
+											>
+												{column.cell
+													? column.cell(row)
+													: String(
+															field(
+																row,
+																column.key,
+															) ?? "—",
+														)}
+											</td>
+										))}
+									</tr>
+								);
+							})}
+					</tbody>
+				</table>
+			</div>
+			{showFooter && (
+				<div className="flex min-h-14 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border px-5 py-2.5">
+					<p
+						aria-live="polite"
+						className="text-sm tabular-nums text-muted-foreground"
+					>
+						{selectable && selected.size > 0
+							? `${selected.size} selected`
+							: `${start + 1}–${start + rows.length} of ${sorted.length}`}
+					</p>
+					{pageCount > 1 && (
+						<Pagination
+							size="sm"
+							aria-label={`${ariaLabel} pages`}
+							page={page}
+							pageCount={pageCount}
+							onPageChange={setPage}
+							className="-mr-2"
+						/>
+					)}
+				</div>
+			)}
+		</div>
+	);
+}

@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@import "../theme.css";
+
+/* Style tylko dla showcase. Nie trafiają do biblioteki. */
+
+/* Poświata jak wschód słońca za krawędzią planety. */
+.showcase-hero {
+	background:
+		radial-gradient(
+			60% 90% at 85% 115%,
+			rgb(255 255 255 / 0.2),
+			transparent 70%
+		),
+		var(--color-background);
+}

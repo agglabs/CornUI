@@ -1,0 +1,3520 @@
+import { useState, type MouseEvent, type ReactNode } from "react";
+import { Button, type ButtonProps } from "../components/Button";
+import { Badge, type BadgeProps } from "../components/Badge";
+import { Alert, type AlertProps } from "../components/Alert";
+import { Tooltip } from "../components/Tooltip";
+import { Skeleton } from "../components/Skeleton";
+import { Progress } from "../components/Progress";
+import { Separator } from "../components/Separator";
+import { DropdownMenu } from "../components/DropdownMenu";
+import { Avatar, AvatarGroup } from "../components/Avatar";
+import { Select } from "../components/Select";
+import { Input } from "../components/Input";
+import { Tabs } from "../components/Tabs";
+import { Combobox } from "../components/Combobox";
+import { Navbar } from "../components/Navbar";
+import { AppShell } from "../components/AppShell";
+import {
+	Sidebar,
+	type SidebarItem,
+	type SidebarSection,
+} from "../components/Sidebar";
+import { Footer } from "../components/Footer";
+import {
+	ChartDemo,
+	DashboardSummary,
+	EmptyStateDemo,
+	FileUploadDemo,
+	StatDemo,
+} from "./dashboardDemos";
+import {
+	AccordionDemo,
+	NotificationsPopover,
+	PopoverDemo,
+	StepperDemo,
+	TimelineDemo,
+} from "./processDemos";
+import {
+	Sheet,
+	SheetHeader,
+	SheetTitle,
+	SheetDescription,
+	SheetBody,
+	SheetFooter,
+	SheetClose,
+} from "../components/Sheet";
+import { Slider, RangeSlider } from "../components/Slider";
+import {
+	DatePicker,
+	DateRangePicker,
+	type DateRange,
+} from "../components/DatePicker";
+import { Toaster, toast } from "../components/Toast";
+import { Pagination } from "../components/Pagination";
+import { Table, type TableColumn } from "../components/Table";
+import { Textarea } from "../components/Textarea";
+import { Checkbox } from "../components/Checkbox";
+import { RadioGroup } from "../components/Radio";
+import { Switch } from "../components/Switch";
+import {
+	Dialog,
+	DialogHeader,
+	DialogTitle,
+	DialogDescription,
+	DialogFooter,
+	DialogClose,
+} from "../components/Dialog";
+import {
+	Card,
+	CardHeader,
+	CardTitle,
+	CardDescription,
+	CardContent,
+	CardFooter,
+} from "../components/Card";
+import pkg from "../../package.json";
+import { cn } from "../lib/cn";
+
+/* ---------- Registry: every component and every version of it ---------- */
+
+type Variant = NonNullable<ButtonProps["variant"]>;
+type Size = NonNullable<ButtonProps["size"]>;
+
+const buttonVariants: Variant[] = [
+	"primary",
+	"secondary",
+	"outline",
+	"ghost",
+	"destructive",
+];
+const buttonSizes: Size[] = ["sm", "md", "lg"];
+
+interface ComponentEntry {
+	id: string;
+	name: string;
+	description: string;
+	render: () => ReactNode;
+}
+
+function ButtonMatrix() {
+	return (
+		<div className="overflow-x-auto">
+			<table className="w-full border-separate border-spacing-y-3 text-left text-sm">
+				<thead>
+					<tr className="text-muted-foreground">
+						<th className="pr-4 font-medium">variant \ size</th>
+						{buttonSizes.map((size) => (
+							<th key={size} className="font-medium">
+								{size}
+							</th>
+						))}
+						<th className="font-medium">disabled</th>
+						<th className="font-medium">focus (preview)</th>
+					</tr>
+				</thead>
+				<tbody>
+					{buttonVariants.map((variant) => (
+						<tr key={variant}>
+							<th className="pr-4 font-mono font-normal text-muted-foreground">
+								{variant}
+							</th>
+							{buttonSizes.map((size) => (
+								<td key={size}>
+									<Button variant={variant} size={size}>
+										Button
+									</Button>
+								</td>
+							))}
+							<td>
+								<Button variant={variant} disabled>
+									Button
+								</Button>
+							</td>
+							<td>
+								{/* Static preview of the focus-visible outline (color from the primary token). */}
+								<Button
+									variant={variant}
+									className={cn(
+										"outline-2 outline-offset-2 outline-primary",
+										variant === "outline" &&
+											"border-primary",
+									)}
+								>
+									Button
+								</Button>
+							</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
+	);
+}
+
+function PlusIcon() {
+	return (
+		<svg
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="2"
+			strokeLinecap="round"
+			strokeLinejoin="round"
+		>
+			<path d="M12 5v14M5 12h14" />
+		</svg>
+	);
+}
+
+function ArrowRightIcon() {
+	return (
+		<svg
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="2"
+			strokeLinecap="round"
+			strokeLinejoin="round"
+		>
+			<path d="M5 12h14M13 6l6 6-6 6" />
+		</svg>
+	);
+}
+
+function ButtonIconMatrix() {
+	return (
+		<div className="mt-10 overflow-x-auto">
+			<h3 className="mb-2 text-base font-medium">Icons and loading</h3>
+			<table className="w-full border-separate border-spacing-y-3 text-left text-sm">
+				<thead>
+					<tr className="text-muted-foreground">
+						<th className="pr-4 font-medium">variant</th>
+						<th className="font-medium">leftIcon</th>
+						<th className="font-medium">rightIcon</th>
+						<th className="font-medium">loading</th>
+						<th className="font-medium">icon only (size="icon")</th>
+					</tr>
+				</thead>
+				<tbody>
+					{buttonVariants.map((variant) => (
+						<tr key={variant}>
+							<th className="pr-4 font-mono font-normal text-muted-foreground">
+								{variant}
+							</th>
+							<td>
+								<Button
+									variant={variant}
+									leftIcon={<PlusIcon />}
+								>
+									Add
+								</Button>
+							</td>
+							<td>
+								<Button
+									variant={variant}
+									rightIcon={<ArrowRightIcon />}
+								>
+									Next
+								</Button>
+							</td>
+							<td>
+								<Button variant={variant} loading>
+									Saving
+								</Button>
+							</td>
+							<td>
+								<Button
+									variant={variant}
+									size="icon"
+									aria-label="Add"
+								>
+									<PlusIcon />
+								</Button>
+							</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
+	);
+}
+
+type BadgeVariant = NonNullable<BadgeProps["variant"]>;
+type BadgeIconName = NonNullable<BadgeProps["icon"]>;
+type BadgeSize = NonNullable<BadgeProps["size"]>;
+
+const badgeVariantsList: BadgeVariant[] = [
+	"primary",
+	"secondary",
+	"ghost",
+	"destructive",
+];
+const badgeIcons: BadgeIconName[] = [
+	"info",
+	"success",
+	"warning",
+	"error",
+	"loading",
+];
+const badgeIconLabels: Record<BadgeIconName, string> = {
+	info: "Info",
+	success: "Success",
+	warning: "Warning",
+	error: "Error",
+	loading: "Loading",
+};
+const badgeSizes: BadgeSize[] = ["sm", "md", "lg"];
+
+function BadgeMatrix() {
+	return (
+		<div className="overflow-x-auto">
+			<table className="w-full border-separate border-spacing-y-3 text-left text-sm">
+				<thead>
+					<tr className="text-muted-foreground">
+						<th className="pr-4 font-medium">variant \ icon</th>
+						<th className="font-medium">no icon</th>
+						{badgeIcons.map((icon) => (
+							<th key={icon} className="font-mono font-normal">
+								{icon}
+							</th>
+						))}
+					</tr>
+				</thead>
+				<tbody>
+					{badgeVariantsList.map((variant) => (
+						<tr key={variant}>
+							<th className="pr-4 font-mono font-normal text-muted-foreground">
+								{variant}
+							</th>
+							<td>
+								<Badge variant={variant}>New</Badge>
+							</td>
+							{badgeIcons.map((icon) => (
+								<td key={icon}>
+									<Badge variant={variant} icon={icon}>
+										{badgeIconLabels[icon]}
+									</Badge>
+								</td>
+							))}
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
+	);
+}
+
+function BadgeSizeMatrix() {
+	return (
+		<div className="mt-10 overflow-x-auto">
+			<h3 className="mb-2 text-base font-medium">
+				Sizes and icon position
+			</h3>
+			<table className="w-full border-separate border-spacing-y-3 text-left text-sm">
+				<thead>
+					<tr className="text-muted-foreground">
+						<th className="pr-4 font-medium">size</th>
+						<th className="font-medium">icon left</th>
+						<th className="font-medium">icon right</th>
+						<th className="font-medium">loading</th>
+					</tr>
+				</thead>
+				<tbody>
+					{badgeSizes.map((size) => (
+						<tr key={size}>
+							<th className="pr-4 font-mono font-normal text-muted-foreground">
+								{size}
+							</th>
+							<td>
+								<Badge size={size} icon="success">
+									Done
+								</Badge>
+							</td>
+							<td>
+								<Badge
+									size={size}
+									icon="warning"
+									iconPosition="right"
+								>
+									Warning
+								</Badge>
+							</td>
+							<td>
+								<Badge size={size} icon="loading">
+									Loading
+								</Badge>
+							</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
+	);
+}
+
+function BadgeInteractive() {
+	const [lastAction, setLastAction] = useState<string | null>(null);
+	return (
+		<div className="mt-10">
+			<h3 className="mb-2 text-base font-medium">Clickable badges</h3>
+			<div className="flex flex-wrap items-center gap-3">
+				<Badge
+					variant="ghost"
+					icon="info"
+					onClick={() => setLastAction("clicked Info")}
+				>
+					Click me
+				</Badge>
+				<Badge
+					variant="destructive"
+					icon="error"
+					iconPosition="right"
+					onClick={() => setLastAction("reported error")}
+				>
+					Report error
+				</Badge>
+				<Badge variant="secondary" icon="success" href="#button">
+					Go to buttons
+				</Badge>
+			</div>
+			<p className="mt-4 text-sm text-muted-foreground">
+				Last click:{" "}
+				<span className="font-mono">{lastAction ?? "—"}</span>
+			</p>
+		</div>
+	);
+}
+
+type AlertVariant = NonNullable<AlertProps["variant"]>;
+const alertVariantsList: AlertVariant[] = [
+	"primary",
+	"secondary",
+	"destructive",
+];
+const alertIcons: Exclude<NonNullable<AlertProps["icon"]>, never>[] = [
+	"info",
+	"success",
+	"warning",
+	"error",
+];
+
+function AlertMatrix() {
+	return (
+		<div className="overflow-x-auto">
+			<table className="w-full border-separate border-spacing-y-3 text-left text-sm">
+				<thead>
+					<tr className="text-muted-foreground">
+						<th className="pr-4 font-medium">variant</th>
+						<th className="font-medium">no icon</th>
+						{alertIcons.map((icon) => (
+							<th key={icon} className="font-mono font-normal">
+								{icon}
+							</th>
+						))}
+						<th className="font-medium">loading</th>
+					</tr>
+				</thead>
+				<tbody>
+					{alertVariantsList.map((variant) => (
+						<tr key={variant} className="align-top">
+							<th className="pr-4 font-mono font-normal text-muted-foreground">
+								{variant}
+							</th>
+							<td className="w-44 pr-3">
+								<Alert variant={variant}>
+									Message without icon
+								</Alert>
+							</td>
+							{alertIcons.map((icon) => (
+								<td key={icon} className="w-44 pr-3">
+									<Alert variant={variant} icon={icon}>
+										Message content
+									</Alert>
+								</td>
+							))}
+							<td className="w-44">
+								<Alert variant={variant} loading>
+									Saving changes
+								</Alert>
+							</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
+	);
+}
+
+function ToastDemo() {
+	const save = () => {
+		const id = toast.loading("Saving changes");
+		window.setTimeout(() => toast.success("Changes saved", { id }), 1800);
+	};
+	return (
+		<div className="space-y-8">
+			<div>
+				<h3 className="mb-4 text-base font-medium">Variants</h3>
+				<div className="flex flex-wrap gap-2">
+					<Button
+						variant="primary"
+						onClick={() =>
+							toast("New message", {
+								variant: "primary",
+								icon: "info",
+							})
+						}
+					>
+						Primary
+					</Button>
+					<Button
+						variant="secondary"
+						onClick={() => toast("Link copied")}
+					>
+						Secondary
+					</Button>
+					<Button
+						variant="destructive"
+						onClick={() => toast.error("Connection lost")}
+					>
+						Destructive
+					</Button>
+				</div>
+			</div>
+			<div>
+				<h3 className="mb-4 text-base font-medium">
+					With a state or an action
+				</h3>
+				<div className="flex flex-wrap gap-2">
+					<Button
+						variant="outline"
+						onClick={() => toast.success("Changes saved")}
+					>
+						Success
+					</Button>
+					<Button
+						variant="outline"
+						onClick={() => toast.warning("Storage almost full")}
+					>
+						Warning
+					</Button>
+					<Button variant="outline" onClick={save}>
+						Loading, then success
+					</Button>
+					<Button
+						variant="outline"
+						onClick={() =>
+							toast("Project archived", {
+								action: {
+									label: "Undo",
+									onClick: () =>
+										toast.success("Project restored"),
+								},
+							})
+						}
+					>
+						With Undo
+					</Button>
+					<Button
+						variant="outline"
+						onClick={() =>
+							toast("Stays until you close it", {
+								duration: Infinity,
+							})
+						}
+					>
+						No time limit
+					</Button>
+					<Button variant="ghost" onClick={() => toast.dismiss()}>
+						Close all
+					</Button>
+				</div>
+			</div>
+		</div>
+	);
+}
+
+const tooltipSides = ["top", "bottom", "left", "right"] as const;
+
+/* No table here, because overflow-x-auto would clip the tooltips. */
+function TooltipDemo() {
+	return (
+		<div className="space-y-12 py-10">
+			<div>
+				<h3 className="mb-6 text-base font-medium">Positions</h3>
+				<div className="flex flex-wrap items-center gap-x-16 gap-y-20 pl-24">
+					{tooltipSides.map((side) => (
+						<Tooltip
+							key={side}
+							side={side}
+							content={`Tooltip: ${side}`}
+						>
+							<Button variant="secondary">{side}</Button>
+						</Tooltip>
+					))}
+				</div>
+			</div>
+			<div>
+				<h3 className="mb-6 text-base font-medium">
+					On different elements
+				</h3>
+				<div className="flex flex-wrap items-center gap-6">
+					<Tooltip content="Add a new item">
+						<Button variant="primary" size="icon" aria-label="Add">
+							<PlusIcon />
+						</Button>
+					</Tooltip>
+					<Tooltip content="Last change: today, 14:20">
+						<Badge variant="ghost" icon="info">
+							Changed
+						</Badge>
+					</Tooltip>
+					<Tooltip content="The text also appears on keyboard focus">
+						<Button variant="outline">Tab and Enter</Button>
+					</Tooltip>
+					<Tooltip
+						content="This action cannot be undone"
+						side="bottom"
+					>
+						<Button variant="destructive">Delete</Button>
+					</Tooltip>
+				</div>
+			</div>
+		</div>
+	);
+}
+
+function SkeletonDemo() {
+	const [loaded, setLoaded] = useState(false);
+	return (
+		<div className="space-y-10">
+			<div className="flex flex-wrap items-center gap-3">
+				<Button onClick={() => setLoaded((value) => !value)}>
+					{loaded ? "Show loading" : "Show content"}
+				</Button>
+			</div>
+
+			<div>
+				<h3 className="mb-4 text-base font-medium">Shapes</h3>
+				<div className="grid max-w-xl gap-4">
+					<Skeleton shape="text" className="w-full" />
+					<Skeleton shape="text" className="w-3/4" />
+					<Skeleton shape="text" className="w-1/2" />
+					<div className="flex items-center gap-4">
+						<Skeleton shape="circle" />
+						<Skeleton shape="rect" className="h-12 flex-1" />
+					</div>
+					<Skeleton shape="rect" />
+				</div>
+			</div>
+
+			<div>
+				<h3 className="mb-4 text-base font-medium">
+					Example: card with content
+				</h3>
+				<div
+					aria-busy={!loaded || undefined}
+					className="max-w-md rounded-xl border border-border p-4"
+				>
+					{loaded ? (
+						<div className="flex items-center gap-4">
+							<div className="flex size-10 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
+								AK
+							</div>
+							<div>
+								<p className="font-semibold">Anna Kowalska</p>
+								<p className="text-sm text-muted-foreground">
+									Designer, today 14:20
+								</p>
+							</div>
+						</div>
+					) : (
+						<>
+							<span className="sr-only">Loading…</span>
+							<div className="flex items-center gap-4">
+								<Skeleton shape="circle" />
+								<div className="grid flex-1 gap-2">
+									<Skeleton shape="text" className="w-2/3" />
+									<Skeleton shape="text" className="w-1/3" />
+								</div>
+							</div>
+						</>
+					)}
+				</div>
+			</div>
+		</div>
+	);
+}
+
+function ProgressDemo() {
+	const [value, setValue] = useState(40);
+	return (
+		<div className="space-y-10">
+			<div className="flex flex-wrap items-center gap-3">
+				<Button
+					variant="outline"
+					size="sm"
+					onClick={() => setValue((v) => Math.max(0, v - 10))}
+				>
+					−10
+				</Button>
+				<Button
+					variant="outline"
+					size="sm"
+					onClick={() => setValue((v) => Math.min(100, v + 10))}
+				>
+					+10
+				</Button>
+				<span className="text-sm text-muted-foreground">
+					Value: {value}%
+				</span>
+			</div>
+
+			<div>
+				<h3 className="mb-4 text-base font-medium">Variants</h3>
+				<div className="grid max-w-xl gap-4">
+					<Progress
+						aria-label="Progress: primary"
+						value={value}
+						variant="primary"
+					/>
+				</div>
+			</div>
+
+			<div>
+				<h3 className="mb-4 text-base font-medium">Sizes</h3>
+				<div className="grid max-w-xl gap-4">
+					<Progress
+						aria-label="Progress: sm"
+						value={value}
+						size="sm"
+					/>
+					<Progress
+						aria-label="Progress: md"
+						value={value}
+						size="md"
+					/>
+					<Progress
+						aria-label="Progress: lg"
+						value={value}
+						size="lg"
+					/>
+				</div>
+			</div>
+
+			<div>
+				<h3 className="mb-4 text-base font-medium">
+					Indeterminate mode
+				</h3>
+				<div className="max-w-xl">
+					<Progress aria-label="Loading data" />
+				</div>
+			</div>
+		</div>
+	);
+}
+
+function SeparatorDemo() {
+	return (
+		<div className="max-w-xl space-y-10">
+			<div>
+				<h3 className="mb-4 text-base font-medium">Horizontal</h3>
+				<p className="text-sm text-muted-foreground">
+					Content above the line.
+				</p>
+				<Separator className="my-4" />
+				<p className="text-sm text-muted-foreground">
+					Content below the line.
+				</p>
+			</div>
+
+			<div>
+				<h3 className="mb-4 text-base font-medium">With text</h3>
+				<Separator>or</Separator>
+			</div>
+
+			<div>
+				<h3 className="mb-4 text-base font-medium">Vertical</h3>
+				<div className="flex h-10 items-stretch gap-4 text-sm">
+					<span>Left</span>
+					<Separator orientation="vertical" />
+					<span>Right</span>
+				</div>
+			</div>
+
+			<div>
+				<h3 className="mb-4 text-base font-medium">
+					Semantic (for screen readers)
+				</h3>
+				<p className="text-sm text-muted-foreground">
+					With <code>decorative=false</code> screen readers announce
+					the section boundary.
+				</p>
+				<Separator decorative={false} className="my-4" />
+			</div>
+		</div>
+	);
+}
+
+const iconProps = {
+	viewBox: "0 0 24 24",
+	fill: "none",
+	stroke: "currentColor",
+	strokeWidth: 2,
+	strokeLinecap: "round" as const,
+	strokeLinejoin: "round" as const,
+	"aria-hidden": true,
+};
+
+const EditIcon = () => (
+	<svg {...iconProps}>
+		<path d="M12 20h9" />
+		<path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+	</svg>
+);
+const CopyIcon = () => (
+	<svg {...iconProps}>
+		<rect x="9" y="9" width="13" height="13" rx="2" />
+		<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+	</svg>
+);
+const ArchiveIcon = () => (
+	<svg {...iconProps}>
+		<rect x="2" y="3" width="20" height="5" rx="1" />
+		<path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" />
+		<path d="M10 12h4" />
+	</svg>
+);
+const TrashIcon = () => (
+	<svg {...iconProps}>
+		<path d="M3 6h18" />
+		<path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+		<path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+	</svg>
+);
+
+function DropdownDemo() {
+	const [last, setLast] = useState<string>("—");
+	const pick = (label: string) => () => setLast(label);
+	return (
+		<div className="space-y-6">
+			<div className="flex flex-wrap items-start gap-8">
+				<DropdownMenu
+					align="start"
+					trigger={<Button variant="outline">Actions</Button>}
+					items={[
+						{
+							label: "Edit",
+							icon: <EditIcon />,
+							onSelect: pick("Edit"),
+						},
+						{
+							label: "Duplicate",
+							icon: <CopyIcon />,
+							onSelect: pick("Duplicate"),
+						},
+						{
+							label: "Archive",
+							icon: <ArchiveIcon />,
+							onSelect: pick("Archive"),
+							disabled: true,
+						},
+						{
+							label: "Delete",
+							icon: <TrashIcon />,
+							onSelect: pick("Delete"),
+							variant: "destructive",
+						},
+					]}
+				/>
+				<DropdownMenu
+					align="end"
+					trigger={<Button variant="secondary">Aligned right</Button>}
+					items={[
+						{ label: "Profile", onSelect: pick("Profile") },
+						{ label: "Settings", onSelect: pick("Settings") },
+						{
+							label: "Log out",
+							onSelect: pick("Log out"),
+							variant: "destructive",
+						},
+					]}
+				/>
+			</div>
+			<div>
+				<h3 className="mb-4 text-base font-medium">
+					Sizes and elevation
+				</h3>
+				<div className="flex flex-wrap items-start gap-8">
+					{(["sm", "md", "lg"] as const).map((size) => (
+						<DropdownMenu
+							key={size}
+							size={size}
+							elevation="elevated"
+							trigger={
+								<Button variant="outline">Size {size}</Button>
+							}
+							items={[
+								{
+									label: "Edit",
+									icon: <EditIcon />,
+									onSelect: pick(`Edit ${size}`),
+								},
+								{
+									label: "Duplicate",
+									icon: <CopyIcon />,
+									onSelect: pick(`Duplicate ${size}`),
+								},
+								{
+									label: "Delete",
+									icon: <TrashIcon />,
+									onSelect: pick(`Delete ${size}`),
+									variant: "destructive",
+								},
+							]}
+						/>
+					))}
+				</div>
+			</div>
+			<p className="text-sm text-muted-foreground">Last choice: {last}</p>
+		</div>
+	);
+}
+
+const avatarPeople = [
+	{ name: "Anna Kowalska", src: "https://i.pravatar.cc/150?img=47" },
+	{ name: "Jan Nowak", src: "https://i.pravatar.cc/150?img=12" },
+	{ name: "Maria Wiśniewska" },
+	{ name: "Piotr Zieliński", src: "https://broken.invalid/x.png" },
+	{ name: "Ewa Lewandowska" },
+	{ name: "Tomasz Wójcik" },
+];
+
+function AvatarDemo() {
+	return (
+		<div className="space-y-10">
+			<div>
+				<h3 className="mb-4 text-base font-medium">Sizes</h3>
+				<div className="flex items-center gap-4">
+					<Avatar
+						name="Anna Kowalska"
+						size="xs"
+						src={avatarPeople[0].src}
+					/>
+					<Avatar
+						name="Anna Kowalska"
+						size="sm"
+						src={avatarPeople[0].src}
+					/>
+					<Avatar
+						name="Anna Kowalska"
+						size="md"
+						src={avatarPeople[0].src}
+					/>
+					<Avatar
+						name="Anna Kowalska"
+						size="lg"
+						src={avatarPeople[0].src}
+					/>
+					<Avatar
+						name="Anna Kowalska"
+						size="xl"
+						src={avatarPeople[0].src}
+					/>
+				</div>
+			</div>
+
+			<div>
+				<h3 className="mb-4 text-base font-medium">
+					With photo, without photo and with a broken URL
+				</h3>
+				<div className="flex items-center gap-4">
+					<Avatar name="Jan Nowak" src={avatarPeople[1].src} />
+					<Avatar name="Maria Wiśniewska" />
+					<Avatar name="Piotr Zieliński" src={avatarPeople[3].src} />
+				</div>
+			</div>
+
+			<div>
+				<h3 className="mb-4 text-base font-medium">
+					Group (max 4, the rest in “+N”)
+				</h3>
+				<AvatarGroup max={4} size="md">
+					{avatarPeople.map((person) => (
+						<Avatar
+							key={person.name}
+							name={person.name}
+							src={person.src}
+							size="md"
+						/>
+					))}
+				</AvatarGroup>
+			</div>
+
+			<div>
+				<h3 className="mb-4 text-base font-medium">
+					Groups in all sizes
+				</h3>
+				<div className="flex flex-col items-start gap-4">
+					{(["xs", "sm", "md", "lg", "xl"] as const).map((size) => (
+						<AvatarGroup key={size} max={3} size={size}>
+							{avatarPeople.map((person) => (
+								<Avatar
+									key={person.name}
+									name={person.name}
+									src={person.src}
+									size={size}
+								/>
+							))}
+						</AvatarGroup>
+					))}
+				</div>
+			</div>
+
+			<div>
+				<h3 className="mb-4 text-base font-medium">
+					Small group (no counter)
+				</h3>
+				<AvatarGroup max={4} size="sm">
+					{avatarPeople.slice(0, 3).map((person) => (
+						<Avatar
+							key={person.name}
+							name={person.name}
+							src={person.src}
+							size="sm"
+						/>
+					))}
+				</AvatarGroup>
+			</div>
+		</div>
+	);
+}
+
+function CardDemo() {
+	return (
+		<div className="grid max-w-3xl gap-6 md:grid-cols-2">
+			<Card>
+				<CardHeader>
+					<CardTitle>New project</CardTitle>
+					<CardDescription>
+						Create a project and invite your team.
+					</CardDescription>
+				</CardHeader>
+				<CardContent>
+					<p>
+						The project will be visible to all organization members.
+					</p>
+				</CardContent>
+				<CardFooter>
+					<Button variant="outline">Cancel</Button>
+					<Button>Create</Button>
+				</CardFooter>
+			</Card>
+
+			<Card>
+				<CardHeader>
+					<CardTitle>Team</CardTitle>
+					<CardDescription>
+						People with access to the project.
+					</CardDescription>
+				</CardHeader>
+				<CardContent className="flex items-center justify-between gap-4">
+					<AvatarGroup max={3} size="md">
+						{[
+							"Anna Kowalska",
+							"Jan Nowak",
+							"Maria Wiśniewska",
+							"Tomasz Wójcik",
+						].map((name) => (
+							<Avatar key={name} name={name} size="md" />
+						))}
+					</AvatarGroup>
+					<Badge variant="secondary">Active</Badge>
+				</CardContent>
+			</Card>
+
+			<Card>
+				<CardHeader>
+					<CardTitle>Payment failed</CardTitle>
+					<CardDescription>
+						Update your card details within 3 days.
+					</CardDescription>
+				</CardHeader>
+				<CardFooter>
+					<Button variant="destructive">Update</Button>
+				</CardFooter>
+			</Card>
+
+			<Card>
+				<CardContent className="pt-6">
+					<p className="text-sm text-muted-foreground">
+						Card without a header, content only.
+					</p>
+				</CardContent>
+			</Card>
+		</div>
+	);
+}
+
+function DialogDemo() {
+	const [open, setOpen] = useState<Record<string, boolean>>({});
+	const setDialog = (key: string) => (value: boolean) =>
+		setOpen((prev) => ({ ...prev, [key]: value }));
+	const isOpen = (key: string) => Boolean(open[key]);
+
+	const [result, setResult] = useState("—");
+	const [projectName, setProjectName] = useState("");
+	const [uploadProgress, setUploadProgress] = useState(30);
+
+	const sizes = ["sm", "md", "lg"] as const;
+
+	return (
+		<div className="space-y-8">
+			<div>
+				<h3 className="mb-4 text-base font-medium">Basic</h3>
+				<div className="flex flex-wrap items-center gap-3">
+					<Button
+						variant="destructive"
+						onClick={() => setDialog("confirm")(true)}
+					>
+						Delete project
+					</Button>
+					<Button
+						variant="outline"
+						onClick={() => setDialog("info")(true)}
+					>
+						Info
+					</Button>
+					<span className="text-sm text-muted-foreground">
+						Last decision: {result}
+					</span>
+				</div>
+			</div>
+
+			<div>
+				<h3 className="mb-4 text-base font-medium">Sizes</h3>
+				<div className="flex flex-wrap items-center gap-3">
+					{sizes.map((size) => (
+						<Button
+							key={size}
+							variant="secondary"
+							onClick={() => setDialog(`size-${size}`)(true)}
+						>
+							Size {size}
+						</Button>
+					))}
+				</div>
+			</div>
+
+			<div>
+				<h3 className="mb-4 text-base font-medium">Content</h3>
+				<div className="flex flex-wrap items-center gap-3">
+					<Button
+						variant="outline"
+						onClick={() => setDialog("form")(true)}
+					>
+						Form
+					</Button>
+					<Button
+						variant="outline"
+						onClick={() => setDialog("alert")(true)}
+					>
+						Alert inside
+					</Button>
+					<Button
+						variant="outline"
+						onClick={() => setDialog("progress")(true)}
+					>
+						Progress inside
+					</Button>
+					<Button
+						variant="outline"
+						onClick={() => setDialog("list")(true)}
+					>
+						Scrollable list
+					</Button>
+					<Button
+						variant="outline"
+						onClick={() => setDialog("sticky")(true)}
+					>
+						Not closable by backdrop
+					</Button>
+				</div>
+			</div>
+
+			<Dialog
+				open={isOpen("confirm")}
+				onOpenChange={setDialog("confirm")}
+			>
+				<DialogHeader>
+					<DialogTitle>Delete project?</DialogTitle>
+					<DialogDescription>
+						This cannot be undone. All files will be deleted.
+					</DialogDescription>
+				</DialogHeader>
+				<DialogClose />
+				<DialogFooter>
+					<Button
+						variant="outline"
+						onClick={() => {
+							setResult("cancelled");
+							setDialog("confirm")(false);
+						}}
+					>
+						Cancel
+					</Button>
+					<Button
+						variant="destructive"
+						onClick={() => {
+							setResult("deleted");
+							setDialog("confirm")(false);
+						}}
+					>
+						Delete
+					</Button>
+				</DialogFooter>
+			</Dialog>
+
+			<Dialog open={isOpen("info")} onOpenChange={setDialog("info")}>
+				<DialogHeader>
+					<DialogTitle>New version</DialogTitle>
+					<DialogDescription>
+						Version 0.2 is available. Click the backdrop or press
+						Escape to close.
+					</DialogDescription>
+				</DialogHeader>
+				<DialogClose />
+				<DialogFooter>
+					<Button onClick={() => setDialog("info")(false)}>
+						Got it
+					</Button>
+				</DialogFooter>
+			</Dialog>
+
+			{sizes.map((size) => (
+				<Dialog
+					key={size}
+					size={size}
+					open={isOpen(`size-${size}`)}
+					onOpenChange={setDialog(`size-${size}`)}
+				>
+					<DialogHeader>
+						<DialogTitle>Size {size}</DialogTitle>
+						<DialogDescription>
+							The window width is set with the size prop:{" "}
+							<code>{size}</code>.
+						</DialogDescription>
+					</DialogHeader>
+					<DialogClose />
+					<DialogFooter>
+						<Button
+							onClick={() => setDialog(`size-${size}`)(false)}
+						>
+							Close
+						</Button>
+					</DialogFooter>
+				</Dialog>
+			))}
+
+			<Dialog open={isOpen("form")} onOpenChange={setDialog("form")}>
+				<DialogHeader>
+					<DialogTitle>New project</DialogTitle>
+					<DialogDescription>
+						Give the project a name.
+					</DialogDescription>
+				</DialogHeader>
+				<DialogClose />
+				<Input
+					label="Project name"
+					hint="You can change it later."
+					value={projectName}
+					onChange={(event) => setProjectName(event.target.value)}
+					placeholder="e.g. Website redesign"
+				/>
+				<Select
+					label="Visibility"
+					fullWidth
+					defaultValue="team"
+					options={[
+						{ value: "team", label: "Team" },
+						{ value: "private", label: "Private" },
+						{ value: "public", label: "Public" },
+					]}
+				/>
+				<DialogFooter>
+					<Button
+						variant="outline"
+						onClick={() => setDialog("form")(false)}
+					>
+						Cancel
+					</Button>
+					<Button
+						disabled={!projectName.trim()}
+						onClick={() => {
+							setResult(`saved "${projectName.trim()}"`);
+							setProjectName("");
+							setDialog("form")(false);
+						}}
+					>
+						Save
+					</Button>
+				</DialogFooter>
+			</Dialog>
+
+			<Dialog open={isOpen("alert")} onOpenChange={setDialog("alert")}>
+				<DialogHeader>
+					<DialogTitle>Connection lost</DialogTitle>
+					<DialogDescription>
+						Your changes are not saved yet.
+					</DialogDescription>
+				</DialogHeader>
+				<DialogClose />
+				<Alert variant="destructive" icon="error">
+					Check your connection and try again.
+				</Alert>
+				<DialogFooter>
+					<Button
+						variant="outline"
+						onClick={() => setDialog("alert")(false)}
+					>
+						Close
+					</Button>
+					<Button onClick={() => setDialog("alert")(false)}>
+						Retry
+					</Button>
+				</DialogFooter>
+			</Dialog>
+
+			<Dialog
+				open={isOpen("progress")}
+				onOpenChange={setDialog("progress")}
+			>
+				<DialogHeader>
+					<DialogTitle>Uploading file</DialogTitle>
+					<DialogDescription>
+						Keep this window open until the upload finishes.
+					</DialogDescription>
+				</DialogHeader>
+				<DialogClose />
+				<div className="grid gap-2">
+					<Progress
+						aria-label="Upload progress"
+						value={uploadProgress}
+					/>
+					<p className="text-sm text-muted-foreground">
+						{uploadProgress}%
+					</p>
+				</div>
+				<DialogFooter>
+					<Button
+						variant="outline"
+						onClick={() =>
+							setUploadProgress((v) => Math.min(100, v + 20))
+						}
+					>
+						Advance +20
+					</Button>
+					<Button
+						disabled={uploadProgress < 100}
+						onClick={() => setDialog("progress")(false)}
+					>
+						Done
+					</Button>
+				</DialogFooter>
+			</Dialog>
+
+			<Dialog open={isOpen("list")} onOpenChange={setDialog("list")}>
+				<DialogHeader>
+					<DialogTitle>Team members</DialogTitle>
+					<DialogDescription>
+						Scroll to see all members.
+					</DialogDescription>
+				</DialogHeader>
+				<DialogClose />
+				<ul className="-mx-2 max-h-64 overflow-y-auto">
+					{Array.from({ length: 12 }, (_, index) => {
+						const person =
+							avatarPeople[index % avatarPeople.length];
+						return (
+							<li
+								key={index}
+								className="flex items-center gap-3 rounded-control px-2 py-2 hover:bg-accent"
+							>
+								<Avatar
+									name={person.name}
+									src={person.src}
+									size="sm"
+								/>
+								<span className="flex-1 text-sm">
+									{person.name} #{index + 1}
+								</span>
+								{index === 0 && (
+									<Badge variant="secondary">Owner</Badge>
+								)}
+							</li>
+						);
+					})}
+				</ul>
+				<DialogFooter>
+					<Button onClick={() => setDialog("list")(false)}>
+						Close
+					</Button>
+				</DialogFooter>
+			</Dialog>
+
+			<Dialog
+				open={isOpen("sticky")}
+				onOpenChange={setDialog("sticky")}
+				closeOnOverlayClick={false}
+			>
+				<DialogHeader>
+					<DialogTitle>Action required</DialogTitle>
+					<DialogDescription>
+						A click outside does nothing here. Use a button or
+						Escape.
+					</DialogDescription>
+				</DialogHeader>
+				<DialogFooter>
+					<Button onClick={() => setDialog("sticky")(false)}>
+						Understood
+					</Button>
+				</DialogFooter>
+			</Dialog>
+		</div>
+	);
+}
+
+const countryOptions = [
+	{ value: "pl", label: "Polish", icon: "🇵🇱", description: "Polska" },
+	{ value: "de", label: "German", icon: "🇩🇪", description: "Deutschland" },
+	{ value: "fr", label: "French", icon: "🇫🇷", description: "France" },
+	{
+		value: "gb",
+		label: "English (UK)",
+		icon: "🇬🇧",
+		description: "United Kingdom",
+	},
+	{
+		value: "us",
+		label: "English (US)",
+		icon: "🇺🇸",
+		description: "United States",
+	},
+	{ value: "es", label: "Spanish", icon: "🇪🇸", description: "España" },
+	{
+		value: "it",
+		label: "Italian",
+		icon: "🇮🇹",
+		description: "Italia",
+		disabled: true,
+	},
+];
+
+const languageNames = [
+	"Arabic",
+	"Bulgarian",
+	"Catalan",
+	"Czech",
+	"Danish",
+	"Dutch",
+	"Estonian",
+	"Finnish",
+	"Greek",
+	"Hebrew",
+	"Hindi",
+	"Hungarian",
+	"Icelandic",
+	"Indonesian",
+	"Japanese",
+	"Korean",
+	"Latvian",
+	"Lithuanian",
+	"Norwegian",
+	"Portuguese",
+	"Romanian",
+	"Russian",
+	"Serbian",
+	"Slovak",
+	"Slovenian",
+	"Swedish",
+	"Thai",
+	"Turkish",
+	"Ukrainian",
+	"Vietnamese",
+];
+
+const planIcon = (
+	<svg
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		strokeWidth={2}
+		strokeLinecap="round"
+		strokeLinejoin="round"
+		aria-hidden="true"
+	>
+		<path d="M12 2 2 7l10 5 10-5-10-5Z" />
+		<path d="m2 17 10 5 10-5M2 12l10 5 10-5" />
+	</svg>
+);
+const boltIcon = (
+	<svg
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		strokeWidth={2}
+		strokeLinecap="round"
+		strokeLinejoin="round"
+		aria-hidden="true"
+	>
+		<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" />
+	</svg>
+);
+const starIcon = (
+	<svg
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		strokeWidth={2}
+		strokeLinecap="round"
+		strokeLinejoin="round"
+		aria-hidden="true"
+	>
+		<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z" />
+	</svg>
+);
+
+function SelectDemo() {
+	const [country, setCountry] = useState("pl");
+	const [language, setLanguage] = useState("");
+	const [plan, setPlan] = useState("");
+	return (
+		<div className="space-y-8">
+			<div>
+				<h3 className="mb-4 text-base font-medium">Sizes</h3>
+				<div className="flex flex-wrap items-center gap-4">
+					<Select
+						aria-label="Small"
+						size="sm"
+						defaultValue="a"
+						options={[
+							{ value: "a", label: "Small" },
+							{ value: "b", label: "Option B" },
+						]}
+					/>
+					<Select
+						aria-label="Medium"
+						size="md"
+						defaultValue="a"
+						options={[
+							{ value: "a", label: "Medium" },
+							{ value: "b", label: "Option B" },
+						]}
+					/>
+					<Select
+						aria-label="Large"
+						size="lg"
+						defaultValue="a"
+						options={[
+							{ value: "a", label: "Large" },
+							{ value: "b", label: "Option B" },
+						]}
+					/>
+				</div>
+			</div>
+
+			<div>
+				<h3 className="mb-4 text-base font-medium">Group headings</h3>
+				<Select
+					aria-label="Region"
+					placeholder="Choose a region"
+					options={[
+						{ value: "pl", label: "Poland", group: "Europe" },
+						{ value: "de", label: "Germany", group: "Europe" },
+						{
+							value: "us",
+							label: "United States",
+							group: "Americas",
+						},
+						{ value: "ca", label: "Canada", group: "Americas" },
+						{ value: "jp", label: "Japan", group: "Asia" },
+					]}
+				/>
+			</div>
+
+			<div>
+				<h3 className="mb-4 text-base font-medium">
+					Loading and no options
+				</h3>
+				<div className="flex flex-wrap items-center gap-4">
+					<Select
+						aria-label="Loading"
+						loading
+						placeholder="Loading options…"
+						options={[]}
+					/>
+					<Select
+						aria-label="No results"
+						placeholder="Nothing here"
+						options={[]}
+						emptyMessage="No results found"
+					/>
+				</div>
+			</div>
+
+			<div>
+				<h3 className="mb-4 text-base font-medium">
+					Flags and descriptions
+				</h3>
+				<div className="flex flex-wrap items-center gap-4">
+					<Select
+						aria-label="Language"
+						options={countryOptions}
+						value={country}
+						onValueChange={setCountry}
+					/>
+					<span className="text-sm text-muted-foreground">
+						Selected: {country}
+					</span>
+				</div>
+			</div>
+
+			<div>
+				<h3 className="mb-4 text-base font-medium">Icons</h3>
+				<div className="flex flex-wrap items-center gap-4">
+					<Select
+						aria-label="Plan"
+						placeholder="Choose a plan"
+						value={plan}
+						onValueChange={setPlan}
+						options={[
+							{
+								value: "starter",
+								label: "Starter",
+								icon: planIcon,
+								description: "For small teams",
+							},
+							{
+								value: "pro",
+								label: "Pro",
+								icon: boltIcon,
+								description: "Unlimited projects",
+							},
+							{
+								value: "team",
+								label: "Team",
+								icon: starIcon,
+								description: "Admin controls",
+							},
+						]}
+					/>
+				</div>
+			</div>
+
+			<div>
+				<h3 className="mb-4 text-base font-medium">
+					Many options (scrolls, type a letter to jump)
+				</h3>
+				<Select
+					aria-label="Translation language"
+					placeholder="Choose a language"
+					value={language}
+					onValueChange={setLanguage}
+					options={languageNames.map((name) => ({
+						value: name.toLowerCase(),
+						label: name,
+					}))}
+				/>
+			</div>
+
+			<div>
+				<h3 className="mb-4 text-base font-medium">
+					Full width and disabled
+				</h3>
+				<div className="grid max-w-md gap-4">
+					<Select
+						aria-label="Billing period"
+						fullWidth
+						disabled
+						options={[
+							{ value: "monthly", label: "Monthly billing" },
+						]}
+						defaultValue="monthly"
+					/>
+				</div>
+			</div>
+		</div>
+	);
+}
+
+const searchIcon = (
+	<svg
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		strokeWidth={2}
+		strokeLinecap="round"
+		aria-hidden="true"
+	>
+		<circle cx="11" cy="11" r="7" />
+		<path d="m20 20-4-4" />
+	</svg>
+);
+
+function InputDemo() {
+	const [email, setEmail] = useState("anna@");
+	const valid = /^\S+@\S+\.\S+$/.test(email);
+	return (
+		<div className="space-y-8">
+			<div>
+				<h3 className="mb-4 text-base font-medium">Sizes</h3>
+				<div className="grid items-center gap-4 md:grid-cols-3">
+					<Input aria-label="Small" size="sm" placeholder="Small" />
+					<Input aria-label="Medium" size="md" placeholder="Medium" />
+					<Input aria-label="Large" size="lg" placeholder="Large" />
+				</div>
+			</div>
+			<div>
+				<h3 className="mb-4 text-base font-medium">
+					Label, hint and error
+				</h3>
+				<div className="grid items-start gap-6 md:grid-cols-2">
+					<Input
+						label="Mission name"
+						hint="Visible to the whole team."
+						placeholder="e.g. Starlink 12"
+					/>
+					<Input
+						label="Email"
+						type="email"
+						value={email}
+						onChange={(event) => setEmail(event.target.value)}
+						error={
+							valid ? undefined : "Enter a full email address."
+						}
+					/>
+				</div>
+			</div>
+			<div>
+				<h3 className="mb-4 text-base font-medium">
+					Icon, unit and disabled
+				</h3>
+				<div className="grid gap-4 md:grid-cols-3">
+					<Input
+						aria-label="Search"
+						type="search"
+						leftIcon={searchIcon}
+						placeholder="Search"
+					/>
+					<Input
+						aria-label="Altitude"
+						inputMode="numeric"
+						defaultValue="550"
+						rightSlot={
+							<span className="font-mono text-xs">km</span>
+						}
+					/>
+					<Input
+						aria-label="Locked"
+						disabled
+						defaultValue="Locked value"
+					/>
+				</div>
+			</div>
+		</div>
+	);
+}
+
+const choiceSizeList = ["sm", "md", "lg"] as const;
+
+function TextareaDemo() {
+	return (
+		<div className="grid items-start gap-6 md:grid-cols-2">
+			<Textarea
+				label="Notes"
+				hint="Drag the corner to resize."
+				placeholder="Write something…"
+			/>
+			<Textarea
+				label="Grows with the text"
+				autoGrow
+				defaultValue={
+					"Stage separation confirmed.\nLanding burn started."
+				}
+			/>
+			<Textarea
+				label="Reason"
+				error="Write at least 10 characters."
+				defaultValue="Late"
+			/>
+			<Textarea
+				label="Locked"
+				disabled
+				defaultValue="This report is closed."
+			/>
+		</div>
+	);
+}
+
+const checklist = ["Engines", "Navigation", "Telemetry"];
+
+function CheckboxDemo() {
+	const [done, setDone] = useState<string[]>(["Engines"]);
+	const all = done.length === checklist.length;
+	return (
+		<div className="space-y-8">
+			<div>
+				<h3 className="mb-4 text-base font-medium">Sizes</h3>
+				<div className="flex flex-wrap items-center gap-8">
+					{choiceSizeList.map((size) => (
+						<Checkbox
+							key={size}
+							size={size}
+							label={size}
+							defaultChecked
+						/>
+					))}
+				</div>
+			</div>
+			<div>
+				<h3 className="mb-4 text-base font-medium">Select all</h3>
+				<div className="grid gap-3">
+					<Checkbox
+						label="All systems"
+						checked={all}
+						indeterminate={done.length > 0 && !all}
+						onChange={() => setDone(all ? [] : checklist)}
+					/>
+					<div className="grid gap-3 pl-8">
+						{checklist.map((item) => (
+							<Checkbox
+								key={item}
+								label={item}
+								checked={done.includes(item)}
+								onChange={(event) =>
+									setDone(
+										event.target.checked
+											? [...done, item]
+											: done.filter((d) => d !== item),
+									)
+								}
+							/>
+						))}
+					</div>
+				</div>
+			</div>
+			<div>
+				<h3 className="mb-4 text-base font-medium">
+					Description, error and disabled
+				</h3>
+				<div className="grid gap-5">
+					<Checkbox
+						label="Weekly report"
+						description="One email every Monday."
+					/>
+					<Checkbox
+						label="I accept the terms"
+						error="Accept the terms to continue."
+					/>
+					<Checkbox label="Locked" disabled defaultChecked />
+				</div>
+			</div>
+		</div>
+	);
+}
+
+const planOptions = [
+	{ value: "basic", label: "Basic", description: "1 project" },
+	{ value: "pro", label: "Pro", description: "Unlimited projects" },
+	{ value: "team", label: "Team", description: "Shared access" },
+];
+
+function RadioDemo() {
+	return (
+		<div className="space-y-10">
+			<RadioGroup
+				label="Cards"
+				variant="card"
+				orientation="horizontal"
+				defaultValue="pro"
+				options={planOptions}
+			/>
+			<div className="grid items-start gap-10 md:grid-cols-2">
+				<RadioGroup
+					label="Vertical"
+					defaultValue="email"
+					hint="Arrow keys change the choice."
+					options={[
+						{ value: "email", label: "Email" },
+						{ value: "sms", label: "Text message" },
+						{ value: "phone", label: "Phone", disabled: true },
+					]}
+				/>
+				<RadioGroup
+					label="Error"
+					orientation="horizontal"
+					error="Choose one option."
+					options={[
+						{ value: "yes", label: "Yes" },
+						{ value: "no", label: "No" },
+					]}
+				/>
+			</div>
+			<div className="flex flex-wrap items-center gap-8">
+				{choiceSizeList.map((size) => (
+					<RadioGroup
+						key={size}
+						aria-label={`Size ${size}`}
+						className="w-auto"
+						size={size}
+						defaultValue="a"
+						options={[{ value: "a", label: size }]}
+					/>
+				))}
+			</div>
+		</div>
+	);
+}
+
+function SwitchDemo() {
+	return (
+		<div className="space-y-8">
+			<div className="flex flex-wrap items-center gap-8">
+				{choiceSizeList.map((size) => (
+					<Switch
+						key={size}
+						size={size}
+						label={size}
+						defaultChecked
+					/>
+				))}
+				<Switch label="Off" />
+				<Switch label="Disabled" disabled defaultChecked />
+			</div>
+			<div>
+				<h3 className="mb-4 text-base font-medium">Settings list</h3>
+				<Card className="max-w-lg gap-5 p-6">
+					<Switch
+						reverse
+						label="Launch alerts"
+						description="Get a message 10 minutes before launch."
+						defaultChecked
+					/>
+					<Separator />
+					<Switch
+						reverse
+						label="Autoplay video"
+						description="Play the stream without a click."
+					/>
+				</Card>
+			</div>
+		</div>
+	);
+}
+
+function FormDemo() {
+	const [errors, setErrors] = useState<Record<string, string>>({});
+	const [sent, setSent] = useState<string | null>(null);
+	const clear = (key: string) => () =>
+		setErrors(({ [key]: _removed, ...rest }) => rest);
+	return (
+		<Card className="max-w-xl p-6 sm:p-8">
+			<form
+				noValidate
+				className="grid gap-6"
+				onSubmit={(event) => {
+					event.preventDefault();
+					const data = Object.fromEntries(
+						new FormData(event.currentTarget),
+					) as Record<string, string>;
+					const next: Record<string, string> = {};
+					if (!data.fullName.trim())
+						next.fullName = "Enter your name.";
+					if (!data.role) next.role = "Choose a role.";
+					if (!data.plan) next.plan = "Choose a plan.";
+					if (!data.terms)
+						next.terms = "Accept the terms to continue.";
+					setErrors(next);
+					setSent(
+						Object.keys(next).length
+							? null
+							: JSON.stringify(data, null, 2),
+					);
+				}}
+			>
+				<div className="grid items-start gap-6 sm:grid-cols-2">
+					<Input
+						label="Full name"
+						name="fullName"
+						autoComplete="name"
+						placeholder="Anna Kowalska"
+						error={errors.fullName}
+						onChange={clear("fullName")}
+					/>
+					<Select
+						label="Role"
+						name="role"
+						fullWidth
+						placeholder="Choose a role"
+						error={errors.role}
+						onValueChange={clear("role")}
+						options={[
+							{ value: "engineer", label: "Engineer" },
+							{ value: "designer", label: "Designer" },
+							{ value: "pilot", label: "Pilot" },
+						]}
+					/>
+				</div>
+				<RadioGroup
+					label="Plan"
+					name="plan"
+					variant="card"
+					orientation="horizontal"
+					options={planOptions}
+					error={errors.plan}
+					onValueChange={clear("plan")}
+				/>
+				<Textarea
+					label="Message"
+					name="message"
+					hint="Optional."
+					placeholder="What are you building?"
+				/>
+				<Switch
+					reverse
+					name="updates"
+					label="Product updates"
+					description="At most one email a month."
+				/>
+				<Checkbox
+					name="terms"
+					label="I accept the terms"
+					error={errors.terms}
+					onChange={clear("terms")}
+				/>
+				<Button type="submit" fullWidth>
+					Create account
+				</Button>
+				{sent && (
+					<div role="status" className="grid gap-2 text-sm">
+						<span className="font-medium">
+							Form is valid. Data sent:
+						</span>
+						<pre className="overflow-x-auto rounded-2xl border border-border bg-field p-4 font-mono text-xs text-muted-foreground">
+							{sent}
+						</pre>
+					</div>
+				)}
+			</form>
+		</Card>
+	);
+}
+
+const rockets = [
+	{
+		value: "falcon9",
+		label: "Falcon 9",
+		height: "70 m",
+		engines: "9",
+		payload: "22.8 t",
+	},
+	{
+		value: "heavy",
+		label: "Falcon Heavy",
+		height: "70 m",
+		engines: "27",
+		payload: "63.8 t",
+	},
+	{
+		value: "dragon",
+		label: "Dragon",
+		height: "8.1 m",
+		engines: "16",
+		payload: "6 t",
+	},
+];
+
+function TabsDemo() {
+	const [range, setRange] = useState("week");
+	return (
+		<div className="space-y-14">
+			<div>
+				<h3 className="mb-4 text-base font-medium">Underline</h3>
+				<Tabs
+					aria-label="Vehicles"
+					items={rockets.map((rocket) => ({
+						value: rocket.value,
+						label: rocket.label,
+						content: (
+							<dl className="grid grid-cols-3 gap-4">
+								{[
+									["Height", rocket.height],
+									["Engines", rocket.engines],
+									["Payload to orbit", rocket.payload],
+								].map(([term, detail]) => (
+									<div
+										key={term}
+										className="flex flex-col-reverse justify-end gap-1"
+									>
+										<dt className="text-sm text-muted-foreground">
+											{term}
+										</dt>
+										<dd className="text-2xl font-medium tracking-tight sm:text-4xl">
+											{detail}
+										</dd>
+									</div>
+								))}
+							</dl>
+						),
+					}))}
+				/>
+			</div>
+			<div>
+				<h3 className="mb-4 text-base font-medium">
+					Pill, without content
+				</h3>
+				<div className="flex flex-wrap items-center gap-4">
+					<Tabs
+						aria-label="Time range"
+						variant="pill"
+						value={range}
+						onValueChange={setRange}
+						items={[
+							{ value: "day", label: "Day" },
+							{ value: "week", label: "Week" },
+							{ value: "month", label: "Month" },
+							{ value: "year", label: "Year", disabled: true },
+						]}
+					/>
+					<span className="text-sm text-muted-foreground">
+						Selected: {range}
+					</span>
+				</div>
+			</div>
+			<div>
+				<h3 className="mb-4 text-base font-medium">
+					Icons, counter and kept text
+				</h3>
+				<Tabs
+					aria-label="Project"
+					keepMounted
+					items={[
+						{
+							value: "edit",
+							label: "Draft",
+							icon: <EditIcon />,
+							content: (
+								<Textarea
+									aria-label="Draft"
+									className="max-w-lg"
+									placeholder="Write here, switch tabs and come back."
+								/>
+							),
+						},
+						{
+							value: "archive",
+							label: "Archive",
+							icon: <ArchiveIcon />,
+							count: 12,
+							content: (
+								<p className="text-muted-foreground">
+									12 archived drafts.
+								</p>
+							),
+						},
+						{
+							value: "trash",
+							label: "Trash",
+							icon: <TrashIcon />,
+							count: 0,
+							content: (
+								<p className="text-muted-foreground">
+									Trash is empty.
+								</p>
+							),
+						},
+					]}
+				/>
+			</div>
+			<div>
+				<h3 className="mb-4 text-base font-medium">
+					Sizes and full width
+				</h3>
+				<div className="grid gap-4">
+					{choiceSizeList.map((size) => (
+						<Tabs
+							key={size}
+							aria-label={`Size ${size}`}
+							variant="pill"
+							size={size}
+							items={[
+								{ value: "a", label: `Size ${size}` },
+								{ value: "b", label: "Second" },
+							]}
+						/>
+					))}
+					<Tabs
+						aria-label="Full width"
+						variant="pill"
+						fullWidth
+						className="max-w-lg"
+						items={[
+							{ value: "a", label: "Sign in" },
+							{ value: "b", label: "Sign up" },
+						]}
+					/>
+				</div>
+			</div>
+		</div>
+	);
+}
+
+function PaginationDemo() {
+	const [page, setPage] = useState(5);
+	const [short, setShort] = useState(1);
+	return (
+		<div className="space-y-8">
+			<div>
+				<h3 className="mb-4 text-base font-medium">Many pages</h3>
+				<Pagination page={page} pageCount={20} onPageChange={setPage} />
+			</div>
+			<div>
+				<h3 className="mb-4 text-base font-medium">Few pages</h3>
+				<Pagination
+					aria-label="Few pages"
+					page={short}
+					pageCount={4}
+					onPageChange={setShort}
+				/>
+			</div>
+			<div>
+				<h3 className="mb-4 text-base font-medium">Sizes</h3>
+				<div className="grid gap-4">
+					{choiceSizeList.map((size) => (
+						<Pagination
+							key={size}
+							aria-label={`Size ${size}`}
+							size={size}
+							page={page}
+							pageCount={20}
+							onPageChange={setPage}
+						/>
+					))}
+				</div>
+			</div>
+		</div>
+	);
+}
+
+type Mission = {
+	id: string;
+	name: string;
+	site: string;
+	date: string;
+	payload: number | null;
+	status: "Scheduled" | "Completed" | "Aborted";
+};
+
+/* Made-up data. */
+const missions: Mission[] = Array.from({ length: 42 }, (_, i) => ({
+	id: `m${i + 1}`,
+	name: `${["Aurora", "Borealis", "Comet", "Drift", "Ember"][i % 5]} ${i + 1}`,
+	site: ["North pad", "South pad", "Sea platform"][(i * 2) % 3],
+	date: new Date(Date.UTC(2026, 0, 5 + i * 9)).toISOString(),
+	payload: i % 11 === 6 ? null : 1200 + ((i * 7919) % 15000),
+	status: i > 36 ? "Scheduled" : i % 9 === 4 ? "Aborted" : "Completed",
+}));
+
+const missionDate = new Intl.DateTimeFormat("en", {
+	dateStyle: "medium",
+	timeZone: "UTC",
+});
+const missionIcons = {
+	Scheduled: "info",
+	Completed: "success",
+	Aborted: "error",
+} as const;
+
+const missionColumns: TableColumn<Mission>[] = [
+	{
+		key: "name",
+		header: "Mission",
+		sortable: true,
+		cell: (m) => <span className="font-medium">{m.name}</span>,
+	},
+	{
+		key: "site",
+		header: "Site",
+		sortable: true,
+		cell: (m) => <span className="text-muted-foreground">{m.site}</span>,
+	},
+	{
+		key: "date",
+		header: "Date",
+		sortable: true,
+		cell: (m) => missionDate.format(new Date(m.date)),
+	},
+	{
+		key: "payload",
+		header: "Payload (kg)",
+		sortable: true,
+		align: "right",
+		cell: (m) => m.payload?.toLocaleString("en") ?? "—",
+	},
+	{
+		key: "status",
+		header: "Status",
+		sortable: true,
+		cell: (m) => (
+			<Badge
+				size="sm"
+				variant={m.status === "Aborted" ? "destructive" : "secondary"}
+				icon={missionIcons[m.status]}
+			>
+				{m.status}
+			</Badge>
+		),
+	},
+	{
+		key: "actions",
+		header: <span className="sr-only">Actions</span>,
+		align: "right",
+		className: "w-px",
+		cell: (m) => (
+			<DropdownMenu
+				align="end"
+				trigger={
+					<Button
+						variant="ghost"
+						size="icon"
+						className="size-8"
+						aria-label={`Actions for ${m.name}`}
+					>
+						<svg
+							viewBox="0 0 24 24"
+							fill="currentColor"
+							aria-hidden="true"
+						>
+							<circle cx="5" cy="12" r="2" />
+							<circle cx="12" cy="12" r="2" />
+							<circle cx="19" cy="12" r="2" />
+						</svg>
+					</Button>
+				}
+				items={[
+					{
+						label: "Edit",
+						icon: <EditIcon />,
+						onSelect: () => toast(`Editing ${m.name}`),
+					},
+					{
+						label: "Duplicate",
+						icon: <CopyIcon />,
+						onSelect: () => toast.success(`${m.name} duplicated`),
+					},
+					{
+						label: "Delete",
+						icon: <TrashIcon />,
+						onSelect: () => toast.error(`${m.name} deleted`),
+						variant: "destructive",
+					},
+				]}
+			/>
+		),
+	},
+];
+
+function TableDemo() {
+	const [query, setQuery] = useState("");
+	const [selected, setSelected] = useState<string[]>([]);
+	const [loading, setLoading] = useState(false);
+	const found = missions.filter((m) =>
+		m.name.toLowerCase().includes(query.trim().toLowerCase()),
+	);
+	return (
+		<div className="space-y-12">
+			<div>
+				<h3 className="mb-4 text-base font-medium">
+					Sorting, selection, search and pages
+				</h3>
+				<div className="mb-4 flex flex-wrap items-center justify-between gap-4">
+					<Input
+						aria-label="Search missions"
+						type="search"
+						className="max-w-xs"
+						leftIcon={searchIcon}
+						placeholder="Search missions"
+						value={query}
+						onChange={(event) => setQuery(event.target.value)}
+					/>
+					<Switch
+						label="Loading"
+						checked={loading}
+						onChange={(event) => setLoading(event.target.checked)}
+					/>
+				</div>
+				<Table
+					aria-label="Missions"
+					columns={missionColumns}
+					data={found}
+					getRowId={(m) => m.id}
+					defaultSort={{ key: "date", direction: "desc" }}
+					pageSize={8}
+					selectedIds={selected}
+					onSelectionChange={setSelected}
+					loading={loading}
+					emptyMessage={`No missions match “${query}”.`}
+				/>
+			</div>
+			<div>
+				<h3 className="mb-4 text-base font-medium">Simple, small</h3>
+				<Table
+					aria-label="Vehicles"
+					size="sm"
+					className="max-w-lg"
+					data={rockets}
+					getRowId={(rocket) => rocket.value}
+					columns={[
+						{ key: "label", header: "Vehicle" },
+						{ key: "height", header: "Height", align: "right" },
+						{ key: "engines", header: "Engines", align: "right" },
+					]}
+				/>
+			</div>
+		</div>
+	);
+}
+
+const cityOptions = [
+	{ value: "lodz", label: "Łódź", group: "Poland" },
+	{ value: "krakow", label: "Kraków", group: "Poland" },
+	{ value: "warszawa", label: "Warszawa", group: "Poland" },
+	{ value: "berlin", label: "Berlin", group: "Germany" },
+	{ value: "koeln", label: "Köln", group: "Germany" },
+	{ value: "muenchen", label: "München", group: "Germany", disabled: true },
+];
+
+function ComboboxDemo() {
+	const [country, setCountry] = useState("pl");
+	return (
+		<div className="grid items-start gap-x-6 gap-y-8 md:grid-cols-2">
+			<Combobox
+				label="Language"
+				hint={`Selected: ${country || "nothing"}`}
+				fullWidth
+				clearable
+				options={countryOptions}
+				value={country}
+				onValueChange={setCountry}
+			/>
+			<Combobox
+				label="Long list"
+				fullWidth
+				placeholder="Search 30 languages"
+				options={languageNames.map((name) => ({
+					value: name.toLowerCase(),
+					label: name,
+				}))}
+			/>
+			<Combobox
+				label="Groups"
+				hint="Typing “lodz” finds Łódź."
+				fullWidth
+				placeholder="Search cities"
+				options={cityOptions}
+			/>
+			<Combobox
+				label="Error"
+				fullWidth
+				error="Choose a city."
+				options={cityOptions}
+			/>
+			<div className="flex flex-wrap items-center gap-4 md:col-span-2">
+				{choiceSizeList.map((size) => (
+					<Combobox
+						key={size}
+						aria-label={`Size ${size}`}
+						size={size}
+						placeholder={`Size ${size}`}
+						options={cityOptions}
+					/>
+				))}
+				<Combobox
+					aria-label="Disabled"
+					disabled
+					defaultValue="berlin"
+					options={cityOptions}
+				/>
+			</div>
+		</div>
+	);
+}
+
+function SliderDemo() {
+	const [volume, setVolume] = useState(40);
+	const [price, setPrice] = useState<[number, number]>([200, 650]);
+	return (
+		<div className="grid items-start gap-x-12 gap-y-10 md:grid-cols-2">
+			<Slider
+				label="Volume"
+				showValue
+				value={volume}
+				onValueChange={setVolume}
+				formatValue={(v) => `${v}%`}
+			/>
+			<RangeSlider
+				label="Price"
+				showValue
+				min={0}
+				max={1000}
+				step={10}
+				value={price}
+				onValueChange={setPrice}
+				formatValue={(v) => `$${v}`}
+			/>
+			<Slider
+				label="Thrust"
+				hint="Moves in steps of 0.1."
+				showValue
+				min={0}
+				max={1}
+				step={0.1}
+				defaultValue={0.7}
+			/>
+			<Slider label="Disabled" disabled defaultValue={30} />
+			{choiceSizeList.map((size) => (
+				<Slider
+					key={size}
+					label={`Size ${size}`}
+					size={size}
+					defaultValue={50}
+				/>
+			))}
+		</div>
+	);
+}
+
+const isWeekend = (date: string) =>
+	[0, 6].includes(new Date(`${date}T00:00:00Z`).getUTCDay());
+
+function DatePickerDemo() {
+	const [day, setDay] = useState("2027-01-15");
+	const [range, setRange] = useState<DateRange | null>({
+		start: "2027-02-08",
+		end: "2027-02-19",
+	});
+	return (
+		<div className="grid items-start gap-x-6 gap-y-8 md:grid-cols-2">
+			<DatePicker
+				label="Launch date"
+				hint={`Value: ${day || "none"}`}
+				fullWidth
+				clearable
+				value={day}
+				onValueChange={setDay}
+			/>
+			<DateRangePicker
+				label="Mission window"
+				hint={
+					range
+						? `Value: ${range.start} to ${range.end}`
+						: "Value: none"
+				}
+				fullWidth
+				clearable
+				value={range}
+				onValueChange={setRange}
+			/>
+			<DatePicker
+				label="Workdays in 2027 only"
+				fullWidth
+				min="2027-01-01"
+				max="2027-12-31"
+				isDateDisabled={isWeekend}
+			/>
+			<DatePicker
+				label="Po polsku"
+				fullWidth
+				locale="pl"
+				defaultValue="2027-05-03"
+			/>
+			<div className="flex flex-wrap items-center gap-4 md:col-span-2">
+				{choiceSizeList.map((size) => (
+					<DatePicker
+						key={size}
+						aria-label={`Size ${size}`}
+						size={size}
+						placeholder={`Size ${size}`}
+					/>
+				))}
+			</div>
+		</div>
+	);
+}
+
+const launchLog = Array.from({ length: 24 }, (_, i) => ({
+	name: `Flight ${124 - i}`,
+	detail: i % 5 === 3 ? "Scrubbed, weather" : "Landed on the drone ship",
+}));
+
+function SheetDemo() {
+	const [openSheet, setOpenSheet] = useState<string>();
+	const [confirm, setConfirm] = useState(false);
+	const bind = (key: string) => ({
+		open: openSheet === key,
+		onOpenChange: (open: boolean) => setOpenSheet(open ? key : undefined),
+	});
+	const close = () => setOpenSheet(undefined);
+	return (
+		<div className="flex flex-wrap gap-3">
+			<Button onClick={() => setOpenSheet("filters")}>Right</Button>
+			<Button onClick={() => setOpenSheet("menu")}>Left</Button>
+			<Button onClick={() => setOpenSheet("top")}>Top</Button>
+			<Button onClick={() => setOpenSheet("bottom")}>Bottom</Button>
+			<Button variant="outline" onClick={() => setOpenSheet("log")}>
+				Long content
+			</Button>
+			{choiceSizeList.map((size) => (
+				<Button
+					key={size}
+					variant="outline"
+					onClick={() => setOpenSheet(size)}
+				>
+					Size {size}
+				</Button>
+			))}
+
+			<Sheet {...bind("top")} side="top">
+				<SheetHeader>
+					<SheetTitle>Search</SheetTitle>
+					<SheetDescription>
+						Find an order, a customer or a product.
+					</SheetDescription>
+				</SheetHeader>
+				<SheetClose />
+				<SheetBody>
+					<Input
+						size="lg"
+						aria-label="Search"
+						placeholder="Type to search"
+						leftIcon={searchIcon}
+					/>
+				</SheetBody>
+			</Sheet>
+
+			<Sheet {...bind("bottom")} side="bottom">
+				<SheetHeader>
+					<SheetTitle>Export orders</SheetTitle>
+					<SheetDescription>
+						Choose the dates and the city to include in the file.
+					</SheetDescription>
+				</SheetHeader>
+				<SheetClose />
+				<SheetBody className="grid content-start gap-6 sm:grid-cols-3">
+					<DateRangePicker
+						label="Dates"
+						fullWidth
+						clearable
+						placeholder="Any time"
+					/>
+					<Combobox
+						label="City"
+						fullWidth
+						clearable
+						placeholder="Any city"
+						options={cityOptions}
+					/>
+					<RangeSlider
+						label="Order total"
+						showValue
+						min={0}
+						max={1000}
+						step={50}
+						formatValue={(v) => `$${v}`}
+					/>
+				</SheetBody>
+				<SheetFooter>
+					<Button variant="outline" onClick={close}>
+						Cancel
+					</Button>
+					<Button onClick={close}>Export</Button>
+				</SheetFooter>
+			</Sheet>
+
+			<Sheet {...bind("filters")}>
+				<SheetHeader>
+					<SheetTitle>Filter launches</SheetTitle>
+					<SheetDescription>
+						Narrow the list to the missions you need.
+					</SheetDescription>
+				</SheetHeader>
+				<SheetClose />
+				<SheetBody className="grid content-start gap-6">
+					<Combobox
+						label="Launch city"
+						fullWidth
+						clearable
+						placeholder="Any city"
+						options={cityOptions}
+					/>
+					<DateRangePicker
+						label="Launch window"
+						fullWidth
+						clearable
+						placeholder="Any time"
+					/>
+					<RangeSlider
+						label="Payload"
+						showValue
+						min={0}
+						max={100}
+						step={5}
+						formatValue={(v) => `${v} t`}
+					/>
+					<Switch
+						label="Only reusable boosters"
+						defaultChecked
+						reverse
+					/>
+				</SheetBody>
+				<SheetFooter>
+					<Button variant="outline" onClick={close}>
+						Cancel
+					</Button>
+					<Button onClick={close}>Show results</Button>
+				</SheetFooter>
+			</Sheet>
+
+			<Sheet {...bind("menu")} side="left" size="sm">
+				<SheetHeader>
+					<SheetTitle>Mission control</SheetTitle>
+					<SheetDescription>Choose a section.</SheetDescription>
+				</SheetHeader>
+				<SheetClose />
+				<SheetBody className="grid content-start gap-1 px-3">
+					{[
+						"Overview",
+						"Launches",
+						"Vehicles",
+						"Crew",
+						"Settings",
+					].map((item) => (
+						<Button
+							key={item}
+							variant="ghost"
+							className="justify-start"
+							onClick={close}
+						>
+							{item}
+						</Button>
+					))}
+				</SheetBody>
+			</Sheet>
+
+			<Sheet {...bind("log")}>
+				<SheetHeader>
+					<SheetTitle>Flight log</SheetTitle>
+					<SheetDescription>
+						The header and footer stay in place while the list
+						scrolls.
+					</SheetDescription>
+				</SheetHeader>
+				<SheetClose />
+				<SheetBody>
+					<ul className="divide-y divide-border">
+						{launchLog.map((flight) => (
+							<li
+								key={flight.name}
+								className="flex justify-between gap-4 py-3 text-sm"
+							>
+								<span>{flight.name}</span>
+								<span className="text-muted-foreground">
+									{flight.detail}
+								</span>
+							</li>
+						))}
+					</ul>
+				</SheetBody>
+				<SheetFooter>
+					<Button
+						variant="destructive"
+						onClick={() => setConfirm(true)}
+					>
+						Clear log
+					</Button>
+				</SheetFooter>
+				<Dialog open={confirm} onOpenChange={setConfirm} size="sm">
+					<DialogHeader>
+						<DialogTitle>Clear the flight log?</DialogTitle>
+						<DialogDescription>
+							Escape closes this dialog first, then the sheet.
+						</DialogDescription>
+					</DialogHeader>
+					<DialogFooter>
+						<Button
+							variant="outline"
+							onClick={() => setConfirm(false)}
+						>
+							Cancel
+						</Button>
+						<Button
+							variant="destructive"
+							onClick={() => setConfirm(false)}
+						>
+							Clear
+						</Button>
+					</DialogFooter>
+				</Dialog>
+			</Sheet>
+
+			{choiceSizeList.map((size) => (
+				<Sheet key={size} {...bind(size)} size={size}>
+					<SheetHeader>
+						<SheetTitle>Size {size}</SheetTitle>
+						<SheetDescription>
+							On a phone every size takes the full width.
+						</SheetDescription>
+					</SheetHeader>
+					<SheetClose />
+					<SheetBody className="text-sm text-muted-foreground">
+						Any content goes here.
+					</SheetBody>
+				</Sheet>
+			))}
+		</div>
+	);
+}
+
+const navIcon = (d: string) => (
+	<svg
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		strokeWidth={1.75}
+		strokeLinecap="round"
+		strokeLinejoin="round"
+		aria-hidden="true"
+	>
+		<path d={d} />
+	</svg>
+);
+
+/** Kolba kukurydzy z kropek. */
+const panelLogo = (
+	<svg viewBox="0 0 32 32" aria-hidden="true" className="size-8">
+		<rect width="32" height="32" rx="10" className="fill-primary" />
+		<g className="fill-primary-foreground">
+			{[
+				[16, 7],
+				[16, 11.5],
+				[16, 16],
+				[16, 20.5],
+				[16, 25],
+				[11.5, 11.5],
+				[11.5, 16],
+				[11.5, 20.5],
+				[20.5, 11.5],
+				[20.5, 16],
+				[20.5, 20.5],
+			].map(([x, y]) => (
+				<circle key={`${x}-${y}`} cx={x} cy={y} r={1.75} />
+			))}
+		</g>
+	</svg>
+);
+
+const panelSections: SidebarSection[] = [
+	{
+		items: [
+			{
+				label: "Dashboard",
+				href: "#dashboard",
+				icon: navIcon(
+					"M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z",
+				),
+			},
+			{
+				label: "Orders",
+				href: "#orders",
+				count: 12,
+				icon: navIcon("M6 8h12l1 12H5L6 8ZM9 8a3 3 0 0 1 6 0"),
+			},
+			{
+				label: "Customers",
+				href: "#customers",
+				icon: navIcon(
+					"M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM3 20c0-3.5 2.5-6 6-6s6 2.5 6 6M16 4.5a3.5 3.5 0 0 1 0 6M18 14.5c2 .8 3 2.800 3 5.500",
+				),
+			},
+		],
+	},
+	{
+		label: "Management",
+		items: [
+			{
+				label: "Products",
+				icon: navIcon(
+					"m12 3 8 4.500v9L12 21l-8-4.500v-9L12 3ZM4 7.500l8 4.500 8-4.500M12 12v9",
+				),
+				items: [
+					{ label: "All products", href: "#products" },
+					{ label: "Categories", href: "#categories" },
+					{ label: "Inventory", href: "#inventory" },
+				],
+			},
+			{
+				label: "Reports",
+				href: "#reports",
+				icon: navIcon("M4 20h16M7 16v-5M12 16V5M17 16V9"),
+			},
+		],
+	},
+];
+
+const panelFooterItems: SidebarItem[] = [
+	{
+		label: "Settings",
+		href: "#settings",
+		icon: navIcon(
+			"M4 8h9M17 8h3M4 16h3M11 16h9M15 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM9 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z",
+		),
+	},
+];
+
+const footerProps = {
+	company: "cornUI Inc.",
+	description:
+		"We build simple tools for running an online business, from the first order to the yearly report.",
+	links: [
+		{ label: "Privacy Policy", href: "#privacy" },
+		{ label: "Terms of Service", href: "#terms" },
+	],
+};
+
+const orders = [
+	{ id: "1042", customer: "Anna Kowalska", total: 248 },
+	{ id: "1041", customer: "Jan Nowak", total: 96 },
+	{ id: "1040", customer: "Maria Silva", total: 512 },
+	{ id: "1039", customer: "Tom Becker", total: 74 },
+];
+
+/** Zaznacza bieżącą stronę w menu. */
+const withActive = (items: SidebarItem[], current: string) =>
+	items.map((item) => ({
+		...item,
+		active: item.href === current,
+		items: item.items?.map((sub) => ({
+			...sub,
+			active: sub.href === current,
+		})),
+	}));
+
+/** W przykładach linki zmieniają tylko bieżącą stronę, a nie adres. */
+const demoLinks =
+	(onNavigate?: (href: string) => void) =>
+	(event: MouseEvent<HTMLElement>) => {
+		const href = (event.target as HTMLElement)
+			.closest("a")
+			?.getAttribute("href");
+		if (!href) return;
+		event.preventDefault();
+		onNavigate?.(href);
+	};
+
+function PanelActions() {
+	return (
+		<>
+			<NotificationsPopover />
+			<DropdownMenu
+				align="end"
+				trigger={
+					<button
+						type="button"
+						aria-label="Account"
+						className="flex cursor-pointer rounded-full p-1 focus-visible:outline-2 focus-visible:outline-primary"
+					>
+						<Avatar name="Anna Kowalska" size="sm" />
+					</button>
+				}
+				items={[
+					{ label: "Profile", onSelect: () => {} },
+					{ label: "Billing", onSelect: () => {} },
+					{
+						label: "Sign out",
+						variant: "destructive",
+						onSelect: () => {},
+					},
+				]}
+			/>
+		</>
+	);
+}
+
+function PanelExample({
+	title,
+	className,
+}: {
+	title: string;
+	className?: string;
+}) {
+	const [current, setCurrent] = useState("#dashboard");
+	const pages = [
+		...panelSections.flatMap((section) => section.items),
+		...panelFooterItems,
+	].flatMap(
+		(item): { label: string; href?: string }[] => item.items ?? [item],
+	);
+	const page =
+		pages.find((item) => item.href === current)?.label ?? "Dashboard";
+	return (
+		<div className={className}>
+			<p className="mb-3 text-sm text-muted-foreground">{title}</p>
+			<div
+				onClick={demoLinks(
+					(href) =>
+						pages.some((item) => item.href === href) &&
+						setCurrent(href),
+				)}
+			>
+				<AppShell
+					className="h-180 rounded-panel border border-border"
+					sidebar={
+						<Sidebar
+							brand="cornUI"
+							caption="Admin"
+							logo={panelLogo}
+							sections={panelSections.map((section) => ({
+								...section,
+								items: withActive(section.items, current),
+							}))}
+							footerItems={withActive(panelFooterItems, current)}
+						/>
+					}
+					navbar={
+						<Navbar
+							breadcrumbs={[
+								{ label: "Admin", href: "#dashboard" },
+								{ label: page },
+							]}
+							search={
+								<Input
+									size="sm"
+									aria-label="Search"
+									placeholder="Search"
+									leftIcon={searchIcon}
+								/>
+							}
+							actions={<PanelActions />}
+						/>
+					}
+					footer={<Footer {...footerProps} />}
+				>
+					<div className="text-2xl font-medium tracking-tight">
+						{page}
+					</div>
+					<DashboardSummary />
+					<Table
+						className="mt-3"
+						size="sm"
+						aria-label="Latest orders"
+						data={orders}
+						getRowId={(order) => order.id}
+						columns={[
+							{
+								key: "id",
+								header: "Order",
+								cell: (order) => `#${order.id}`,
+							},
+							{ key: "customer", header: "Customer" },
+							{
+								key: "total",
+								header: "Total",
+								align: "right",
+								cell: (order) => `$${order.total}`,
+							},
+						]}
+					/>
+				</AppShell>
+			</div>
+		</div>
+	);
+}
+
+function AppShellDemo() {
+	return (
+		<div className="grid grid-cols-1 gap-10">
+			<PanelExample title="Wide screen" />
+			<PanelExample title="Phone" className="w-full max-w-sm" />
+		</div>
+	);
+}
+
+function SidebarDemo() {
+	const [current, setCurrent] = useState("#categories");
+	return (
+		<div className="flex flex-wrap gap-6" onClick={demoLinks(setCurrent)}>
+			{[false, true].map((collapsed) => (
+				<div
+					key={String(collapsed)}
+					className="h-140 overflow-hidden rounded-panel border border-border"
+				>
+					<Sidebar
+						aria-label={
+							collapsed ? "Collapsed example" : "Expanded example"
+						}
+						className="border-r-0"
+						brand="cornUI"
+						caption="Admin"
+						logo={panelLogo}
+						collapsed={collapsed}
+						sections={panelSections.map((section) => ({
+							...section,
+							items: withActive(section.items, current),
+						}))}
+						footerItems={withActive(panelFooterItems, current)}
+					/>
+				</div>
+			))}
+		</div>
+	);
+}
+
+function NavbarDemo() {
+	return (
+		<div
+			className="overflow-clip rounded-panel border border-border"
+			onClick={demoLinks()}
+		>
+			<Navbar
+				className="-mb-px"
+				breadcrumbs={[
+					{ label: "Admin", href: "#admin" },
+					{ label: "Products", href: "#products" },
+					{ label: "Categories" },
+				]}
+				search={
+					<Input
+						size="sm"
+						aria-label="Search"
+						placeholder="Search"
+						leftIcon={searchIcon}
+					/>
+				}
+				actions={<PanelActions />}
+			/>
+		</div>
+	);
+}
+
+function FooterDemo() {
+	return (
+		<div className="grid grid-cols-1 gap-6" onClick={demoLinks()}>
+			<Footer {...footerProps} className="rounded-panel border" />
+			<Footer
+				{...footerProps}
+				description={undefined}
+				className="rounded-panel border"
+			/>
+		</div>
+	);
+}
+
+const components: ComponentEntry[] = [
+	{
+		id: "button",
+		name: "Button",
+		description:
+			"Button with variants (primary, secondary, outline, ghost, destructive), sizes (sm, md, lg), disabled state, focus preview, icons (left, right, icon only), loading and fullWidth.",
+		render: () => (
+			<>
+				<ButtonMatrix />
+				<ButtonIconMatrix />
+				<div className="mt-10 max-w-sm">
+					<h3 className="mb-2 text-base font-medium">fullWidth</h3>
+					<Button fullWidth>Full width</Button>
+				</div>
+			</>
+		),
+	},
+	{
+		id: "badge",
+		name: "Badge",
+		description:
+			"Rounded label. The status icon is chosen by name: info, success, warning, error, loading. A Badge can be a button (onClick) or a link (href).",
+		render: () => (
+			<>
+				<BadgeMatrix />
+				<BadgeSizeMatrix />
+				<BadgeInteractive />
+			</>
+		),
+	},
+	{
+		id: "alert",
+		name: "Alert",
+		description:
+			"Message styled like buttons: primary, secondary, destructive variants; status icons; loading with a spinner.",
+		render: () => <AlertMatrix />,
+	},
+	{
+		id: "tooltip",
+		name: "Tooltip",
+		description:
+			"Hint shown on hover or keyboard focus. Positions: top, bottom, left, right. Escape closes it.",
+		render: () => <TooltipDemo />,
+	},
+	{
+		id: "skeleton",
+		name: "Skeleton",
+		description:
+			"Gray placeholder while content loads. Shapes: text, circle, rect. A container with content has aria-busy and hidden “Loading…” text.",
+		render: () => <SkeletonDemo />,
+	},
+	{
+		id: "progress",
+		name: "Progress",
+		description:
+			"Progress bar with the progressbar role. Variant: primary. Without a value it runs in indeterminate mode.",
+		render: () => <ProgressDemo />,
+	},
+	{
+		id: "separator",
+		name: "Separator",
+		description:
+			"Line separating content. Horizontal and vertical, optionally with text in the middle. Decorative by default.",
+		render: () => <SeparatorDemo />,
+	},
+	{
+		id: "dropdown",
+		name: "DropdownMenu",
+		description:
+			"Dropdown menu. Arrows, Home and End move between items, Escape closes and returns focus, a click outside closes it. Items can be disabled or destructive.",
+		render: () => <DropdownDemo />,
+	},
+	{
+		id: "avatar",
+		name: "Avatar",
+		description:
+			"Person avatar: photo or initials. A group overlaps avatars and shows a “+N” counter. Sizes: xs, sm, md, lg, xl.",
+		render: () => <AvatarDemo />,
+	},
+	{
+		id: "card",
+		name: "Card",
+		description:
+			"Content container with a border from the border token. Parts: CardHeader, CardTitle, CardDescription, CardContent, CardFooter.",
+		render: () => <CardDemo />,
+	},
+	{
+		id: "dialog",
+		name: "Dialog",
+		description:
+			"Modal window in a portal. Locks scrolling, loops Tab, Escape closes it and returns focus to the button that opened it. Sizes: sm, md, lg.",
+		render: () => <DialogDemo />,
+	},
+	{
+		id: "select",
+		name: "Select",
+		description:
+			"Listbox with a button trigger. Options can have icons (e.g. flags) and descriptions. Long lists scroll. Arrows move, Home/End jump, a letter jumps to the next option starting with it, Enter or Space picks, Escape closes and returns focus.",
+		render: () => <SelectDemo />,
+	},
+	{
+		id: "input",
+		name: "Input",
+		description:
+			"Text field with sizes (sm, md, lg), label, hint, error, left icon and a right slot.",
+		render: () => <InputDemo />,
+	},
+	{
+		id: "textarea",
+		name: "Textarea",
+		description:
+			"Field for longer text. Label, hint and error work like in Input. It can grow with the text.",
+		render: () => <TextareaDemo />,
+	},
+	{
+		id: "checkbox",
+		name: "Checkbox",
+		description:
+			"One or many choices. Has a partial state, a description and an error.",
+		render: () => <CheckboxDemo />,
+	},
+	{
+		id: "radio",
+		name: "RadioGroup",
+		description:
+			"One choice from a few visible options, as a plain list or as cards.",
+		render: () => <RadioDemo />,
+	},
+	{
+		id: "switch",
+		name: "Switch",
+		description: "Turns a setting on or off right away.",
+		render: () => <SwitchDemo />,
+	},
+	{
+		id: "tabs",
+		name: "Tabs",
+		description:
+			"Switches between views in one place. Left and right arrows change the tab, Home and End go to the edges. On a narrow screen the tabs scroll sideways.",
+		render: () => <TabsDemo />,
+	},
+	{
+		id: "pagination",
+		name: "Pagination",
+		description:
+			"Moves between pages. Long ranges are shortened with “…”, and the buttons stay in place. On a narrow screen it shows “3 / 12”.",
+		render: () => <PaginationDemo />,
+	},
+	{
+		id: "table",
+		name: "Table",
+		description:
+			"Data table with sorting, row selection, pages, loading and an empty state. Click a header to sort.",
+		render: () => <TableDemo />,
+	},
+	{
+		id: "toast",
+		name: "Toast",
+		description:
+			"Short message at the top of the screen, called from anywhere with toast(). Up to three stack, and hovering pauses the timer.",
+		render: () => <ToastDemo />,
+	},
+	{
+		id: "combobox",
+		name: "Combobox",
+		description:
+			"Select with search. Type to filter, arrows and Enter to choose. Accents and letter case do not matter.",
+		render: () => <ComboboxDemo />,
+	},
+	{
+		id: "slider",
+		name: "Slider",
+		description:
+			"Picks a number by dragging, clicking the track or using arrow keys. RangeSlider has two handles.",
+		render: () => <SliderDemo />,
+	},
+	{
+		id: "date-picker",
+		name: "DatePicker",
+		description:
+			"Picks a day or a range of days. Click the month name to jump to another month or year.",
+		render: () => <DatePickerDemo />,
+	},
+	{
+		id: "sheet",
+		name: "Sheet",
+		description:
+			"Panel attached to an edge of the screen: right, left, top or bottom. On a phone the side panels come from the bottom, and a swipe closes them.",
+		render: () => <SheetDemo />,
+	},
+	{
+		id: "app-shell",
+		name: "AppShell",
+		description:
+			"Admin panel layout that joins the Sidebar, Navbar and Footer. Below 768 px the sidebar moves into a menu.",
+		render: () => <AppShellDemo />,
+	},
+	{
+		id: "sidebar",
+		name: "Sidebar",
+		description:
+			"Side menu with sections, counters and nested pages. It collapses to icons with tooltips.",
+		render: () => <SidebarDemo />,
+	},
+	{
+		id: "navbar",
+		name: "Navbar",
+		description:
+			"Top bar of an admin panel: breadcrumbs, search, notifications and the account menu.",
+		render: () => <NavbarDemo />,
+	},
+	{
+		id: "footer",
+		name: "Footer",
+		description:
+			"A short note about the company with links to the privacy policy and terms. Without the note it is a single row.",
+		render: () => <FooterDemo />,
+	},
+	{
+		id: "popover",
+		name: "Popover",
+		description:
+			"Small window next to a button with any content: filters, a short form or notifications.",
+		render: () => <PopoverDemo />,
+	},
+	{
+		id: "accordion",
+		name: "Accordion",
+		description:
+			"Sections that open and close, for settings or questions. One or several can stay open.",
+		render: () => <AccordionDemo />,
+	},
+	{
+		id: "stepper",
+		name: "Stepper",
+		description:
+			"Progress through a process with a few steps. In a narrow space it shows only the name of the current step.",
+		render: () => <StepperDemo />,
+	},
+	{
+		id: "timeline",
+		name: "Timeline",
+		description:
+			"History of events, such as changes to an order or the activity of a user.",
+		render: () => <TimelineDemo />,
+	},
+	{
+		id: "stat",
+		name: "Stat",
+		description:
+			"Card with one number and how it changed. Red marks a change for the worse.",
+		render: () => <StatDemo />,
+	},
+	{
+		id: "chart",
+		name: "Chart",
+		description:
+			"Line, area or bar chart. Point at it or use the arrow keys to read exact values.",
+		render: () => <ChartDemo />,
+	},
+	{
+		id: "file-upload",
+		name: "FileUpload",
+		description:
+			"Drop files or click to browse. It checks the type, size and number of files.",
+		render: () => <FileUploadDemo />,
+	},
+	{
+		id: "empty-state",
+		name: "EmptyState",
+		description:
+			"What people see when there is nothing to show yet, with a hint what to do next.",
+		render: () => <EmptyStateDemo />,
+	},
+	{
+		id: "form",
+		name: "Form example",
+		description: "All fields together. Submit it empty to see the errors.",
+		render: () => <FormDemo />,
+	},
+];
+
+const tokenColors = [
+	{ name: "background", className: "bg-background" },
+	{ name: "surface", className: "bg-surface" },
+	{ name: "popover", className: "bg-popover" },
+	{ name: "foreground", className: "bg-foreground" },
+	{ name: "muted-foreground", className: "bg-muted-foreground" },
+	{ name: "primary", className: "bg-primary" },
+	{ name: "secondary", className: "bg-secondary" },
+	{ name: "accent", className: "bg-accent" },
+	{ name: "destructive", className: "bg-destructive" },
+	{ name: "destructive-text", className: "bg-destructive-text" },
+	{ name: "border", className: "bg-border" },
+	{ name: "border-control", className: "bg-border-control" },
+];
+
+/* ---------- Page ---------- */
+
+function Section({
+	id,
+	title,
+	description,
+	children,
+}: {
+	id: string;
+	title: string;
+	description?: string;
+	children: ReactNode;
+}) {
+	return (
+		<section
+			id={id}
+			className="scroll-mt-8 border-b border-border py-16 last:border-b-0"
+		>
+			<h2 className="text-3xl font-medium tracking-tight">{title}</h2>
+			{description && (
+				<p className="mt-3 max-w-2xl text-pretty text-muted-foreground">
+					{description}
+				</p>
+			)}
+			<div className="mt-10">{children}</div>
+		</section>
+	);
+}
+
+export function App() {
+	return (
+		<div className="flex min-h-screen bg-background text-foreground">
+			<aside className="sticky top-0 hidden h-screen w-56 shrink-0 overflow-y-auto border-r border-border p-6 md:block">
+				<div className="px-3 text-lg font-medium tracking-tight">
+					cornUI
+				</div>
+				<div className="mb-8 px-3 font-mono text-xs text-muted-foreground">
+					v{pkg.version}
+				</div>
+				<nav className="flex flex-col gap-1 text-sm">
+					<a
+						href="#tokens"
+						className="rounded-control px-3 py-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+					>
+						Tokens
+					</a>
+					{components.map((c) => (
+						<a
+							key={c.id}
+							href={`#${c.id}`}
+							className="rounded-control px-3 py-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+						>
+							{c.name}
+						</a>
+					))}
+				</nav>
+			</aside>
+
+			<Toaster />
+			<main className="min-w-0 overflow-x-clip flex-1 px-6 md:px-12">
+				<header className="showcase-hero -mx-6 border-b border-border px-6 pb-20 pt-32 md:-mx-12 md:px-12">
+					<h1 className="text-5xl font-medium tracking-tighter md:text-7xl">
+						cornUI
+					</h1>
+					<p className="mt-5 max-w-md text-lg text-muted-foreground">
+						All library components, every variant and state in one
+						place.
+					</p>
+				</header>
+
+				<Section
+					id="tokens"
+					title="Tokens"
+					description="CSS variables from @theme in src/theme.css."
+				>
+					<div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+						{tokenColors.map((t) => (
+							<div key={t.name}>
+								<div
+									className={`${t.className} h-16 rounded-2xl border border-border`}
+								/>
+								<div className="mt-2 font-mono text-xs text-muted-foreground">
+									{t.name}
+								</div>
+							</div>
+						))}
+					</div>
+				</Section>
+
+				{components.map((c) => (
+					<Section
+						key={c.id}
+						id={c.id}
+						title={c.name}
+						description={c.description}
+					>
+						{c.render()}
+					</Section>
+				))}
+			</main>
+		</div>
+	);
+}

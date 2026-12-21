@@ -1,0 +1,5 @@
+/* Gotowy arkusz dla aplikacji bez Tailwinda. Zawiera tylko klasy użyte w komponentach. */
+@import "tailwindcss" source(none);
+@import "./theme.css";
+@source "./components";
+@source "./lib";
