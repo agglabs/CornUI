@@ -103,3 +103,7 @@ Without Tailwind, use `:root` instead of `@theme`. All variables are in [`src/th
 - Table sorts and pages only the rows you give it. It does not load data from a server.
 - FileUpload only picks files. Your app sends them and passes the progress through `getStatus`.
 - Some built-in texts are in English and cannot be changed yet.
+
+## License
+
+[MIT](LICENSE)

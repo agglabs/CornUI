@@ -35,7 +35,7 @@
 		"tailwindcss",
 		"components"
 	],
-	"license": "UNLICENSED",
+	"license": "MIT",
 	"peerDependencies": {
 		"react": ">=18",
 		"react-dom": ">=18"
