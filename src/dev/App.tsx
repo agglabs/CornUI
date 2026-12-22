@@ -20,6 +20,8 @@ import {
 	type SidebarSection,
 } from "../components/Sidebar";
 import { Footer } from "../components/Footer";
+import { ConfirmDialogDemo, ServerTableDemo } from "./tableDemos";
+import { CodeInputDemo, PasswordInputDemo, SsoButtonDemo } from "./authDemos";
 import {
 	ChartDemo,
 	DashboardSummary,
@@ -3212,6 +3214,13 @@ const components: ComponentEntry[] = [
 		render: () => <DialogDemo />,
 	},
 	{
+		id: "confirm-dialog",
+		name: "ConfirmDialog",
+		description:
+			"Question before an important action. It waits for the action to finish and shows an error if it fails.",
+		render: () => <ConfirmDialogDemo />,
+	},
+	{
 		id: "select",
 		name: "Select",
 		description:
@@ -3224,6 +3233,20 @@ const components: ComponentEntry[] = [
 		description:
 			"Text field with sizes (sm, md, lg), label, hint, error, left icon and a right slot.",
 		render: () => <InputDemo />,
+	},
+	{
+		id: "password-input",
+		name: "PasswordInput",
+		description:
+			"Password field with an eye button. For a new password it can show how strong it is.",
+		render: () => <PasswordInputDemo />,
+	},
+	{
+		id: "code-input",
+		name: "CodeInput",
+		description:
+			"Boxes for a code from an app or a text message, or a longer recovery code with letters. You can paste the whole code.",
+		render: () => <CodeInputDemo />,
 	},
 	{
 		id: "textarea",
@@ -3272,6 +3295,13 @@ const components: ComponentEntry[] = [
 		description:
 			"Data table with sorting, row selection, pages, loading and an empty state. Click a header to sort.",
 		render: () => <TableDemo />,
+	},
+	{
+		id: "server-table",
+		name: "Table, server data",
+		description:
+			"The server sorts, filters and sends one page at a time. Select rows on any page to delete them together.",
+		render: () => <ServerTableDemo />,
 	},
 	{
 		id: "toast",
@@ -3391,6 +3421,13 @@ const components: ComponentEntry[] = [
 		description:
 			"What people see when there is nothing to show yet, with a hint what to do next.",
 		render: () => <EmptyStateDemo />,
+	},
+	{
+		id: "sso-button",
+		name: "SsoButton",
+		description:
+			"Sign in with One, Google, Microsoft, Apple, GitHub or a passkey. Your app starts the sign-in.",
+		render: () => <SsoButtonDemo />,
 	},
 	{
 		id: "form",

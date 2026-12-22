@@ -42,6 +42,8 @@ export interface DialogProps {
 	closeOnOverlayClick?: boolean;
 	/** Szerokość okna. Domyślnie md. */
 	size?: "sm" | "md" | "lg";
+	/** `alertdialog` dla pytań, na które trzeba odpowiedzieć. Zwykle przez ConfirmDialog. */
+	role?: "dialog" | "alertdialog";
 	children: ReactNode;
 }
 
@@ -55,6 +57,7 @@ export function Dialog({
 	onOpenChange,
 	closeOnOverlayClick = true,
 	size = "md",
+	role = "dialog",
 	children,
 }: DialogProps) {
 	const titleId = useId();
@@ -77,7 +80,7 @@ export function Dialog({
 				/>
 				<div
 					ref={panelRef}
-					role="dialog"
+					role={role}
 					aria-modal="true"
 					aria-labelledby={titleId}
 					aria-describedby={descriptionId}

@@ -70,9 +70,9 @@ In the Next.js app router, a file that passes functions such as `onClick` needs 
 ## Components
 
 - **Layout:** AppShell, Sidebar, Navbar, Footer, Card, Separator
-- **Forms:** Input, Textarea, Select, Combobox, Checkbox, RadioGroup, Switch, Slider, RangeSlider, DatePicker, DateRangePicker, FileUpload
+- **Forms:** Input, PasswordInput, CodeInput, Textarea, Select, Combobox, Checkbox, RadioGroup, Switch, Slider, RangeSlider, DatePicker, DateRangePicker, FileUpload, SsoButton
 - **Data:** Table, Pagination, Stat, Chart, Timeline, Badge, Avatar
-- **Overlays:** Dialog, Sheet, Popover, DropdownMenu, Tooltip, Toaster
+- **Overlays:** Dialog, ConfirmDialog, Sheet, Popover, DropdownMenu, Tooltip, Toaster
 - **Feedback:** Alert, Progress, Skeleton, EmptyState
 - **Navigation:** Button, Tabs, Accordion, Stepper
 
@@ -82,6 +82,31 @@ To see them all with examples, clone this repository and start the showcase:
 npm install
 npm run dev
 ```
+
+## Table with data from a server
+
+`useServerTable` asks your server for one page at a time and handles loading, errors and slow answers.
+
+```tsx
+const { tableProps, reload } = useServerTable({
+	filters: { search },
+	load: async ({ page, pageSize, sort, filters, signal }) => {
+		const query = new URLSearchParams({
+			page: String(page),
+			pageSize: String(pageSize),
+			search: filters.search,
+			sort: sort ? `${sort.key}:${sort.direction}` : "",
+		});
+		const response = await fetch(`/api/orders?${query}`, { signal });
+		if (!response.ok) throw new Error("Orders did not load");
+		return response.json(); // { rows: Order[], total: number }
+	},
+});
+
+<Table {...tableProps} aria-label="Orders" columns={columns} getRowId={(order) => order.id} />;
+```
+
+Call `reload()` after you add, change or delete something.
 
 ## Change the look
 
@@ -100,7 +125,6 @@ Without Tailwind, use `:root` instead of `@theme`. All variables are in [`src/th
 
 ## Good to know
 
-- Table sorts and pages only the rows you give it. It does not load data from a server.
 - FileUpload only picks files. Your app sends them and passes the progress through `getStatus`.
 - Some built-in texts are in English and cannot be changed yet.
 

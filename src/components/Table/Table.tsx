@@ -1,5 +1,6 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import { Button } from "../Button";
 import { Checkbox } from "../Checkbox";
 import { Pagination } from "../Pagination";
 import { Skeleton } from "../Skeleton";
@@ -36,15 +37,33 @@ export interface TableProps<T> {
 	"aria-label": string;
 	/** Sortowanie na start. */
 	defaultSort?: TableSort;
+	/** Sortowanie trzymane przez rodzica; `null` to brak sortowania. */
+	sort?: TableSort | null;
+	onSortChange?: (sort: TableSort | undefined) => void;
+	/** Strona trzymana przez rodzica, liczona od 1. */
+	page?: number;
+	onPageChange?: (page: number) => void;
+	/**
+	 * Liczba wszystkich wierszy na serwerze. Podanie wyłącza sortowanie i strony
+	 * w przeglądarce: `data` to wtedy tylko bieżąca strona. Najprościej przez `useServerTable`.
+	 */
+	rowCount?: number;
 	/** Liczba wierszy na stronie. Bez niej widać wszystkie. */
 	pageSize?: number;
 	/** Id zaznaczonych wierszy. Podanie włącza kolumnę z checkboxami. */
 	selectedIds?: string[];
 	onSelectionChange?: (ids: string[]) => void;
+	/** Przyciski dla zaznaczonych wierszy, np. „Delete”. Widać je pod tabelą. */
+	selectionActions?: ReactNode;
 	/** Nazwa wiersza przy checkboxie. Domyślnie wartość pierwszej kolumny. */
 	getRowLabel?: (row: T) => string;
-	/** Pokazuje szare wiersze zamiast danych. */
+	/** Pokazuje szare wiersze. Dane z serwera, które już są, zostają przygaszone. */
 	loading?: boolean;
+	/** Nie udało się pobrać danych. Zamiast wierszy widać komunikat. */
+	failed?: boolean;
+	/** Przycisk „Try again” przy błędzie. */
+	onRetry?: () => void;
+	errorMessage?: ReactNode;
 	/** Treść, gdy nie ma danych. */
 	emptyMessage?: ReactNode;
 	size?: "sm" | "md" | "lg";
@@ -97,8 +116,9 @@ function SortIcon({ direction }: { direction?: "asc" | "desc" }) {
 }
 
 /**
- * Tabela danych z sortowaniem, zaznaczaniem i stronami. Sortuje i dzieli na strony
- * w przeglądarce, więc `data` to wszystkie wiersze. Na wąskim ekranie przewija się w bok.
+ * Tabela danych z sortowaniem, zaznaczaniem i stronami. Domyślnie sortuje i dzieli na strony
+ * w przeglądarce, więc `data` to wszystkie wiersze. Z `rowCount` robi to serwer.
+ * Na wąskim ekranie przewija się w bok.
  */
 export function Table<T>({
 	columns,
@@ -106,21 +126,41 @@ export function Table<T>({
 	getRowId,
 	"aria-label": ariaLabel,
 	defaultSort,
+	sort: sortProp,
+	onSortChange,
+	page: pageProp,
+	onPageChange,
+	rowCount,
 	pageSize,
 	selectedIds,
 	onSelectionChange,
+	selectionActions,
 	getRowLabel,
 	loading = false,
+	failed = false,
+	onRetry,
+	errorMessage = "The data did not load.",
 	emptyMessage = "No results",
 	size = "md",
 	className,
 }: TableProps<T>) {
-	const [sort, setSort] = useState<TableSort | undefined>(defaultSort);
-	const [requestedPage, setPage] = useState(1);
+	const [internalSort, setInternalSort] = useState<TableSort | undefined>(
+		defaultSort,
+	);
+	const [internalPage, setInternalPage] = useState(1);
+	const server = rowCount !== undefined;
+	const sort =
+		sortProp === undefined ? internalSort : (sortProp ?? undefined);
+	const requestedPage = pageProp ?? internalPage;
+
+	const setPage = (next: number) => {
+		setInternalPage(next);
+		if (next !== requestedPage) onPageChange?.(next);
+	};
 
 	const sorted = useMemo(() => {
 		const column = columns.find((c) => c.key === sort?.key);
-		if (!sort || !column) return data;
+		if (server || !sort || !column) return data;
 		const valueOf = (row: T) =>
 			column.sortValue
 				? column.sortValue(row)
@@ -134,24 +174,31 @@ export function Table<T>({
 				return Number(a == null) - Number(b == null);
 			return sign * compare(a, b);
 		});
-	}, [data, columns, sort]);
+	}, [data, columns, sort, server]);
 
-	const pageCount = pageSize
-		? Math.max(1, Math.ceil(sorted.length / pageSize))
-		: 1;
+	const total = rowCount ?? sorted.length;
+	const pageCount = pageSize ? Math.max(1, Math.ceil(total / pageSize)) : 1;
 	// Po odfiltrowaniu danych obecna strona może już nie istnieć.
 	const page = Math.min(requestedPage, pageCount);
 	const start = pageSize ? (page - 1) * pageSize : 0;
-	const rows = pageSize ? sorted.slice(start, start + pageSize) : sorted;
+	const rows =
+		pageSize && !server ? sorted.slice(start, start + pageSize) : sorted;
+	// Przy zmianie strony stare wiersze zostają, więc tabela nie skacze.
+	const refreshing = loading && server && rows.length > 0 && !failed;
+	const placeholder = loading && !refreshing;
+	const showError = failed && !loading;
+	const showRows = !placeholder && !showError;
 
 	const toggleSort = (key: string) => {
+		const next: TableSort | undefined =
+			sort?.key !== key
+				? { key, direction: "asc" }
+				: sort.direction === "asc"
+					? { key, direction: "desc" }
+					: undefined;
 		setPage(1);
-		setSort((prev) => {
-			if (prev?.key !== key) return { key, direction: "asc" };
-			return prev.direction === "asc"
-				? { key, direction: "desc" }
-				: undefined;
-		});
+		setInternalSort(next);
+		onSortChange?.(next);
 	};
 
 	const selectable = selectedIds !== undefined;
@@ -175,7 +222,9 @@ export function Table<T>({
 	const cellClass = cellSizes[size];
 	const checkClass = cn(cellClass, "w-px pr-0");
 	const showFooter =
-		!loading && data.length > 0 && (pageSize !== undefined || selectable);
+		showRows &&
+		((rows.length > 0 && (pageSize !== undefined || selectable)) ||
+			selected.size > 0);
 
 	return (
 		<div
@@ -202,7 +251,9 @@ export function Table<T>({
 										indeterminate={
 											selectedOnPage > 0 && !allOnPage
 										}
-										disabled={loading || rows.length === 0}
+										disabled={
+											!showRows || rows.length === 0
+										}
 										onChange={() =>
 											setSelected(pageIds, !allOnPage)
 										}
@@ -257,8 +308,35 @@ export function Table<T>({
 							})}
 						</tr>
 					</thead>
-					<tbody className="[&>tr:last-child]:border-b-0">
-						{loading &&
+					<tbody
+						className={cn(
+							"transition-opacity duration-200 [&>tr:last-child]:border-b-0",
+							refreshing && "opacity-40",
+						)}
+					>
+						{showError && (
+							<tr>
+								<td
+									colSpan={
+										columns.length + (selectable ? 1 : 0)
+									}
+									className="h-40 px-5 text-center text-sm"
+								>
+									<div role="alert">{errorMessage}</div>
+									{onRetry && (
+										<Button
+											variant="outline"
+											size="sm"
+											className="mt-4"
+											onClick={onRetry}
+										>
+											Try again
+										</Button>
+									)}
+								</td>
+							</tr>
+						)}
+						{placeholder &&
 							Array.from(
 								{ length: Math.min(pageSize ?? 5, 10) },
 								(_, i) => (
@@ -295,7 +373,7 @@ export function Table<T>({
 									</tr>
 								),
 							)}
-						{!loading && rows.length === 0 && (
+						{showRows && rows.length === 0 && (
 							<tr>
 								<td
 									colSpan={
@@ -307,7 +385,7 @@ export function Table<T>({
 								</td>
 							</tr>
 						)}
-						{!loading &&
+						{showRows &&
 							rows.map((row) => {
 								const id = getRowId(row);
 								const isSelected = selected.has(id);
@@ -366,14 +444,28 @@ export function Table<T>({
 			</div>
 			{showFooter && (
 				<div className="flex min-h-14 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border px-5 py-2.5">
-					<p
-						aria-live="polite"
-						className="text-sm tabular-nums text-muted-foreground"
-					>
-						{selectable && selected.size > 0
-							? `${selected.size} selected`
-							: `${start + 1}–${start + rows.length} of ${sorted.length}`}
-					</p>
+					<div className="flex flex-wrap items-center gap-2">
+						<p
+							aria-live="polite"
+							className="mr-1 text-sm tabular-nums text-muted-foreground"
+						>
+							{selectable && selected.size > 0
+								? `${selected.size} selected`
+								: `${start + 1}–${start + rows.length} of ${total}`}
+						</p>
+						{selected.size > 0 && selectionActions && (
+							<>
+								{selectionActions}
+								<Button
+									variant="ghost"
+									size="sm"
+									onClick={() => onSelectionChange?.([])}
+								>
+									Clear
+								</Button>
+							</>
+						)}
+					</div>
 					{pageCount > 1 && (
 						<Pagination
 							size="sm"
