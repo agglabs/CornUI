@@ -66,7 +66,7 @@ export function Navbar({
 							onClick={() => shell.setMenuOpen(true)}
 							className={cn(iconButton, "@3xl:hidden")}
 						>
-							<ShellIcon name="menu" />
+							<ShellIcon name="sidebar" />
 						</Button>
 						<Button
 							variant="ghost"

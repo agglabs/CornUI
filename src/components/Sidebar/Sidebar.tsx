@@ -260,15 +260,33 @@ function Sections({
 
 function AccountMenu({
 	account,
-	collapsed,
+	variant,
 	onNavigate,
 }: {
 	account: SidebarAccount;
-	collapsed: boolean;
+	/** `row` na dole menu, `avatar` w zwiniętym sidebarze, `bar` w górnym pasku na telefonie. */
+	variant: "row" | "avatar" | "bar";
 	onNavigate?: () => void;
 }) {
+	const bar = variant === "bar";
+	const avatar = <Avatar name={account.name} src={account.src} size="sm" />;
+	const text = (
+		<span
+			className={cn("flex min-w-0 flex-1 flex-col", bar && "text-right")}
+		>
+			<span className="truncate font-medium leading-tight">
+				{account.name}
+			</span>
+			{account.caption && (
+				<span className="truncate text-xs leading-tight text-muted-foreground">
+					{account.caption}
+				</span>
+			)}
+		</span>
+	);
 	return (
 		<DropdownMenu
+			align={bar ? "end" : "start"}
 			items={account.items.map((item) => ({
 				...item,
 				onSelect: () => {
@@ -284,24 +302,16 @@ function AccountMenu({
 						rowClass,
 						// Awatar ma z każdej strony ten sam odstęp, 4 px.
 						"text-foreground",
-						collapsed
-							? "w-8 px-0 pointer-coarse:h-8"
-							: "h-10 w-full pl-1 pr-3",
+						variant === "avatar" && "w-8 px-0 pointer-coarse:h-8",
+						variant === "row" && "h-10 w-full pl-1 pr-3",
+						bar && "h-10 max-w-full pl-4 pr-1",
 					)}
 				>
-					<Avatar name={account.name} src={account.src} size="sm" />
-					{!collapsed && (
+					{bar && text}
+					{avatar}
+					{variant === "row" && (
 						<>
-							<span className="flex min-w-0 flex-1 flex-col">
-								<span className="truncate font-medium leading-tight">
-									{account.name}
-								</span>
-								{account.caption && (
-									<span className="truncate text-xs leading-tight text-muted-foreground">
-										{account.caption}
-									</span>
-								)}
-							</span>
+							{text}
 							<svg
 								viewBox="0 0 24 24"
 								fill="none"
@@ -325,7 +335,7 @@ function AccountMenu({
 /**
  * Boczne menu panelu. Zwija się do samych ikon z podpowiedziami, a na wąskim ekranie
  * wysuwa się z lewej jako Sheet. W AppShell sterują tym przyciski w Navbar, a gdy go nie ma,
- * przycisk obok logo i mały pasek z menu na telefonie.
+ * przycisk obok logo, a na telefonie mały pasek z przyciskiem menu i kontem.
  */
 export function Sidebar({
 	brand,
@@ -386,7 +396,7 @@ export function Sidebar({
 	return (
 		<>
 			{standalone && (
-				<div className="flex h-14 shrink-0 items-center gap-1 border-b border-border px-2.5 @3xl:hidden">
+				<div className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border px-2.5 @3xl:hidden">
 					<Button
 						variant="ghost"
 						size="icon"
@@ -396,11 +406,13 @@ export function Sidebar({
 						onClick={() => shell.setMenuOpen(true)}
 						className="size-8 text-muted-foreground"
 					>
-						<ShellIcon name="menu" />
+						<ShellIcon name="sidebar" />
 					</Button>
-					<div className="flex min-w-0 items-center gap-1.5">
-						{header(false)}
-					</div>
+					{account && (
+						<div className="flex min-w-0 max-w-64 justify-end *:min-w-0">
+							<AccountMenu account={account} variant="bar" />
+						</div>
+					)}
 				</div>
 			)}
 			<aside
@@ -469,7 +481,10 @@ export function Sidebar({
 				</nav>
 				{account && (
 					<div className="grid shrink-0 grid-cols-1 border-t border-border p-2.5">
-						<AccountMenu account={account} collapsed={collapsed} />
+						<AccountMenu
+							account={account}
+							variant={collapsed ? "avatar" : "row"}
+						/>
 					</div>
 				)}
 			</aside>
@@ -480,7 +495,7 @@ export function Sidebar({
 					side="left"
 					bottomOnPhone={false}
 					size="sm"
-					className="w-72 max-w-[85vw] bg-background pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
+					className="bg-background sm:w-72 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
 				>
 					<div className="flex h-14 shrink-0 items-center gap-1.5 border-b border-border px-2.5">
 						<SheetTitle className="flex min-w-0 flex-1 items-center gap-1.5">
@@ -516,7 +531,7 @@ export function Sidebar({
 						<div className="grid shrink-0 grid-cols-1 border-t border-border p-2.5">
 							<AccountMenu
 								account={account}
-								collapsed={false}
+								variant="row"
 								onNavigate={mobileRow.onNavigate}
 							/>
 						</div>
