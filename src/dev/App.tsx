@@ -17,6 +17,7 @@ import { AppShell } from "../components/AppShell";
 import {
 	Sidebar,
 	type SidebarItem,
+	type SidebarAccount,
 	type SidebarSection,
 } from "../components/Sidebar";
 import { Footer } from "../components/Footer";
@@ -2800,29 +2801,49 @@ const navIcon = (d: string) => (
 	</svg>
 );
 
-/** Kolba kukurydzy z kropek. */
+/** Znak One, ten sam co w SsoButton. */
 const panelLogo = (
-	<svg viewBox="0 0 32 32" aria-hidden="true" className="size-8">
-		<rect width="32" height="32" rx="10" className="fill-primary" />
-		<g className="fill-primary-foreground">
-			{[
-				[16, 7],
-				[16, 11.5],
-				[16, 16],
-				[16, 20.5],
-				[16, 25],
-				[11.5, 11.5],
-				[11.5, 16],
-				[11.5, 20.5],
-				[20.5, 11.5],
-				[20.5, 16],
-				[20.5, 20.5],
-			].map(([x, y]) => (
-				<circle key={`${x}-${y}`} cx={x} cy={y} r={1.75} />
-			))}
-		</g>
+	<svg
+		viewBox="0 0 24 24"
+		fill="currentColor"
+		aria-hidden="true"
+		className="size-5.5"
+	>
+		<path
+			fillRule="evenodd"
+			d="M12 0H20V7H24V14H20V21H12V24H4V17H0V10H4V3H12ZM12 7H16V14H12V17H8V10H12Z"
+		/>
 	</svg>
 );
+
+const panelAccount: SidebarAccount = {
+	name: "Anna Kowalska",
+	caption: "anna@example.com",
+	items: [
+		{
+			label: "Profile",
+			icon: navIcon(
+				"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.5 20.5c0-3.5 3.3-5.5 7.5-5.5s7.5 2 7.5 5.5",
+			),
+			onSelect: () => {},
+		},
+		{
+			label: "Billing",
+			icon: navIcon(
+				"M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3 10h18M7 15h3",
+			),
+			onSelect: () => {},
+		},
+		{
+			label: "Sign out",
+			icon: navIcon(
+				"M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9",
+			),
+			variant: "destructive",
+			onSelect: () => {},
+		},
+	],
+};
 
 const panelSections: SidebarSection[] = [
 	{
@@ -2934,7 +2955,7 @@ function PanelActions() {
 						aria-label="Account"
 						className="flex cursor-pointer rounded-full p-1 focus-visible:outline-2 focus-visible:outline-primary"
 					>
-						<Avatar name="Anna Kowalska" size="sm" />
+						<Avatar name="Anna Kowalska" size="xs" />
 					</button>
 				}
 				items={[
@@ -2953,9 +2974,11 @@ function PanelActions() {
 
 function PanelExample({
 	title,
+	navbar = false,
 	className,
 }: {
 	title: string;
+	navbar?: boolean;
 	className?: string;
 }) {
 	const [current, setCurrent] = useState("#dashboard");
@@ -2981,32 +3004,34 @@ function PanelExample({
 					className="h-180 rounded-panel border border-border"
 					sidebar={
 						<Sidebar
-							brand="cornUI"
-							caption="Admin"
+							brand="One"
 							logo={panelLogo}
 							sections={panelSections.map((section) => ({
 								...section,
 								items: withActive(section.items, current),
 							}))}
 							footerItems={withActive(panelFooterItems, current)}
+							account={panelAccount}
 						/>
 					}
 					navbar={
-						<Navbar
-							breadcrumbs={[
-								{ label: "Admin", href: "#dashboard" },
-								{ label: page },
-							]}
-							search={
-								<Input
-									size="sm"
-									aria-label="Search"
-									placeholder="Search"
-									leftIcon={searchIcon}
-								/>
-							}
-							actions={<PanelActions />}
-						/>
+						navbar && (
+							<Navbar
+								breadcrumbs={[
+									{ label: "Admin", href: "#dashboard" },
+									{ label: page },
+								]}
+								search={
+									<Input
+										size="sm"
+										aria-label="Search"
+										placeholder="Search"
+										leftIcon={searchIcon}
+									/>
+								}
+								actions={<NotificationsPopover />}
+							/>
+						)
 					}
 					footer={<Footer {...footerProps} />}
 				>
@@ -3044,7 +3069,8 @@ function PanelExample({
 function AppShellDemo() {
 	return (
 		<div className="grid grid-cols-1 gap-10">
-			<PanelExample title="Wide screen" />
+			<PanelExample title="Sidebar only" />
+			<PanelExample title="With the top bar" navbar />
 			<PanelExample title="Phone" className="w-full max-w-sm" />
 		</div>
 	);
@@ -3064,8 +3090,7 @@ function SidebarDemo() {
 							collapsed ? "Collapsed example" : "Expanded example"
 						}
 						className="border-r-0"
-						brand="cornUI"
-						caption="Admin"
+						brand="One"
 						logo={panelLogo}
 						collapsed={collapsed}
 						sections={panelSections.map((section) => ({
@@ -3073,6 +3098,7 @@ function SidebarDemo() {
 							items: withActive(section.items, current),
 						}))}
 						footerItems={withActive(panelFooterItems, current)}
+						account={panelAccount}
 					/>
 				</div>
 			))}
@@ -3342,14 +3368,14 @@ const components: ComponentEntry[] = [
 		id: "app-shell",
 		name: "AppShell",
 		description:
-			"Admin panel layout that joins the Sidebar, Navbar and Footer. Below 768 px the sidebar moves into a menu.",
+			"Admin panel layout that joins the Sidebar, Navbar and Footer. The Navbar is optional. Below 768 px the sidebar moves into a menu.",
 		render: () => <AppShellDemo />,
 	},
 	{
 		id: "sidebar",
 		name: "Sidebar",
 		description:
-			"Side menu with sections, counters and nested pages. It collapses to icons with tooltips.",
+			"Side menu with sections, counters, nested pages and the account at the bottom. It collapses to icons with tooltips.",
 		render: () => <SidebarDemo />,
 	},
 	{

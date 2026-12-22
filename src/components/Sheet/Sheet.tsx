@@ -23,16 +23,16 @@ const EXIT_MS = 220;
 
 /** Od dołu, na całą szerokość. Tak wyglądają też boczne panele na telefonie. */
 const fromBottom =
-	"inset-x-0 bottom-0 max-h-[88dvh] rounded-t-panel border-t [--sheet-x:0px] [--sheet-y:100%]";
+	"inset-x-0 bottom-0 max-h-[88dvh] border-t [--sheet-x:0px] [--sheet-y:100%]";
 /** Boczny panel od 640 px: pełna wysokość, równo z krawędzią ekranu. */
 const fromSide =
-	"sm:inset-y-0 sm:max-h-none sm:w-full sm:rounded-none sm:border-t-0 sm:[--sheet-y:0px]";
+	"sm:inset-y-0 sm:max-h-none sm:w-full sm:border-t-0 sm:[--sheet-y:0px]";
 
 const sheetSides = {
-	top: "inset-x-0 top-0 max-h-[88dvh] rounded-b-panel border-b pt-[env(safe-area-inset-top)] [--sheet-x:0px] [--sheet-y:-100%]",
+	top: "inset-x-0 top-0 max-h-[88dvh] border-b pt-[env(safe-area-inset-top)] [--sheet-x:0px] [--sheet-y:-100%]",
 	bottom: fromBottom,
-	right: `${fromBottom} ${fromSide} sm:left-auto sm:rounded-l-panel sm:border-l sm:[--sheet-x:100%]`,
-	left: `${fromBottom} ${fromSide} sm:right-auto sm:rounded-r-panel sm:border-r sm:[--sheet-x:-100%]`,
+	right: `${fromBottom} ${fromSide} sm:left-auto sm:border-l sm:[--sheet-x:100%]`,
+	left: `${fromBottom} ${fromSide} sm:right-auto sm:border-r sm:[--sheet-x:-100%]`,
 } as const;
 
 const sheetSizes = {

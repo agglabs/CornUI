@@ -85,13 +85,13 @@ export function NotificationsPopover() {
 					aria-label={
 						unread ? "Notifications, 3 new" : "Notifications"
 					}
-					className="relative"
+					className="relative size-8 rounded-xl text-muted-foreground pointer-coarse:size-10"
 				>
 					{icons.bell}
 					{unread && (
 						<span
 							aria-hidden="true"
-							className="absolute right-2.5 top-2.5 size-2 rounded-full bg-primary ring-2 ring-background"
+							className="absolute left-1/2 top-1/2 ml-0.5 -mt-2 size-1.5 rounded-full bg-primary ring-2 ring-background"
 						/>
 					)}
 				</Button>

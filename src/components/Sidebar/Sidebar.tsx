@@ -1,6 +1,10 @@
 import { useId, useState, type ElementType, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { useAppShell } from "../AppShell/context";
+import { ShellIcon } from "../AppShell/ShellIcon";
+import { Avatar } from "../Avatar";
+import { Button } from "../Button";
+import { DropdownMenu, type DropdownMenuItem } from "../DropdownMenu";
 import {
 	Sheet,
 	SheetBody,
@@ -37,17 +41,30 @@ export interface SidebarSection {
 	items: SidebarItem[];
 }
 
+export interface SidebarAccount {
+	/** Imię i nazwisko. Bez zdjęcia awatar pokazuje inicjały. */
+	name: string;
+	/** Drugi wiersz, np. e-mail. */
+	caption?: string;
+	/** Adres zdjęcia. */
+	src?: string;
+	/** Menu po kliknięciu, np. profil i wylogowanie. */
+	items: DropdownMenuItem[];
+}
+
 export interface SidebarProps {
 	/** Nazwa obok logo. */
 	brand: ReactNode;
 	/** Mały podpis pod nazwą, np. „Admin” albo nazwa firmy. */
 	caption?: ReactNode;
-	/** Małe logo, 32 px. Zostaje widoczne po zwinięciu. */
+	/** Znak w polu 32 px, najlepiej 20–24 px. Zostaje widoczny po zwinięciu. */
 	logo?: ReactNode;
 	sections: SidebarSection[];
 	/** Pozycje przyklejone do dołu, np. ustawienia i pomoc. */
 	footerItems?: SidebarItem[];
-	/** Zwinięcie do ikon. W AppShell steruje nim przycisk w Navbar. */
+	/** Zalogowana osoba na samym dole, z menu konta. */
+	account?: SidebarAccount;
+	/** Zwinięcie do ikon. W AppShell steruje nim przycisk w Navbar, a bez Navbar przycisk obok logo. */
 	collapsed?: boolean;
 	/** Komponent linku z routera, który przyjmuje `href`, np. `Link` z Next.js. */
 	linkComponent?: ElementType;
@@ -56,8 +73,9 @@ export interface SidebarProps {
 	className?: string;
 }
 
+/** Niski wiersz pod mysz, wyższy pod palec. */
 const rowClass =
-	"relative flex h-10 cursor-pointer items-center gap-3 overflow-hidden rounded-2xl px-3 text-left text-sm transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary";
+	"relative flex h-8 cursor-pointer items-center gap-2.5 overflow-hidden rounded-xl px-2 text-left text-[0.8125rem] pointer-coarse:h-10 transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary";
 
 interface RowContext {
 	collapsed: boolean;
@@ -84,12 +102,12 @@ function Row({
 
 	const content = (
 		<>
-			<span className="relative flex shrink-0 [&_svg]:size-5">
+			<span className="relative flex shrink-0 [&_svg]:size-4">
 				{item.icon}
 				{collapsed && Boolean(item.count) && (
 					<span
 						aria-hidden="true"
-						className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-primary ring-2 ring-surface"
+						className="absolute -right-0.5 -top-0.5 size-1.5 rounded-full bg-primary ring-2 ring-background"
 					/>
 				)}
 			</span>
@@ -102,7 +120,7 @@ function Row({
 				{item.label}
 			</span>
 			{!collapsed && Boolean(item.count) && (
-				<span className="shrink-0 rounded-full bg-foreground/10 px-2 py-0.5 text-xs tabular-nums text-foreground">
+				<span className="shrink-0 text-xs tabular-nums text-muted-foreground">
 					{item.count}
 				</span>
 			)}
@@ -110,9 +128,9 @@ function Row({
 	);
 	const className = cn(
 		rowClass,
-		collapsed ? "w-11" : "w-full",
+		collapsed ? "w-8" : "w-full",
 		highlighted
-			? "bg-foreground/10 font-medium text-foreground hover:bg-foreground/10"
+			? "bg-foreground/8 font-medium text-foreground hover:bg-foreground/8"
 			: "text-muted-foreground",
 		open && "text-foreground",
 	);
@@ -139,7 +157,7 @@ function Row({
 					strokeLinejoin="round"
 					aria-hidden="true"
 					className={cn(
-						"size-4 shrink-0 transition-transform motion-reduce:transition-none",
+						"size-3.5 shrink-0 transition-transform motion-reduce:transition-none",
 						open && "rotate-90",
 					)}
 				>
@@ -180,7 +198,7 @@ function Row({
 						{item.items.map((sub) => (
 							<li
 								key={sub.label}
-								className="ml-5.5 border-l border-border pl-3 first:pt-1"
+								className="ml-4 border-l border-border pl-2.5 first:pt-0.5"
 							>
 								<Link
 									href={sub.href}
@@ -190,9 +208,8 @@ function Row({
 									onClick={onNavigate}
 									className={cn(
 										rowClass,
-										"h-9",
 										sub.active
-											? "bg-foreground/10 font-medium text-foreground hover:bg-foreground/10"
+											? "bg-foreground/8 font-medium text-foreground hover:bg-foreground/8"
 											: "text-muted-foreground",
 									)}
 								>
@@ -219,7 +236,7 @@ function Sections({
 			className={index > 0 ? "mt-4" : undefined}
 		>
 			{section.label && (
-				<div className="relative flex h-8 items-center px-3 text-xs text-muted-foreground">
+				<div className="relative flex h-7 items-center px-2 text-xs text-muted-foreground">
 					<span
 						className={cn(
 							"truncate transition-opacity",
@@ -229,11 +246,11 @@ function Sections({
 						{section.label}
 					</span>
 					{row.collapsed && (
-						<span className="absolute inset-x-3 h-px bg-border" />
+						<span className="absolute inset-x-2 h-px bg-border" />
 					)}
 				</div>
 			)}
-			<ul aria-label={section.label} className="grid grid-cols-1 gap-1">
+			<ul aria-label={section.label} className="grid grid-cols-1 gap-0.5">
 				{section.items.map((item) => (
 					<Row key={item.label} item={item} {...row} />
 				))}
@@ -242,9 +259,73 @@ function Sections({
 	));
 }
 
+function AccountMenu({
+	account,
+	collapsed,
+	onNavigate,
+}: {
+	account: SidebarAccount;
+	collapsed: boolean;
+	onNavigate?: () => void;
+}) {
+	return (
+		<DropdownMenu
+			items={account.items.map((item) => ({
+				...item,
+				onSelect: () => {
+					onNavigate?.();
+					item.onSelect();
+				},
+			}))}
+			trigger={
+				<button
+					type="button"
+					aria-label={`Account: ${account.name}`}
+					className={cn(
+						rowClass,
+						"px-1 text-foreground",
+						collapsed
+							? "w-8"
+							: "h-11 w-full pr-2 pointer-coarse:h-12",
+					)}
+				>
+					<Avatar name={account.name} src={account.src} size="xs" />
+					{!collapsed && (
+						<>
+							<span className="flex min-w-0 flex-1 flex-col gap-1 leading-none">
+								<span className="truncate font-medium leading-tight">
+									{account.name}
+								</span>
+								{account.caption && (
+									<span className="truncate text-xs leading-tight text-muted-foreground">
+										{account.caption}
+									</span>
+								)}
+							</span>
+							<svg
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								strokeWidth={2}
+								strokeLinecap="round"
+								strokeLinejoin="round"
+								aria-hidden="true"
+								className="size-3.5 shrink-0 text-muted-foreground"
+							>
+								<path d="m8 9 4-4 4 4M8 15l4 4 4-4" />
+							</svg>
+						</>
+					)}
+				</button>
+			}
+		/>
+	);
+}
+
 /**
  * Boczne menu panelu. Zwija się do samych ikon z podpowiedziami, a na wąskim ekranie
- * otwiera się jako Sheet. Oboma sterują przyciski w Navbar, gdy całość jest w AppShell.
+ * otwiera się jako Sheet. W AppShell sterują tym przyciski w Navbar, a gdy go nie ma,
+ * przycisk obok logo i mały pasek z menu na telefonie.
  */
 export function Sidebar({
 	brand,
@@ -252,6 +333,7 @@ export function Sidebar({
 	logo,
 	sections,
 	footerItems,
+	account,
 	collapsed: collapsedProp,
 	linkComponent = "a",
 	"aria-label": ariaLabel = "Main",
@@ -259,6 +341,8 @@ export function Sidebar({
 }: SidebarProps) {
 	const shell = useAppShell();
 	const collapsed = collapsedProp ?? shell?.collapsed ?? false;
+	/** Bez Navbar sidebar sam ma przyciski do zwijania i otwierania menu. */
+	const standalone = shell !== null && !shell.hasNavbar;
 
 	const header = (hideBrand: boolean) => (
 		<>
@@ -273,7 +357,7 @@ export function Sidebar({
 					hideBrand && "opacity-0",
 				)}
 			>
-				<span className="truncate text-base font-medium leading-none tracking-tight">
+				<span className="truncate text-sm font-medium leading-none tracking-tight">
 					{brand}
 				</span>
 				{caption && (
@@ -297,27 +381,73 @@ export function Sidebar({
 
 	return (
 		<>
+			{standalone && (
+				<div className="flex shrink-0 items-center gap-1 border-b border-border px-3 py-2 @3xl:hidden">
+					<Button
+						variant="ghost"
+						size="icon"
+						aria-label="Open menu"
+						aria-haspopup="dialog"
+						aria-expanded={shell.menuOpen}
+						onClick={() => shell.setMenuOpen(true)}
+					>
+						<ShellIcon name="menu" />
+					</Button>
+					<div className="flex min-w-0 items-center gap-1.5">
+						{header(false)}
+					</div>
+				</div>
+			)}
 			<aside
 				className={cn(
-					"h-full shrink-0 flex-col overflow-hidden border-r border-border bg-surface text-foreground",
+					"h-full shrink-0 flex-col overflow-hidden border-r border-border bg-background text-foreground",
 					"transition-[width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
-					collapsed ? "w-[calc(4.25rem+1px)]" : "w-64",
+					collapsed ? "w-[calc(3.25rem+1px)]" : "w-56",
 					shell ? "hidden @3xl:flex" : "flex",
 					className,
 				)}
 			>
-				<div className="flex h-16 shrink-0 items-center gap-3 px-4.5">
-					{header(collapsed)}
+				<div
+					className={cn(
+						"relative shrink-0 transition-[height] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
+						standalone && collapsed ? "h-23" : "h-14",
+					)}
+				>
+					<div
+						className={cn(
+							"flex h-14 items-center gap-1.5 px-2.5",
+							standalone && "pr-12",
+						)}
+					>
+						{header(collapsed)}
+					</div>
+					{standalone && (
+						<Button
+							variant="ghost"
+							size="icon"
+							aria-label="Sidebar"
+							aria-expanded={!collapsed}
+							onClick={() => shell.setCollapsed(!collapsed)}
+							className={cn(
+								"absolute size-8 rounded-xl text-muted-foreground [&_svg]:size-4",
+								collapsed
+									? "left-2.5 top-13"
+									: "right-2.5 top-3",
+							)}
+						>
+							<ShellIcon name="sidebar" />
+						</Button>
+					)}
 				</div>
 				<nav
 					aria-label={ariaLabel}
 					className="flex min-h-0 flex-1 flex-col"
 				>
-					<div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-3 pb-3 [scrollbar-width:none]">
+					<div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-2.5 pb-2.5 [scrollbar-width:none]">
 						<Sections sections={sections} {...row} />
 					</div>
 					{footerItems && (
-						<div className="shrink-0 border-t border-border p-3">
+						<div className="shrink-0 border-t border-border p-2.5">
 							<Sections
 								sections={[{ items: footerItems }]}
 								{...row}
@@ -325,6 +455,11 @@ export function Sidebar({
 						</div>
 					)}
 				</nav>
+				{account && (
+					<div className="grid shrink-0 border-t border-border p-2.5">
+						<AccountMenu account={account} collapsed={collapsed} />
+					</div>
+				)}
 			</aside>
 			{shell && (
 				<Sheet
@@ -334,23 +469,37 @@ export function Sidebar({
 					size="sm"
 				>
 					<SheetHeader>
-						<SheetTitle className="flex items-center gap-3">
+						<SheetTitle className="flex items-center gap-1.5">
 							{header(false)}
 						</SheetTitle>
 					</SheetHeader>
 					<SheetClose />
-					<SheetBody className="px-3">
-						<nav aria-label={ariaLabel}>
-							<Sections
-								sections={
-									footerItems
-										? [...sections, { items: footerItems }]
-										: sections
-								}
-								{...mobileRow}
-							/>
+					<SheetBody className="px-4">
+						<nav
+							aria-label={ariaLabel}
+							className="flex min-h-full flex-col"
+						>
+							<Sections sections={sections} {...mobileRow} />
+							{footerItems && (
+								<div className="mt-auto pt-4">
+									<Sections
+										sections={[{ items: footerItems }]}
+										{...mobileRow}
+									/>
+								</div>
+							)}
 						</nav>
 					</SheetBody>
+					{account && (
+						// Poza przewijaną treścią, więc konto zawsze jest na dole.
+						<div className="grid shrink-0 border-t border-border px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+							<AccountMenu
+								account={account}
+								collapsed={false}
+								onNavigate={mobileRow.onNavigate}
+							/>
+						</div>
+					)}
 				</Sheet>
 			)}
 		</>

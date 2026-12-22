@@ -7,6 +7,8 @@ export interface AppShellContextValue {
 	/** Czy na wąskim ekranie otwarte jest menu. */
 	menuOpen: boolean;
 	setMenuOpen: (open: boolean) => void;
+	/** Bez Navbar przyciski menu i zwijania ma Sidebar. */
+	hasNavbar: boolean;
 }
 
 /** Łączy Navbar z Sidebar. Poza AppShell jest pusty i oba działają osobno. */

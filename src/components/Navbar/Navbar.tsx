@@ -7,6 +7,7 @@ import {
 } from "react";
 import { cn } from "../../lib/cn";
 import { useAppShell } from "../AppShell/context";
+import { ShellIcon } from "../AppShell/ShellIcon";
 import { Button } from "../Button";
 
 export interface NavbarBreadcrumb {
@@ -27,21 +28,9 @@ export interface NavbarProps {
 	className?: string;
 }
 
-function Icon({ d }: { d: string }) {
-	return (
-		<svg
-			viewBox="0 0 24 24"
-			fill="none"
-			stroke="currentColor"
-			strokeWidth={2}
-			strokeLinecap="round"
-			strokeLinejoin="round"
-			aria-hidden="true"
-		>
-			<path d={d} />
-		</svg>
-	);
-}
+/** Mniejszy przycisk z ikoną pod mysz, większy pod palec. */
+const iconButton =
+	"size-8 rounded-xl text-muted-foreground pointer-coarse:size-10";
 
 /**
  * Górny pasek panelu administracyjnego. W AppShell ma też przycisk, który zwija Sidebar,
@@ -66,7 +55,7 @@ export function Navbar({
 	return (
 		// W AppShell liczy się szerokość całego panelu, a osobno szerokość paska.
 		<div className={cn("shrink-0", !shell && "@container", className)}>
-			<header className="flex flex-wrap items-center gap-x-2 gap-y-3 border-b border-border bg-background px-3 py-3 text-foreground @3xl:px-4">
+			<header className="flex min-h-14 flex-wrap items-center gap-x-1.5 gap-y-2 border-b border-border bg-background px-3 py-2 text-foreground">
 				{shell && (
 					<>
 						<Button
@@ -76,9 +65,9 @@ export function Navbar({
 							aria-haspopup="dialog"
 							aria-expanded={shell.menuOpen}
 							onClick={() => shell.setMenuOpen(true)}
-							className="@3xl:hidden"
+							className={cn(iconButton, "@3xl:hidden")}
 						>
-							<Icon d="M4 9h16M4 15h16" />
+							<ShellIcon name="menu" />
 						</Button>
 						<Button
 							variant="ghost"
@@ -86,9 +75,12 @@ export function Navbar({
 							aria-label="Sidebar"
 							aria-expanded={!shell.collapsed}
 							onClick={() => shell.setCollapsed(!shell.collapsed)}
-							className="hidden text-muted-foreground @3xl:inline-flex"
+							className={cn(
+								iconButton,
+								"hidden @3xl:inline-flex",
+							)}
 						>
-							<Icon d="M6 4h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3ZM9 4v16" />
+							<ShellIcon name="sidebar" />
 						</Button>
 					</>
 				)}
@@ -96,14 +88,14 @@ export function Navbar({
 					aria-label="Breadcrumb"
 					className={cn("min-w-0 flex-1", !shell && "pl-2")}
 				>
-					<ol className="flex items-center gap-2 text-sm">
+					<ol className="flex items-center gap-1.5 text-[0.8125rem]">
 						{breadcrumbs.map((crumb, index) => {
 							const last = index === breadcrumbs.length - 1;
 							return (
 								<li
 									key={index}
 									className={cn(
-										"items-center gap-2",
+										"items-center gap-1.5",
 										last
 											? "flex min-w-0"
 											: "hidden shrink-0 @3xl:flex",
@@ -153,9 +145,9 @@ export function Navbar({
 							aria-label="Search"
 							aria-expanded={searchOpen}
 							onClick={() => setSearchOpen(!searchOpen)}
-							className="@3xl:hidden"
+							className={cn(iconButton, "@3xl:hidden")}
 						>
-							<Icon d="m20 20-4-4M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z" />
+							<ShellIcon name="search" />
 						</Button>
 						<div
 							ref={searchRef}
@@ -169,7 +161,7 @@ export function Navbar({
 							className={cn(
 								// W wąskim pasku drugi rząd, więc nie zasłania treści.
 								"order-last w-full",
-								"@3xl:order-none @3xl:block @3xl:w-64 @3xl:shrink-0",
+								"@3xl:order-none @3xl:block @3xl:w-52 @3xl:shrink-0",
 								!searchOpen && "hidden",
 							)}
 						>
@@ -178,7 +170,7 @@ export function Navbar({
 					</>
 				)}
 				{actions && (
-					<div className="flex shrink-0 items-center gap-1 @3xl:gap-2">
+					<div className="flex shrink-0 items-center gap-1">
 						{actions}
 					</div>
 				)}

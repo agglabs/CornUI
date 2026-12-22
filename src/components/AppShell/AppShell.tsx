@@ -5,7 +5,7 @@ import { AppShellContext } from "./context";
 export interface AppShellProps {
 	/** Zwykle `<Sidebar />`. */
 	sidebar: ReactNode;
-	/** Zwykle `<Navbar />`. */
+	/** Zwykle `<Navbar />`. Można pominąć, wtedy menu i zwijanie obsługuje sam Sidebar. */
 	navbar?: ReactNode;
 	/** Zwykle `<Footer />`. Trzyma się dołu, także gdy treści jest mało. */
 	footer?: ReactNode;
@@ -21,8 +21,8 @@ export interface AppShellProps {
 }
 
 /**
- * Układ panelu administracyjnego: sidebar z lewej, navbar u góry, a pod nim przewijana treść.
- * Poniżej 768 px szerokości sidebar chowa się pod przycisk menu w Navbar.
+ * Układ panelu administracyjnego: sidebar z lewej, opcjonalny navbar u góry i przewijana treść.
+ * Poniżej 768 px szerokości sidebar chowa się pod przycisk menu.
  */
 export function AppShell({
 	sidebar,
@@ -39,6 +39,7 @@ export function AppShell({
 	const [internal, setInternal] = useState(defaultCollapsed);
 	const [menuOpen, setMenuOpen] = useState(false);
 	const current = collapsed ?? internal;
+	const hasNavbar = Boolean(navbar);
 
 	const context = useMemo(
 		() => ({
@@ -49,8 +50,9 @@ export function AppShell({
 			},
 			menuOpen,
 			setMenuOpen,
+			hasNavbar,
 		}),
-		[current, collapsed, onCollapsedChange, menuOpen],
+		[current, collapsed, onCollapsedChange, menuOpen, hasNavbar],
 	);
 
 	// Gdy ekran się poszerzy, sidebar wraca na miejsce, więc menu jest zbędne.
@@ -79,9 +81,15 @@ export function AppShell({
 				>
 					Skip to content
 				</button>
-				<div className="flex h-full">
+				<div
+					className={cn(
+						"flex h-full",
+						// Na telefonie pasek z menu z Sidebar stoi nad treścią.
+						!hasNavbar && "flex-col @3xl:flex-row",
+					)}
+				>
 					{sidebar}
-					<div className="flex min-w-0 flex-1 flex-col">
+					<div className="flex min-h-0 min-w-0 flex-1 flex-col">
 						{navbar}
 						<main
 							ref={mainRef}
