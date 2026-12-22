@@ -85,7 +85,7 @@ export function NotificationsPopover() {
 					aria-label={
 						unread ? "Notifications, 3 new" : "Notifications"
 					}
-					className="relative size-8 rounded-xl text-muted-foreground pointer-coarse:size-10"
+					className="relative size-8 text-muted-foreground pointer-coarse:size-10"
 				>
 					{icons.bell}
 					{unread && (
@@ -267,7 +267,7 @@ export function StepperDemo() {
 						onStepClick={setStep}
 						aria-label="New product"
 					/>
-					<div className="mt-8 flex min-h-32 items-center justify-center rounded-2xl border border-dashed border-border px-4 text-center text-sm text-muted-foreground">
+					<div className="mt-8 flex min-h-32 items-center justify-center rounded-panel border border-dashed border-border px-4 text-center text-sm text-muted-foreground">
 						{finished
 							? "The product is published."
 							: `Fields for “${productSteps[step].label}” go here.`}

@@ -38,6 +38,7 @@
 	--color-border-control: rgb(255 255 255 / 0.24);
 	--color-field: rgb(255 255 255 / 0.04);
 
+	/* Dwa promienie na całą bibliotekę: `control` to wszystko, co się klika, `panel` to karty i okna. */
 	--radius-control: 9999px;
 	/* Liczony z --spacing: 6 jednostek = 24 px. Zmiana --spacing przelicza też promień. */
 	--radius-panel: calc(var(--spacing) * 6);

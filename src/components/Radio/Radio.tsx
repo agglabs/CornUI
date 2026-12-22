@@ -101,7 +101,7 @@ export function RadioGroup({
 							description={option.description}
 							className={cn(
 								variant === "card" && [
-									"flex w-full rounded-[calc(var(--spacing)*5)] border border-border bg-field p-4 transition-colors",
+									"flex w-full rounded-panel border border-border bg-field p-4 transition-colors",
 									"not-has-disabled:hover:border-border-control has-checked:border-foreground/60 has-checked:bg-secondary",
 								],
 							)}

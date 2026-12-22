@@ -47,12 +47,17 @@ export interface SidebarAccount {
 }
 
 export interface SidebarProps {
-	/** Nazwa obok logo. */
-	brand: ReactNode;
+	/** Nazwa obok logo. Zbędna, gdy podajesz `fullLogo`. */
+	brand?: ReactNode;
 	/** Mały podpis pod nazwą, np. „Admin” albo nazwa firmy. */
 	caption?: ReactNode;
 	/** Znak w polu 32 px, najlepiej 20–24 px. Zostaje widoczny po zwinięciu. */
 	logo?: ReactNode;
+	/**
+	 * Pełne logo ze znakiem i napisem, zamiast `logo` i `brand` w rozwiniętym sidebarze.
+	 * Po zwinięciu widać samo `logo`. Znak o szerokości 22 px nie przesuwa się przy zwijaniu.
+	 */
+	fullLogo?: ReactNode;
 	sections: SidebarSection[];
 	/** Pozycje przyklejone do dołu, np. ustawienia i pomoc. */
 	footerItems?: SidebarItem[];
@@ -69,7 +74,7 @@ export interface SidebarProps {
 
 /** Niski wiersz pod mysz, wyższy pod palec. */
 const rowClass =
-	"relative flex h-8 cursor-pointer items-center gap-2.5 overflow-hidden rounded-xl px-2 text-left text-[0.8125rem] pointer-coarse:h-10 transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary";
+	"relative flex h-8 cursor-pointer items-center gap-2.5 overflow-hidden rounded-control px-2 text-left text-[0.8125rem] pointer-coarse:h-10 transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary";
 
 interface RowContext {
 	collapsed: boolean;
@@ -325,6 +330,7 @@ export function Sidebar({
 	brand,
 	caption,
 	logo,
+	fullLogo,
 	sections,
 	footerItems,
 	account,
@@ -338,30 +344,33 @@ export function Sidebar({
 	/** Bez Navbar sidebar sam ma przyciski do zwijania i otwierania menu. */
 	const standalone = shell !== null && !shell.hasNavbar;
 
-	const header = (hideBrand: boolean) => (
-		<>
-			{logo && (
-				<span className="flex size-8 shrink-0 items-center justify-center">
-					{logo}
-				</span>
-			)}
-			<span
-				className={cn(
-					"flex min-w-0 flex-col gap-1 text-left leading-none transition-opacity",
-					hideBrand && "opacity-0",
-				)}
-			>
-				<span className="truncate text-sm font-medium leading-none tracking-tight">
-					{brand}
-				</span>
-				{caption && (
-					<span className="truncate text-xs font-normal leading-none tracking-normal text-muted-foreground">
-						{caption}
+	const header = (hideBrand: boolean) =>
+		fullLogo && !(hideBrand && logo) ? (
+			<span className="flex min-w-0 shrink-0 pl-1.25">{fullLogo}</span>
+		) : (
+			<>
+				{logo && (
+					<span className="flex size-8 shrink-0 items-center justify-center">
+						{logo}
 					</span>
 				)}
-			</span>
-		</>
-	);
+				<span
+					className={cn(
+						"flex min-w-0 flex-col gap-1 text-left leading-none transition-opacity",
+						hideBrand && "opacity-0",
+					)}
+				>
+					<span className="truncate text-sm font-medium leading-none tracking-tight">
+						{brand}
+					</span>
+					{caption && (
+						<span className="truncate text-xs font-normal leading-none tracking-normal text-muted-foreground">
+							{caption}
+						</span>
+					)}
+				</span>
+			</>
+		);
 	const row = {
 		collapsed,
 		linkComponent,
@@ -425,7 +434,7 @@ export function Sidebar({
 							aria-expanded={!collapsed}
 							onClick={() => shell.setCollapsed(!collapsed)}
 							className={cn(
-								"absolute size-8 rounded-xl text-muted-foreground [&_svg]:size-4",
+								"absolute size-8 text-muted-foreground [&_svg]:size-4",
 								collapsed
 									? "left-2.5 top-13"
 									: "right-2.5 top-3",
@@ -480,7 +489,7 @@ export function Sidebar({
 							size="icon"
 							aria-label="Close"
 							onClick={() => shell.setMenuOpen(false)}
-							className="size-8 rounded-xl text-muted-foreground pointer-coarse:size-10"
+							className="size-8 text-muted-foreground pointer-coarse:size-10"
 						>
 							<ShellIcon name="close" />
 						</Button>

@@ -616,7 +616,7 @@ function SkeletonDemo() {
 				</h3>
 				<div
 					aria-busy={!loaded || undefined}
-					className="max-w-md rounded-xl border border-border p-4"
+					className="max-w-md rounded-panel border border-border p-4"
 				>
 					{loaded ? (
 						<div className="flex items-center gap-4">
@@ -2002,7 +2002,7 @@ function FormDemo() {
 						<span className="font-medium">
 							Form is valid. Data sent:
 						</span>
-						<pre className="overflow-x-auto rounded-2xl border border-border bg-field p-4 font-mono text-xs text-muted-foreground">
+						<pre className="overflow-x-auto rounded-panel border border-border bg-field p-4 font-mono text-xs text-muted-foreground">
 							{sent}
 						</pre>
 					</div>
@@ -2816,6 +2816,25 @@ const panelLogo = (
 	</svg>
 );
 
+/** Znak z napisem, do rozwiniętego sidebara. */
+const panelFullLogo = (
+	<svg
+		viewBox="0 0 66 24"
+		fill="currentColor"
+		role="img"
+		aria-label="One"
+		className="h-5.5 w-auto"
+	>
+		<path
+			fillRule="evenodd"
+			d="M12 0H20V7H24V14H20V21H12V24H4V17H0V10H4V3H12ZM12 7H16V14H12V17H8V10H12Z"
+		/>
+		<text x="30" y="18.5" fontSize="18" fontWeight="600">
+			One
+		</text>
+	</svg>
+);
+
 const panelAccount: SidebarAccount = {
 	name: "Anna Kowalska",
 	caption: "anna@example.com",
@@ -3006,6 +3025,7 @@ function PanelExample({
 						<Sidebar
 							brand="One"
 							logo={panelLogo}
+							fullLogo={navbar ? panelFullLogo : undefined}
 							sections={panelSections.map((section) => ({
 								...section,
 								items: withActive(section.items, current),
@@ -3557,7 +3577,7 @@ export function App() {
 						{tokenColors.map((t) => (
 							<div key={t.name}>
 								<div
-									className={`${t.className} h-16 rounded-2xl border border-border`}
+									className={`${t.className} h-16 rounded-panel border border-border`}
 								/>
 								<div className="mt-2 font-mono text-xs text-muted-foreground">
 									{t.name}

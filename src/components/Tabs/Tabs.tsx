@@ -36,7 +36,7 @@ export const tabVariants = cva(
 	{
 		variants: {
 			variant: {
-				underline: "rounded-lg",
+				underline: "rounded-control",
 				pill: "rounded-control",
 			},
 			size: {

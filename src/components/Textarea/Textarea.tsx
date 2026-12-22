@@ -6,7 +6,7 @@ import { Field, fieldMessageId, type FieldOwnProps } from "../Field";
 export const textareaVariants = cva(
 	[
 		// Promień jak połowa wysokości Inputa md, więc rogi pól wyglądają tak samo.
-		"block w-full rounded-[calc(var(--spacing)*5)] border bg-field text-foreground outline-none transition-colors",
+		"block w-full rounded-panel border bg-field text-foreground outline-none transition-colors",
 		"placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
 	],
 	{

@@ -64,7 +64,7 @@ function FilePreview({ file }: { file: File }) {
 	}, [file]);
 
 	return (
-		<span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-secondary text-muted-foreground">
+		<span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[calc(var(--spacing)*3.5)] border border-border bg-secondary text-muted-foreground">
 			{url ? (
 				<img src={url} alt="" className="size-full object-cover" />
 			) : (
@@ -274,7 +274,7 @@ export function FileUpload({
 						return (
 							<li
 								key={fileKey(file)}
-								className="flex items-center gap-3 rounded-2xl border border-border bg-surface p-2.5 text-sm text-foreground"
+								className="flex items-center gap-3 rounded-panel border border-border bg-surface p-2.5 text-sm text-foreground"
 							>
 								<FilePreview file={file} />
 								<div className="min-w-0 flex-1">

@@ -359,7 +359,7 @@ export function Calendar({
 								disabled={cell.off}
 								aria-current={cell.current || undefined}
 								onClick={cell.go}
-								className="cursor-pointer rounded-2xl text-sm tabular-nums transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent aria-[current]:bg-accent aria-[current]:font-medium"
+								className="cursor-pointer rounded-control text-sm tabular-nums transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent aria-[current]:bg-accent aria-[current]:font-medium"
 							>
 								{cell.label}
 							</button>

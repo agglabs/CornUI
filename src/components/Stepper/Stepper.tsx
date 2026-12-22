@@ -151,7 +151,7 @@ export function Stepper({
 						</span>
 					);
 					const buttonClass =
-						"cursor-pointer rounded-2xl transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
+						"cursor-pointer rounded-panel transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
 
 					return (
 						<li

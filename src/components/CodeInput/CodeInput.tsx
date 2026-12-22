@@ -107,7 +107,7 @@ export const CodeInput = forwardRef<HTMLInputElement, CodeInputProps>(
 								<span
 									aria-hidden="true"
 									className={cn(
-										"flex min-w-0 flex-1 items-center justify-center rounded-xl border bg-field font-medium tabular-nums transition-colors",
+										"flex min-w-0 flex-1 items-center justify-center rounded-control border bg-field font-medium tabular-nums transition-colors",
 										sizes[size],
 										error
 											? "border-destructive-text"

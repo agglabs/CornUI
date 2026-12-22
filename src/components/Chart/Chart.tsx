@@ -244,7 +244,7 @@ export function Chart({
 				aria-label={ariaLabel}
 				tabIndex={data.length > 0 ? 0 : undefined}
 				style={{ height }}
-				className="relative w-full touch-pan-y select-none rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+				className="relative w-full touch-pan-y select-none rounded-panel focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
 				onPointerMove={data.length > 0 ? onPointer : undefined}
 				onPointerDown={data.length > 0 ? onPointer : undefined}
 				onPointerLeave={(event) => {
@@ -447,7 +447,7 @@ export function Chart({
 				{active !== undefined && width > 0 && (
 					<div
 						aria-hidden="true"
-						className="pointer-events-none absolute top-0 z-10 w-max max-w-56 rounded-2xl border border-border bg-popover px-3 py-2 text-xs shadow-[0_16px_40px_-12px_rgb(0_0_0/0.8)]"
+						className="pointer-events-none absolute top-0 z-10 w-max max-w-56 rounded-panel border border-border bg-popover px-4 py-3 text-xs shadow-[0_16px_40px_-12px_rgb(0_0_0/0.8)]"
 						style={
 							pointX(active) < left + plotWidth / 2
 								? { left: pointX(active) + 14 }
