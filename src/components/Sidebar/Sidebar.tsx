@@ -5,13 +5,7 @@ import { ShellIcon } from "../AppShell/ShellIcon";
 import { Avatar } from "../Avatar";
 import { Button } from "../Button";
 import { DropdownMenu, type DropdownMenuItem } from "../DropdownMenu";
-import {
-	Sheet,
-	SheetBody,
-	SheetClose,
-	SheetHeader,
-	SheetTitle,
-} from "../Sheet";
+import { Sheet, SheetTitle } from "../Sheet";
 import { Tooltip } from "../Tooltip";
 
 export interface SidebarSubItem {
@@ -324,7 +318,7 @@ function AccountMenu({
 
 /**
  * Boczne menu panelu. Zwija się do samych ikon z podpowiedziami, a na wąskim ekranie
- * otwiera się jako Sheet. W AppShell sterują tym przyciski w Navbar, a gdy go nie ma,
+ * wysuwa się z lewej jako Sheet. W AppShell sterują tym przyciski w Navbar, a gdy go nie ma,
  * przycisk obok logo i mały pasek z menu na telefonie.
  */
 export function Sidebar({
@@ -410,7 +404,9 @@ export function Sidebar({
 				<div
 					className={cn(
 						"relative shrink-0 transition-[height] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
-						standalone && collapsed ? "h-23" : "h-14",
+						standalone && collapsed
+							? "h-[calc(5.875rem+1px)] border-b border-border"
+							: "h-14",
 					)}
 				>
 					<div
@@ -443,7 +439,12 @@ export function Sidebar({
 					aria-label={ariaLabel}
 					className="flex min-h-0 flex-1 flex-col"
 				>
-					<div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-2.5 pb-2.5 [scrollbar-width:none]">
+					<div
+						className={cn(
+							"min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-2.5 pb-2.5 [scrollbar-width:none]",
+							standalone && collapsed && "pt-2.5",
+						)}
+					>
 						<Sections sections={sections} {...row} />
 					</div>
 					{footerItems && (
@@ -466,33 +467,42 @@ export function Sidebar({
 					open={shell.menuOpen}
 					onOpenChange={shell.setMenuOpen}
 					side="left"
+					bottomOnPhone={false}
 					size="sm"
+					className="w-72 max-w-[85vw] bg-background pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
 				>
-					<SheetHeader>
-						<SheetTitle className="flex items-center gap-1.5">
+					<div className="flex h-14 shrink-0 items-center gap-1.5 border-b border-border px-2.5">
+						<SheetTitle className="flex min-w-0 flex-1 items-center gap-1.5">
 							{header(false)}
 						</SheetTitle>
-					</SheetHeader>
-					<SheetClose />
-					<SheetBody className="px-4">
-						<nav
-							aria-label={ariaLabel}
-							className="flex min-h-full flex-col"
+						<Button
+							variant="ghost"
+							size="icon"
+							aria-label="Close"
+							onClick={() => shell.setMenuOpen(false)}
+							className="size-8 rounded-xl text-muted-foreground pointer-coarse:size-10"
 						>
+							<ShellIcon name="close" />
+						</Button>
+					</div>
+					<nav
+						aria-label={ariaLabel}
+						className="flex min-h-0 flex-1 flex-col"
+					>
+						<div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2.5">
 							<Sections sections={sections} {...mobileRow} />
-							{footerItems && (
-								<div className="mt-auto pt-4">
-									<Sections
-										sections={[{ items: footerItems }]}
-										{...mobileRow}
-									/>
-								</div>
-							)}
-						</nav>
-					</SheetBody>
+						</div>
+						{footerItems && (
+							<div className="shrink-0 border-t border-border p-2.5">
+								<Sections
+									sections={[{ items: footerItems }]}
+									{...mobileRow}
+								/>
+							</div>
+						)}
+					</nav>
 					{account && (
-						// Poza przewijaną treścią, więc konto zawsze jest na dole.
-						<div className="grid shrink-0 border-t border-border px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+						<div className="grid shrink-0 border-t border-border p-2.5">
 							<AccountMenu
 								account={account}
 								collapsed={false}

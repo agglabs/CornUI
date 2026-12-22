@@ -35,6 +35,12 @@ const sheetSides = {
 	left: `${fromBottom} ${fromSide} sm:right-auto sm:border-r sm:[--sheet-x:-100%]`,
 } as const;
 
+/** Panel boczny, który także na telefonie wyjeżdża z boku. */
+const fromSideAlways = {
+	right: "inset-y-0 right-0 w-[85vw] border-l [--sheet-x:100%] [--sheet-y:0px]",
+	left: "inset-y-0 left-0 w-[85vw] border-r [--sheet-x:-100%] [--sheet-y:0px]",
+} as const;
+
 const sheetSizes = {
 	sm: "sm:max-w-sm",
 	md: "sm:max-w-md",
@@ -46,12 +52,16 @@ export interface SheetProps {
 	open: boolean;
 	/** Wywoływane przy zamknięciu (Escape, tło, przycisk, przeciągnięcie do krawędzi). */
 	onOpenChange: (open: boolean) => void;
-	/** Krawędź, z której panel wyjeżdża. Na telefonie `left` i `right` wyjeżdżają z dołu. */
+	/** Krawędź, z której panel wyjeżdża. Na telefonie `left` i `right` domyślnie wyjeżdżają z dołu. */
 	side?: "top" | "right" | "bottom" | "left";
+	/** Czy `left` i `right` na telefonie wyjeżdżają z dołu. Wyłącz np. dla menu. */
+	bottomOnPhone?: boolean;
 	/** Szerokość panelu bocznego od 640 px wzwyż. `top` i `bottom` mają zawsze całą. */
 	size?: "sm" | "md" | "lg";
 	/** Czy kliknięcie w tło zamyka panel. Domyślnie tak. */
 	closeOnOverlayClick?: boolean;
+	/** Np. własna szerokość panelu. */
+	className?: string;
 	children: ReactNode;
 }
 
@@ -63,8 +73,10 @@ export function Sheet({
 	open,
 	onOpenChange,
 	side = "right",
+	bottomOnPhone = true,
 	size = "md",
 	closeOnOverlayClick = true,
+	className,
 	children,
 }: SheetProps) {
 	const titleId = useId();
@@ -82,6 +94,7 @@ export function Sheet({
 	if (open && !present) setPresent(true);
 
 	const vertical = side === "top" || side === "bottom";
+	const alwaysSide = !vertical && !bottomOnPhone;
 	/** Kierunek zamykania: -1 w górę, 1 w dół. */
 	const direction = side === "top" ? -1 : 1;
 
@@ -207,12 +220,13 @@ export function Sheet({
 						"group/sheet absolute flex flex-col border-border-control bg-surface text-foreground outline-none",
 						"shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_32px_80px_-16px_rgb(0_0_0/0.9)]",
 						"transition-[translate] duration-300 ease-out motion-reduce:animate-none motion-reduce:transition-none",
-						sheetSides[side],
+						alwaysSide ? fromSideAlways[side] : sheetSides[side],
 						!vertical && sheetSizes[size],
 						open ? "animate-sheet-in" : "animate-sheet-out",
+						className,
 					)}
 				>
-					{side !== "top" && handle}
+					{side !== "top" && !alwaysSide && handle}
 					{children}
 					{side === "top" && handle}
 				</div>
