@@ -11,18 +11,18 @@
 	--font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
 	/* Powierzchnie, od najgłębszej do najbliższej. */
-	--color-background: #0a0a0a;
-	--color-surface: #101010;
-	--color-popover: #161616;
+	--color-background: #131211;
+	--color-surface: #1a1918;
+	--color-popover: #201f1e;
 
 	--color-foreground: #fafafa;
 	--color-muted-foreground: #a1a1a1;
 
 	--color-primary: #fafafa;
 	--color-primary-foreground: #0a0a0a;
-	--color-secondary: #212121;
+	--color-secondary: #292827;
 	--color-secondary-foreground: #fafafa;
-	--color-accent: #2a2a2a;
+	--color-accent: #333130;
 	--color-accent-foreground: #fafafa;
 	--color-destructive: oklch(0.55 0.2 26);
 	--color-destructive-foreground: #fafafa;
@@ -32,7 +32,7 @@
 	/* Serie na wykresach, od najważniejszej. Każda ma kontrast co najmniej 3:1 z `surface`. */
 	--color-chart-1: #fafafa;
 	--color-chart-2: #9a9a9a;
-	--color-chart-3: #666666;
+	--color-chart-3: #6e6e6e;
 
 	--color-border: rgb(255 255 255 / 0.12);
 	--color-border-control: rgb(255 255 255 / 0.24);
