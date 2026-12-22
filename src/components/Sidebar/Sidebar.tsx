@@ -74,7 +74,7 @@ export interface SidebarProps {
 
 /** Niski wiersz pod mysz, wyższy pod palec. */
 const rowClass =
-	"relative flex h-8 cursor-pointer items-center gap-2.5 overflow-hidden rounded-control px-2 text-left text-[0.8125rem] pointer-coarse:h-10 transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary";
+	"relative flex h-8 cursor-pointer items-center gap-2.5 overflow-hidden rounded-control px-2 text-left text-sm pointer-coarse:h-10 transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary";
 
 interface RowContext {
 	collapsed: boolean;
@@ -282,16 +282,17 @@ function AccountMenu({
 					aria-label={`Account: ${account.name}`}
 					className={cn(
 						rowClass,
-						"px-1 text-foreground",
+						// Awatar ma z każdej strony ten sam odstęp, 4 px.
+						"text-foreground",
 						collapsed
-							? "w-8"
-							: "h-11 w-full pr-2 pointer-coarse:h-12",
+							? "w-8 px-0 pointer-coarse:h-8"
+							: "h-10 w-full pl-1 pr-3",
 					)}
 				>
-					<Avatar name={account.name} src={account.src} size="xs" />
+					<Avatar name={account.name} src={account.src} size="sm" />
 					{!collapsed && (
 						<>
-							<span className="flex min-w-0 flex-1 flex-col gap-1 leading-none">
+							<span className="flex min-w-0 flex-1 flex-col">
 								<span className="truncate font-medium leading-tight">
 									{account.name}
 								</span>
@@ -385,7 +386,7 @@ export function Sidebar({
 	return (
 		<>
 			{standalone && (
-				<div className="flex shrink-0 items-center gap-1 border-b border-border px-3 py-2 @3xl:hidden">
+				<div className="flex h-14 shrink-0 items-center gap-1 border-b border-border px-2.5 @3xl:hidden">
 					<Button
 						variant="ghost"
 						size="icon"
@@ -393,6 +394,7 @@ export function Sidebar({
 						aria-haspopup="dialog"
 						aria-expanded={shell.menuOpen}
 						onClick={() => shell.setMenuOpen(true)}
+						className="size-8 text-muted-foreground"
 					>
 						<ShellIcon name="menu" />
 					</Button>
@@ -405,7 +407,7 @@ export function Sidebar({
 				className={cn(
 					"h-full shrink-0 flex-col overflow-hidden border-r border-border bg-background text-foreground",
 					"transition-[width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
-					collapsed ? "w-[calc(3.25rem+1px)]" : "w-56",
+					collapsed ? "w-[calc(3.25rem+1px)]" : "w-60",
 					shell ? "hidden @3xl:flex" : "flex",
 					className,
 				)}
@@ -466,7 +468,7 @@ export function Sidebar({
 					)}
 				</nav>
 				{account && (
-					<div className="grid shrink-0 border-t border-border p-2.5">
+					<div className="grid shrink-0 grid-cols-1 border-t border-border p-2.5">
 						<AccountMenu account={account} collapsed={collapsed} />
 					</div>
 				)}
@@ -489,7 +491,7 @@ export function Sidebar({
 							size="icon"
 							aria-label="Close"
 							onClick={() => shell.setMenuOpen(false)}
-							className="size-8 text-muted-foreground pointer-coarse:size-10"
+							className="size-8 text-muted-foreground"
 						>
 							<ShellIcon name="close" />
 						</Button>
@@ -511,7 +513,7 @@ export function Sidebar({
 						)}
 					</nav>
 					{account && (
-						<div className="grid shrink-0 border-t border-border p-2.5">
+						<div className="grid shrink-0 grid-cols-1 border-t border-border p-2.5">
 							<AccountMenu
 								account={account}
 								collapsed={false}

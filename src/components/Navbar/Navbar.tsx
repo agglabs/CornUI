@@ -28,8 +28,8 @@ export interface NavbarProps {
 	className?: string;
 }
 
-/** Mniejszy przycisk z ikoną pod mysz, większy pod palec. */
-const iconButton = "size-8 text-muted-foreground pointer-coarse:size-10";
+/** Przyciski z ikoną mają wszędzie 32 px, tak jak w Sidebar. */
+const iconButton = "size-8 text-muted-foreground";
 
 /**
  * Górny pasek panelu administracyjnego. W AppShell ma też przycisk, który zwija Sidebar,

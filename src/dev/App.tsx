@@ -2837,7 +2837,7 @@ const panelFullLogo = (
 
 const panelAccount: SidebarAccount = {
 	name: "Anna Kowalska",
-	caption: "anna@example.com",
+	caption: "anna.kowalska@example.com",
 	items: [
 		{
 			label: "Profile",

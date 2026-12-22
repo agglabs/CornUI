@@ -85,7 +85,7 @@ export function NotificationsPopover() {
 					aria-label={
 						unread ? "Notifications, 3 new" : "Notifications"
 					}
-					className="relative size-8 text-muted-foreground pointer-coarse:size-10"
+					className="relative size-8 text-muted-foreground"
 				>
 					{icons.bell}
 					{unread && (
