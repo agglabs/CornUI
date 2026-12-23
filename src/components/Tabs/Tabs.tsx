@@ -14,7 +14,8 @@ export const tabsListVariants = cva("relative flex min-w-0 max-w-full", {
 	variants: {
 		variant: {
 			underline: "w-full shadow-[inset_0_-1px_0_var(--color-border)]",
-			pill: "w-fit rounded-control border border-border bg-field p-1",
+			// Bez `w-fit`: Safari nie zwęża wtedy paska poniżej szerokości wszystkich zakładek.
+			pill: "justify-self-start rounded-control border border-border bg-field p-1",
 		},
 		fullWidth: {
 			true: "w-full",
@@ -262,7 +263,12 @@ export function Tabs({
 		items.find((item) => !item.disabled)?.value;
 
 	return (
-		<div className={cn("grid min-w-0 gap-6", className)}>
+		<div
+			className={cn(
+				"grid min-w-0 max-w-full grid-cols-[minmax(0,1fr)] gap-6",
+				className,
+			)}
+		>
 			<div className={cn(tabsListVariants({ variant, fullWidth }))}>
 				<div
 					ref={listRef}
