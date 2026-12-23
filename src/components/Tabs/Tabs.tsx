@@ -3,28 +3,93 @@ import {
 	useId,
 	useRef,
 	useState,
+	type CSSProperties,
 	type KeyboardEvent,
 	type ReactNode,
 } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/cn";
 
-export const tabsListVariants = cva(
-	// Na wąskim ekranie zakładki przewijają się w bok zamiast zawijać.
-	"relative flex max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-	{
-		variants: {
-			variant: {
-				underline: "w-full shadow-[inset_0_-1px_0_var(--color-border)]",
-				pill: "w-fit rounded-control border border-border bg-field p-1",
-			},
-			fullWidth: {
-				true: "w-full",
-			},
+export const tabsListVariants = cva("relative flex min-w-0 max-w-full", {
+	variants: {
+		variant: {
+			underline: "w-full shadow-[inset_0_-1px_0_var(--color-border)]",
+			pill: "w-fit rounded-control border border-border bg-field p-1",
 		},
-		defaultVariants: { variant: "underline" },
+		fullWidth: {
+			true: "w-full",
+		},
 	},
+	defaultVariants: { variant: "underline" },
+});
+
+// Zakładki, które się nie mieszczą, przewijają się w bok i zanikają pod strzałką.
+const scrollerClass = cn(
+	"relative flex min-w-0 flex-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+	"[mask-image:linear-gradient(to_right,transparent_var(--hide-start),#000_var(--show-start),#000_calc(100%_-_var(--show-end)),transparent_calc(100%_-_var(--hide-end)))]",
 );
+
+// Miejsce na strzałkę i zanikanie. Wybrana zakładka nie chowa się pod nimi.
+const ARROW_SPACE = 56;
+
+const reduceMotion = () =>
+	window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Przewija sam pasek, a nie stronę, tak żeby zakładka była w całości widoczna. */
+function reveal(list: HTMLElement, tab: HTMLElement, smooth: boolean) {
+	const start = tab.offsetLeft - ARROW_SPACE;
+	const end = tab.offsetLeft + tab.offsetWidth + ARROW_SPACE;
+	const left =
+		start < list.scrollLeft
+			? start
+			: end > list.scrollLeft + list.clientWidth
+				? end - list.clientWidth
+				: null;
+	if (left === null) return;
+	list.scrollTo({
+		left,
+		behavior: smooth && !reduceMotion() ? "smooth" : "instant",
+	});
+}
+
+function ScrollArrow({
+	side,
+	visible,
+	onClick,
+}: {
+	side: "start" | "end";
+	visible: boolean;
+	onClick: () => void;
+}) {
+	return (
+		// Tylko dla myszy i dotyku: z klawiatury po zakładkach chodzi się strzałkami.
+		<button
+			type="button"
+			tabIndex={-1}
+			aria-hidden="true"
+			onClick={onClick}
+			className={cn(
+				"absolute top-1/2 z-20 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-control text-muted-foreground transition-[opacity,color,background-color] duration-200 hover:bg-accent hover:text-foreground motion-reduce:transition-none",
+				side === "start" ? "left-1" : "right-1",
+				!visible && "pointer-events-none opacity-0",
+			)}
+		>
+			<svg
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				strokeWidth={2}
+				strokeLinecap="round"
+				strokeLinejoin="round"
+				className="size-4"
+			>
+				<path
+					d={side === "start" ? "m15 18-6-6 6-6" : "m9 18 6-6-6-6"}
+				/>
+			</svg>
+		</button>
+	);
+}
 
 export const tabVariants = cva(
 	[
@@ -80,7 +145,8 @@ export interface TabsProps extends VariantProps<typeof tabVariants> {
 
 /**
  * Zakładki. Tab wchodzi na wybraną zakładkę, strzałki w lewo i prawo zmieniają wybór,
- * Home i End idą na skraje. Nieaktywne zakładki są pomijane.
+ * Home i End idą na skraje. Nieaktywne zakładki są pomijane. Gdy się nie mieszczą, pasek
+ * przewija się w bok, a na skraju, za którym coś jest, widać strzałkę.
  */
 export function Tabs({
 	items,
@@ -103,7 +169,28 @@ export function Tabs({
 		left: number;
 		width: number;
 	} | null>(null);
+	const [hidden, setHidden] = useState({ start: false, end: false });
+	const shownOnce = useRef(false);
 	const current = value !== undefined ? value : internalValue;
+
+	// Po której stronie są jeszcze zakładki. Zapas 1 px na ułamki przy powiększeniu strony.
+	const measureEdges = () => {
+		const list = listRef.current;
+		if (!list) return;
+		const start = list.scrollLeft > 1;
+		const end = list.scrollLeft + list.clientWidth < list.scrollWidth - 1;
+		setHidden((prev) =>
+			prev.start === start && prev.end === end ? prev : { start, end },
+		);
+	};
+
+	const scrollPage = (direction: 1 | -1) => {
+		const list = listRef.current;
+		list?.scrollBy({
+			left: direction * Math.max(80, list.clientWidth - 2 * ARROW_SPACE),
+			behavior: reduceMotion() ? "instant" : "smooth",
+		});
+	};
 
 	const select = (next: string) => {
 		if (next === current) return;
@@ -116,6 +203,7 @@ export function Tabs({
 		const list = listRef.current;
 		if (!list) return;
 		const measure = () => {
+			measureEdges();
 			const tab = list.querySelector<HTMLElement>(
 				'[aria-selected="true"]',
 			);
@@ -135,6 +223,14 @@ export function Tabs({
 		return () => observer.disconnect();
 	}, [current, items]);
 
+	// Wybrana zakładka jest zawsze widoczna, także gdy wybór przyszedł z zewnątrz.
+	useEffect(() => {
+		const list = listRef.current;
+		const tab = list?.querySelector<HTMLElement>('[aria-selected="true"]');
+		if (list && tab) reveal(list, tab, shownOnce.current);
+		shownOnce.current = true;
+	}, [current]);
+
 	const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
 		const tabs = Array.from(
 			listRef.current?.querySelectorAll<HTMLButtonElement>(
@@ -151,7 +247,7 @@ export function Tabs({
 		}[event.key];
 		if (target === undefined) return;
 		event.preventDefault();
-		tabs[target].focus();
+		tabs[target].focus({ preventScroll: true });
 		select(tabs[target].dataset.value ?? "");
 	};
 
@@ -167,66 +263,88 @@ export function Tabs({
 
 	return (
 		<div className={cn("grid min-w-0 gap-6", className)}>
-			<div
-				ref={listRef}
-				role="tablist"
-				aria-label={ariaLabel}
-				onKeyDown={onKeyDown}
-				className={cn(tabsListVariants({ variant, fullWidth }))}
-			>
-				{indicator && (
-					<span
-						aria-hidden="true"
-						className={cn(
-							"pointer-events-none absolute left-0 transition-[translate,width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
-							variant === "pill"
-								? "inset-y-1 rounded-control bg-accent"
-								: "bottom-0 h-0.5 bg-primary",
-						)}
-						style={{
-							width: indicator.width,
-							translate: `${indicator.left}px 0`,
-						}}
-					/>
-				)}
-				{items.map((item, index) => {
-					const isSelected = item.value === current;
-					return (
-						<button
-							key={item.value}
-							type="button"
-							role="tab"
-							id={tabId(index)}
-							aria-selected={isSelected}
-							aria-controls={
-								isRendered(item) ? panelId(index) : undefined
-							}
-							tabIndex={item.value === focusableValue ? 0 : -1}
-							data-value={item.value}
-							disabled={item.disabled}
-							onClick={(event) => {
-								select(item.value);
-								event.currentTarget.scrollIntoView({
-									block: "nearest",
-									inline: "nearest",
-								});
-							}}
-							className={tabVariants({
-								variant,
-								size,
-								fullWidth,
-							})}
-						>
-							{item.icon}
-							{item.label}
-							{item.count !== undefined && (
-								<span className="rounded-full bg-foreground/10 px-1.5 text-xs leading-5 tabular-nums">
-									{item.count}
-								</span>
+			<div className={cn(tabsListVariants({ variant, fullWidth }))}>
+				<div
+					ref={listRef}
+					role="tablist"
+					aria-label={ariaLabel}
+					onKeyDown={onKeyDown}
+					onScroll={measureEdges}
+					className={cn(
+						scrollerClass,
+						variant === "pill" && "rounded-control",
+					)}
+					style={
+						{
+							"--hide-start": hidden.start ? "32px" : "0px",
+							"--show-start": hidden.start ? "56px" : "0px",
+							"--hide-end": hidden.end ? "32px" : "0px",
+							"--show-end": hidden.end ? "56px" : "0px",
+						} as CSSProperties
+					}
+				>
+					{indicator && (
+						<span
+							aria-hidden="true"
+							className={cn(
+								"pointer-events-none absolute left-0 transition-[translate,width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
+								variant === "pill"
+									? "inset-y-0 rounded-control bg-accent"
+									: "bottom-0 h-0.5 bg-primary",
 							)}
-						</button>
-					);
-				})}
+							style={{
+								width: indicator.width,
+								translate: `${indicator.left}px 0`,
+							}}
+						/>
+					)}
+					{items.map((item, index) => {
+						const isSelected = item.value === current;
+						return (
+							<button
+								key={item.value}
+								type="button"
+								role="tab"
+								id={tabId(index)}
+								aria-selected={isSelected}
+								aria-controls={
+									isRendered(item)
+										? panelId(index)
+										: undefined
+								}
+								tabIndex={
+									item.value === focusableValue ? 0 : -1
+								}
+								data-value={item.value}
+								disabled={item.disabled}
+								onClick={() => select(item.value)}
+								className={tabVariants({
+									variant,
+									size,
+									fullWidth,
+								})}
+							>
+								{item.icon}
+								{item.label}
+								{item.count !== undefined && (
+									<span className="rounded-full bg-foreground/10 px-1.5 text-xs leading-5 tabular-nums">
+										{item.count}
+									</span>
+								)}
+							</button>
+						);
+					})}
+				</div>
+				<ScrollArrow
+					side="start"
+					visible={hidden.start}
+					onClick={() => scrollPage(-1)}
+				/>
+				<ScrollArrow
+					side="end"
+					visible={hidden.end}
+					onClick={() => scrollPage(1)}
+				/>
 			</div>
 			{items.map(
 				(item, index) =>

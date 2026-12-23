@@ -2037,6 +2037,16 @@ const rockets = [
 	},
 ];
 
+const manyTabs = [
+	"Overview",
+	"Wi-Fi",
+	"Bluetooth",
+	"433 MHz",
+	"Infrared",
+	"nRF24",
+	"Settings",
+].map((label) => ({ value: label, label }));
+
 function TabsDemo() {
 	const [range, setRange] = useState("week");
 	return (
@@ -2092,6 +2102,19 @@ function TabsDemo() {
 					<span className="text-sm text-muted-foreground">
 						Selected: {range}
 					</span>
+				</div>
+			</div>
+			<div>
+				<h3 className="mb-4 text-base font-medium">
+					More tabs than space
+				</h3>
+				<div className="grid max-w-sm gap-6">
+					<Tabs
+						aria-label="Radio device"
+						variant="pill"
+						items={manyTabs}
+					/>
+					<Tabs aria-label="Radio device, line" items={manyTabs} />
 				</div>
 			</div>
 			<div>
