@@ -35,10 +35,10 @@ const sheetSides = {
 	left: `${fromBottom} ${fromSide} sm:right-auto sm:border-r sm:[--sheet-x:-100%]`,
 } as const;
 
-/** Panel boczny, który także na telefonie wyjeżdża z boku. Zajmuje tam cały ekran. */
+/** Panel boczny, który także na telefonie wyjeżdża z boku. Zostawia tam pasek strony do zamknięcia. */
 const fromSideAlways = {
-	right: "inset-y-0 right-0 w-full sm:border-l [--sheet-x:100%] [--sheet-y:0px]",
-	left: "inset-y-0 left-0 w-full sm:border-r [--sheet-x:-100%] [--sheet-y:0px]",
+	right: "inset-y-0 right-0 w-[calc(100%-3.5rem)] border-l sm:w-full [--sheet-x:100%] [--sheet-y:0px]",
+	left: "inset-y-0 left-0 w-[calc(100%-3.5rem)] border-r sm:w-full [--sheet-x:-100%] [--sheet-y:0px]",
 } as const;
 
 const sheetSizes = {

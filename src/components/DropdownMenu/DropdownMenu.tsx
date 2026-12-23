@@ -1,6 +1,7 @@
 import {
 	cloneElement,
 	isValidElement,
+	Fragment,
 	useEffect,
 	useId,
 	useRef,
@@ -71,6 +72,8 @@ export interface DropdownMenuItem {
 	onSelect: () => void;
 	variant?: "default" | "destructive";
 	disabled?: boolean;
+	/** Linia nad pozycją, np. przed „Sign out”. */
+	separated?: boolean;
 }
 
 export interface DropdownMenuProps extends VariantProps<
@@ -188,24 +191,31 @@ export function DropdownMenu({
 					className={cn(dropdownContentVariants({ size, elevation }))}
 				>
 					{items.map((item) => (
-						<button
-							key={item.label}
-							type="button"
-							role="menuitem"
-							disabled={item.disabled}
-							className={dropdownItemVariants({
-								variant: item.variant,
-								size,
-							})}
-							onClick={() => {
-								item.onSelect();
-								setOpen(false);
-								triggerRef.current?.focus();
-							}}
-						>
-							{item.icon}
-							{item.label}
-						</button>
+						<Fragment key={item.label}>
+							{item.separated && (
+								<div
+									role="separator"
+									className="mx-3 my-1.5 h-px bg-border"
+								/>
+							)}
+							<button
+								type="button"
+								role="menuitem"
+								disabled={item.disabled}
+								className={dropdownItemVariants({
+									variant: item.variant,
+									size,
+								})}
+								onClick={() => {
+									item.onSelect();
+									setOpen(false);
+									triggerRef.current?.focus();
+								}}
+							>
+								{item.icon}
+								{item.label}
+							</button>
+						</Fragment>
 					))}
 				</div>
 			)}

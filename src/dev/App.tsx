@@ -2898,14 +2898,30 @@ const panelSections: SidebarSection[] = [
 					"m12 3 8 4.500v9L12 21l-8-4.500v-9L12 3ZM4 7.500l8 4.500 8-4.500M12 12v9",
 				),
 				items: [
-					{ label: "All products", href: "#products" },
-					{ label: "Categories", href: "#categories" },
-					{ label: "Inventory", href: "#inventory" },
+					{
+						label: "All products",
+						href: "#products",
+						icon: navIcon("M4 6h16M4 12h16M4 18h16"),
+					},
+					{
+						label: "Categories",
+						href: "#categories",
+						icon: navIcon(
+							"M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+						),
+					},
+					{
+						label: "Inventory",
+						href: "#inventory",
+						icon: navIcon("M4 9h16v11H4zM3 4h18v5H3zM10 13h4"),
+						badge: "Low",
+					},
 				],
 			},
 			{
 				label: "Reports",
 				href: "#reports",
+				badge: "New",
 				icon: navIcon("M4 20h16M7 16v-5M12 16V5M17 16V9"),
 			},
 		],

@@ -11,8 +11,12 @@ import { Tooltip } from "../Tooltip";
 export interface SidebarSubItem {
 	label: string;
 	href: string;
+	/** Ikona SVG przed tekstem. */
+	icon?: ReactNode;
 	/** Bieżąca strona. */
 	active?: boolean;
+	/** Mała etykieta po prawej, np. „New” albo „Online”. */
+	badge?: ReactNode;
 }
 
 export interface SidebarItem {
@@ -25,6 +29,8 @@ export interface SidebarItem {
 	active?: boolean;
 	/** Licznik po prawej, np. liczba nowych zamówień. Po zwinięciu zostaje kropka. */
 	count?: number;
+	/** Mała etykieta po prawej, np. „New”. Po zwinięciu zostaje kropka. */
+	badge?: ReactNode;
 	/** Podstrony rozwijane pod pozycją. */
 	items?: SidebarSubItem[];
 }
@@ -76,6 +82,17 @@ export interface SidebarProps {
 const rowClass =
 	"relative flex h-8 cursor-pointer items-center gap-2.5 overflow-hidden rounded-control px-2 text-left text-sm pointer-coarse:h-10 transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary";
 
+function RowBadge({ children }: { children: ReactNode }) {
+	return (
+		<span className="shrink-0 rounded-full bg-foreground/10 px-2 text-xs font-normal leading-5 tabular-nums text-foreground">
+			{children}
+		</span>
+	);
+}
+
+const hasBadge = (badge: ReactNode) =>
+	badge !== undefined && badge !== null && badge !== false && badge !== "";
+
 interface RowContext {
 	collapsed: boolean;
 	linkComponent: ElementType;
@@ -103,7 +120,7 @@ function Row({
 		<>
 			<span className="relative flex shrink-0 [&_svg]:size-4">
 				{item.icon}
-				{collapsed && Boolean(item.count) && (
+				{collapsed && (Boolean(item.count) || hasBadge(item.badge)) && (
 					<span
 						aria-hidden="true"
 						className="absolute -right-0.5 -top-0.5 size-1.5 rounded-full bg-primary ring-2 ring-background"
@@ -122,6 +139,9 @@ function Row({
 				<span className="shrink-0 text-xs tabular-nums text-muted-foreground">
 					{item.count}
 				</span>
+			)}
+			{!collapsed && hasBadge(item.badge) && (
+				<RowBadge>{item.badge}</RowBadge>
 			)}
 		</>
 	);
@@ -193,32 +213,39 @@ function Row({
 						open ? "grid-rows-[1fr]" : "invisible grid-rows-[0fr]",
 					)}
 				>
-					<ul className="min-h-0 overflow-hidden">
-						{item.items.map((sub) => (
-							<li
-								key={sub.label}
-								className="ml-4 border-l border-border pl-2.5 first:pt-0.5"
-							>
-								<Link
-									href={sub.href}
-									aria-current={
-										sub.active ? "page" : undefined
-									}
-									onClick={onNavigate}
-									className={cn(
-										rowClass,
-										sub.active
-											? "bg-foreground/8 font-medium text-foreground hover:bg-foreground/8"
-											: "text-muted-foreground",
-									)}
-								>
-									<span className="truncate">
-										{sub.label}
-									</span>
-								</Link>
-							</li>
-						))}
-					</ul>
+					<div className="min-h-0 overflow-hidden">
+						<ul className="ml-4 mt-0.5 grid grid-cols-1 gap-0.5 border-l border-border pl-2.5">
+							{item.items.map((sub) => (
+								<li key={sub.href}>
+									<Link
+										href={sub.href}
+										aria-current={
+											sub.active ? "page" : undefined
+										}
+										onClick={onNavigate}
+										className={cn(
+											rowClass,
+											sub.active
+												? "bg-foreground/8 font-medium text-foreground hover:bg-foreground/8"
+												: "text-muted-foreground",
+										)}
+									>
+										{sub.icon && (
+											<span className="flex shrink-0 [&_svg]:size-4">
+												{sub.icon}
+											</span>
+										)}
+										<span className="min-w-0 flex-1 truncate">
+											{sub.label}
+										</span>
+										{hasBadge(sub.badge) && (
+											<RowBadge>{sub.badge}</RowBadge>
+										)}
+									</Link>
+								</li>
+							))}
+						</ul>
+					</div>
 				</div>
 			)}
 		</li>
@@ -232,10 +259,21 @@ function Sections({
 	return sections.map((section, index) => (
 		<div
 			key={section.label ?? index}
-			className={index > 0 ? "mt-4" : undefined}
+			className={cn(
+				"transition-[margin] duration-200 motion-reduce:transition-none",
+				// W zwiniętym menu odstęp daje sama linia, po równo z obu stron.
+				index > 0 && !(row.collapsed && section.label) && "mt-4",
+			)}
 		>
 			{section.label && (
-				<div className="relative flex h-7 items-center px-2 text-xs text-muted-foreground">
+				<div
+					className={cn(
+						"relative flex items-center px-2 text-xs text-muted-foreground",
+						"transition-[height] duration-200 motion-reduce:transition-none",
+						!row.collapsed && "h-7",
+						row.collapsed && (index > 0 ? "h-[21px]" : "h-0"),
+					)}
+				>
 					<span
 						className={cn(
 							"truncate transition-opacity",
@@ -244,7 +282,7 @@ function Sections({
 					>
 						{section.label}
 					</span>
-					{row.collapsed && (
+					{row.collapsed && index > 0 && (
 						<span className="absolute inset-x-2 h-px bg-border" />
 					)}
 				</div>
@@ -495,7 +533,7 @@ export function Sidebar({
 					side="left"
 					bottomOnPhone={false}
 					size="sm"
-					className="bg-background sm:w-72 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
+					className="bg-background max-sm:max-w-80 sm:w-72 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
 				>
 					<div className="flex h-14 shrink-0 items-center gap-1.5 border-b border-border px-2.5">
 						<SheetTitle className="flex min-w-0 flex-1 items-center gap-1.5">
