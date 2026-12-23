@@ -30,6 +30,7 @@ import {
 	FileUploadDemo,
 	StatDemo,
 } from "./dashboardDemos";
+import { LoadingScreenDemo } from "./loadingDemos";
 import {
 	AccordionDemo,
 	NotificationsPopover,
@@ -3232,6 +3233,13 @@ const components: ComponentEntry[] = [
 		description:
 			"Gray placeholder while content loads. Shapes: text, circle, rect. A container with content has aria-busy and hidden “Loading…” text.",
 		render: () => <SkeletonDemo />,
+	},
+	{
+		id: "loading-screen",
+		name: "LoadingScreen",
+		description:
+			"Covers the whole page while your app starts. Eight variants, with or without progress. Full screen previews close after 4 seconds or on any key.",
+		render: () => <LoadingScreenDemo />,
 	},
 	{
 		id: "progress",

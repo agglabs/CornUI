@@ -28,6 +28,10 @@ export {
 	type ProgressProps,
 } from "./components/Progress";
 export {
+	LoadingScreen,
+	type LoadingScreenProps,
+} from "./components/LoadingScreen";
+export {
 	Separator,
 	separatorVariants,
 	type SeparatorProps,
