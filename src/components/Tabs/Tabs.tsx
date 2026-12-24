@@ -34,12 +34,22 @@ const reduceMotion = () =>
 	window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
+ * Szerokość samych zakładek. `scrollWidth` liczy też podświetlenie, które po ubyciu zakładek
+ * stoi jeszcze chwilę na starym miejscu.
+ */
+function tabsWidth(list: HTMLElement) {
+	const tabs = list.querySelectorAll<HTMLElement>('[role="tab"]');
+	const last = tabs[tabs.length - 1];
+	return last ? last.offsetLeft + last.offsetWidth : 0;
+}
+
+/**
  * Przewija pasek w tempie podświetlenia. Safari samo skraca krótkie przewijanie do skoku.
  * Zwraca funkcję, która je przerywa.
  */
 function glide(list: HTMLElement, to: number) {
 	const from = list.scrollLeft;
-	const end = Math.max(0, Math.min(to, list.scrollWidth - list.clientWidth));
+	const end = Math.max(0, Math.min(to, tabsWidth(list) - list.clientWidth));
 	if (reduceMotion()) {
 		list.scrollLeft = end;
 		return () => {};
@@ -210,7 +220,7 @@ export function Tabs({
 		const list = listRef.current;
 		if (!list) return;
 		const start = list.scrollLeft > 1;
-		const end = list.scrollLeft + list.clientWidth < list.scrollWidth - 1;
+		const end = list.scrollLeft + list.clientWidth < tabsWidth(list) - 1;
 		setHidden((prev) =>
 			prev.start === start && prev.end === end ? prev : { start, end },
 		);
@@ -266,7 +276,12 @@ export function Tabs({
 		const left = list && tab ? placeFor(list, tab) : null;
 		if (list && left !== null) {
 			if (shownOnce.current) scrollTo(left);
-			else list.scrollLeft = left;
+			else {
+				list.scrollLeft = Math.min(
+					left,
+					tabsWidth(list) - list.clientWidth,
+				);
+			}
 		}
 		shownOnce.current = true;
 	}, [current]);
