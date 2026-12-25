@@ -424,7 +424,7 @@ export function Header({
 					onWheel={arrows.stop}
 					className={cn(
 						scrollerClass,
-						"scroll-px-14 items-center @min-[58rem]:gap-1",
+						"scroll-px-14 items-center gap-px",
 					)}
 				>
 					{items.map((item, index) => {
