@@ -1,16 +1,20 @@
 import {
 	forwardRef,
 	useId,
+	useImperativeHandle,
+	useRef,
 	type InputHTMLAttributes,
 	type ReactNode,
 } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/cn";
+import { ariaKeybind, useElementKeybind, useIsApple } from "../../lib/keybind";
 import { Field, fieldMessageId, type FieldOwnProps } from "../Field";
+import { Kbd } from "../Kbd";
 
 export const inputVariants = cva(
 	[
-		"flex w-full items-center gap-2.5 rounded-control border bg-field text-foreground transition-colors",
+		"group/input flex w-full items-center gap-2.5 rounded-control border bg-field text-foreground transition-colors",
 		"has-disabled:cursor-not-allowed has-disabled:opacity-50",
 		"[&_svg]:size-4 [&_svg]:shrink-0",
 	],
@@ -40,8 +44,10 @@ export interface InputProps
 		Pick<VariantProps<typeof inputVariants>, "size"> {
 	/** Ikona przed tekstem. */
 	leftIcon?: ReactNode;
-	/** Element za tekstem, np. ikona, jednostka albo skrót klawiszowy. */
+	/** Element za tekstem, np. ikona albo jednostka. */
 	rightSlot?: ReactNode;
+	/** Skrót, który ustawia kursor w polu, np. `/`. Widać go, gdy w polu nie ma kursora. */
+	keybind?: string;
 }
 
 /** Pole tekstowe z opcjonalną etykietą, podpowiedzią, błędem i ikoną. `className` trafia na cały kontener. */
@@ -53,6 +59,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
 			error,
 			leftIcon,
 			rightSlot,
+			keybind,
 			size,
 			id,
 			className,
@@ -63,6 +70,13 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
 	) => {
 		const autoId = useId();
 		const inputId = id ?? autoId;
+		const inputRef = useRef<HTMLInputElement>(null);
+		useImperativeHandle(ref, () => inputRef.current!, []);
+		useElementKeybind(keybind, inputRef, (input) => {
+			input.focus();
+			input.select();
+		});
+		const isApple = useIsApple();
 		return (
 			<Field
 				id={inputId}
@@ -83,7 +97,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
 						</span>
 					)}
 					<input
-						ref={ref}
+						ref={inputRef}
+						aria-keyshortcuts={
+							keybind && ariaKeybind(keybind, isApple)
+						}
 						id={inputId}
 						aria-invalid={error ? true : undefined}
 						aria-describedby={
@@ -95,6 +112,13 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
 						className="h-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed"
 						{...props}
 					/>
+					{keybind && (
+						<Kbd
+							keybind={keybind}
+							aria-hidden="true"
+							className="-mr-1 text-muted-foreground group-focus-within/input:invisible pointer-coarse:hidden"
+						/>
+					)}
 					{rightSlot && (
 						<span className="flex shrink-0 items-center text-muted-foreground">
 							{rightSlot}

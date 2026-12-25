@@ -66,6 +66,13 @@ export {
 	CardContent,
 	CardFooter,
 } from "./components/Card";
+export { Kbd, type KbdProps } from "./components/Kbd";
+export { useKeybind } from "./lib/keybind";
+export {
+	CommandMenu,
+	type CommandMenuItem,
+	type CommandMenuProps,
+} from "./components/CommandMenu";
 export {
 	Dialog,
 	DialogHeader,

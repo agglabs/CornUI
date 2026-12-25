@@ -1,6 +1,14 @@
-import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
+import {
+	forwardRef,
+	useImperativeHandle,
+	useRef,
+	type ButtonHTMLAttributes,
+	type ReactNode,
+} from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/cn";
+import { ariaKeybind, useElementKeybind, useIsApple } from "../../lib/keybind";
+import { Kbd } from "../Kbd";
 
 export const buttonVariants = cva(
 	[
@@ -50,6 +58,8 @@ export interface ButtonProps
 	rightIcon?: ReactNode;
 	/** Pokazuje spinner zamiast leftIcon i blokuje przycisk. */
 	loading?: boolean;
+	/** Skrót, który klika przycisk, np. `mod+s`. Widać go za tekstem, a w przycisku z samą ikoną nie. */
+	keybind?: string;
 }
 
 function Spinner() {
@@ -89,30 +99,45 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 			leftIcon,
 			rightIcon,
 			loading = false,
+			keybind,
 			disabled,
 			children,
 			...props
 		},
 		ref,
-	) => (
-		<button
-			ref={ref}
-			type={type}
-			disabled={disabled || loading}
-			aria-busy={loading || undefined}
-			data-loading={loading || undefined}
-			className={cn(
-				buttonVariants({ variant, size, fullWidth }),
-				className,
-			)}
-			{...props}
-		>
-			{loading ? <Spinner /> : leftIcon}
-			{children}
-			{loading && <span className="sr-only">Loading…</span>}
-			{!loading && rightIcon}
-		</button>
-	),
+	) => {
+		const buttonRef = useRef<HTMLButtonElement>(null);
+		useImperativeHandle(ref, () => buttonRef.current!, []);
+		useElementKeybind(keybind, buttonRef, (button) => button.click());
+		const isApple = useIsApple();
+		return (
+			<button
+				ref={buttonRef}
+				aria-keyshortcuts={keybind && ariaKeybind(keybind, isApple)}
+				type={type}
+				disabled={disabled || loading}
+				aria-busy={loading || undefined}
+				data-loading={loading || undefined}
+				className={cn(
+					buttonVariants({ variant, size, fullWidth }),
+					className,
+				)}
+				{...props}
+			>
+				{loading ? <Spinner /> : leftIcon}
+				{children}
+				{loading && <span className="sr-only">Loading…</span>}
+				{!loading && rightIcon}
+				{keybind && size !== "icon" && (
+					<Kbd
+						keybind={keybind}
+						aria-hidden="true"
+						className="-mr-1.5 opacity-70 pointer-coarse:hidden"
+					/>
+				)}
+			</button>
+		);
+	},
 );
 
 Button.displayName = "Button";

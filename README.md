@@ -2,6 +2,8 @@
 
 React components for admin panels. Dark, monochrome, built with Tailwind CSS 4.
 
+See every component at [cornui.dev](https://cornui.dev).
+
 Works with React 18 and 19, in Vite and Next.js, with or without Tailwind in your app.
 
 ## Install
@@ -72,16 +74,56 @@ In the Next.js app router, a file that passes functions such as `onClick` needs 
 - **Layout:** AppShell, Sidebar, Navbar, Footer, Card, Separator
 - **Forms:** Input, PasswordInput, CodeInput, Textarea, Select, Combobox, Checkbox, RadioGroup, Switch, Slider, RangeSlider, DatePicker, DateRangePicker, FileUpload, SsoButton
 - **Data:** Table, Pagination, Stat, Chart, Timeline, Badge, Avatar
-- **Overlays:** Dialog, ConfirmDialog, Sheet, Popover, DropdownMenu, Tooltip, Toaster
+- **Overlays:** Dialog, ConfirmDialog, Sheet, Popover, DropdownMenu, CommandMenu, Tooltip, Toaster
 - **Feedback:** Alert, Progress, Skeleton, LoadingScreen, EmptyState
-- **Navigation:** Button, Tabs, Accordion, Stepper
+- **Navigation:** Button, Kbd, Tabs, Accordion, Stepper
 
-To see them all with examples, clone this repository and start the showcase:
+To see them all with examples, open [cornui.dev](https://cornui.dev). To run that page on your computer, clone this repository:
 
 ```bash
 npm install
 npm run dev
 ```
+
+## Command menu
+
+One window to jump to any page or run an action. It opens with Cmd+K, or Ctrl+K outside of a Mac.
+
+```tsx
+const [open, setOpen] = useState(false);
+
+<CommandMenu
+	open={open}
+	onOpenChange={setOpen}
+	items={[
+		{
+			id: "orders",
+			label: "Orders",
+			group: "Pages",
+			icon: <Icon name="file" />,
+			keywords: ["sales"],
+			onSelect: () => navigate("/orders"),
+		},
+	]}
+/>;
+```
+
+Render it once in your app. Change the shortcut with `keybind`, or set it to `null` if you only want to open it with your own button. Items can have a `keybind` too. It also works when the menu is closed.
+
+## Keyboard shortcuts
+
+`keybind` puts the cursor in an `Input` or clicks a `Button`, and shows the keys on it:
+
+```tsx
+<Input aria-label="Search" keybind="/" />
+<Button keybind="mod+s" onClick={save}>Save</Button>
+```
+
+`mod` is Cmd on a Mac and Ctrl everywhere else. You can also use `shift`, `alt`, `ctrl`, `enter`, `esc`, `space` and the arrows `up`, `down`, `left` and `right`.
+
+Single keys do nothing while someone is typing. Shortcuts under an open window do nothing either. Browsers keep some shortcuts for themselves, such as `mod+t`, `mod+n` and `mod+w`.
+
+For anything else, use `<Kbd keybind="mod+k" />` to show a shortcut and `useKeybind("mod+k", openSearch)` to run one.
 
 ## Table with data from a server
 

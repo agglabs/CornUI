@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { cn } from "../../lib/cn";
+import { normalize } from "../../lib/normalize";
 import { useAnchoredPopover } from "../../lib/useAnchoredPopover";
 import { type FieldOwnProps } from "../Field";
 import { Input } from "../Input";
@@ -31,15 +32,6 @@ export interface ComboboxProps extends FieldOwnProps {
 	emptyMessage?: string;
 	"aria-label"?: string;
 }
-
-/** Bez wielkości liter i znaków diakrytycznych: „Łódź” pasuje do „lodz”. */
-const normalize = (text: string) =>
-	text
-		.toLowerCase()
-		.normalize("NFD")
-		.replace(/\p{Diacritic}/gu, "")
-		.replace(/ł/g, "l")
-		.trim();
 
 /**
  * Select z wyszukiwaniem. Wpisywanie filtruje opcje po etykiecie i opisie, strzałki wybierają,
