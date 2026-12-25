@@ -201,7 +201,7 @@ export function Header({
 
 	const renderCard = (card: HeaderCard, phone: boolean) => {
 		const tile = cn(
-			"block shrink-0 overflow-hidden border border-border bg-surface",
+			"block shrink-0 overflow-hidden bg-surface",
 			"[&>img]:size-full [&>img]:object-cover [&>svg]:size-full",
 			phone ? "size-24" : "mx-auto size-[120px]",
 		);
@@ -222,7 +222,7 @@ export function Header({
 							className={cn(
 								tile,
 								focusRing,
-								"transition-colors hover:border-border-control",
+								"transition-opacity hover:opacity-80",
 							)}
 						>
 							{card.image}
