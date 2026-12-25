@@ -1,11 +1,46 @@
-import { useEffect, useState } from "react";
-import { CodeBlock, type CodeFile } from "../components/CodeBlock";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { CodeBlock } from "../components/CodeBlock";
 import { Skeleton } from "../components/Skeleton";
 import { Tabs } from "../components/Tabs";
+import { type Source } from "virtual:sources";
 
 export type View = "preview" | "code";
 
-/** Podgląd albo kod. */
+type Language = "jsx" | "tsx";
+
+const LANGUAGE_KEY = "code-language";
+const listeners = new Set<() => void>();
+let language: Language = readLanguage();
+
+function readLanguage(): Language {
+	try {
+		return localStorage.getItem(LANGUAGE_KEY) === "tsx" ? "tsx" : "jsx";
+	} catch {
+		return "jsx"; // zablokowana pamięć przeglądarki
+	}
+}
+
+/** Jeden wybór dla wszystkich przykładów, pamiętany w przeglądarce. */
+function setLanguage(next: Language) {
+	language = next;
+	try {
+		localStorage.setItem(LANGUAGE_KEY, next);
+	} catch {
+		// Wybór działa do odświeżenia strony.
+	}
+	listeners.forEach((listener) => listener());
+}
+
+const useLanguage = () =>
+	useSyncExternalStore(
+		(listener) => {
+			listeners.add(listener);
+			return () => listeners.delete(listener);
+		},
+		() => language,
+	);
+
+/** Podgląd albo kod, a przy kodzie jeszcze język. */
 export function ViewSwitch({
 	label,
 	view,
@@ -15,22 +50,38 @@ export function ViewSwitch({
 	view: View;
 	onChange: (view: View) => void;
 }) {
+	const current = useLanguage();
 	return (
-		<Tabs
-			aria-label={`${label}: preview or code`}
-			variant="pill"
-			size="sm"
-			value={view}
-			onValueChange={(value) => onChange(value as View)}
-			items={[
-				{ value: "preview", label: "Preview" },
-				{ value: "code", label: "Code" },
-			]}
-		/>
+		<div className="flex flex-wrap items-center gap-2">
+			{view === "code" && (
+				<Tabs
+					aria-label={`${label}: language`}
+					variant="pill"
+					size="sm"
+					value={current}
+					onValueChange={(value) => setLanguage(value as Language)}
+					items={[
+						{ value: "jsx", label: "JSX" },
+						{ value: "tsx", label: "TypeScript" },
+					]}
+				/>
+			)}
+			<Tabs
+				aria-label={`${label}: preview or code`}
+				variant="pill"
+				size="sm"
+				value={view}
+				onValueChange={(value) => onChange(value as View)}
+				items={[
+					{ value: "preview", label: "Preview" },
+					{ value: "code", label: "Code" },
+				]}
+			/>
+		</div>
 	);
 }
 
-/** Kod przykładu, prosto z jego pliku. Pliki wczytują się dopiero tutaj. */
+/** Kod przykładu, prosto z jego pliku. Składa go vite.sources.ts, a wczytuje się dopiero tutaj. */
 export function SourceCode({
 	name,
 	className,
@@ -39,15 +90,16 @@ export function SourceCode({
 	name: string;
 	className?: string;
 }) {
-	const [files, setFiles] = useState<CodeFile[]>();
+	const current = useLanguage();
+	const [source, setSource] = useState<Source>();
 	const [failed, setFailed] = useState(false);
 	useEffect(() => {
-		let current = true;
-		import("./sources")
-			.then(({ getSource }) => current && setFiles(getSource(name)))
-			.catch(() => current && setFailed(true));
+		let active = true;
+		import("virtual:sources")
+			.then(({ default: all }) => active && setSource(all[name]))
+			.catch(() => active && setFailed(true));
 		return () => {
-			current = false;
+			active = false;
 		};
 	}, [name]);
 
@@ -57,13 +109,12 @@ export function SourceCode({
 				The code did not load. Refresh the page and try again.
 			</p>
 		);
-	if (!files) return <Skeleton className="h-80 w-full rounded-panel" />;
+	if (!source) return <Skeleton className="h-80 w-full rounded-panel" />;
 	return (
 		<div className={className}>
 			<CodeBlock
-				{...(files.length > 1
-					? { files }
-					: { title: files[0].name, code: files[0].code })}
+				title={`${source.name}.${current}`}
+				code={source[current]}
 				lineNumbers
 				maxHeight={640}
 			/>

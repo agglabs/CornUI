@@ -4,9 +4,6 @@ interface Parsed {
 	declarations: Map<string, string>;
 }
 
-/** Te pliki są osobną zakładką, a nie częścią kodu. */
-const SEPARATE = ["AgglabsSketch"];
-
 const base = (path: string) =>
 	path
 		.split("/")
@@ -85,38 +82,64 @@ function usedNames(code: string): Set<string> {
 	);
 }
 
+/** Import w jednej linii albo, gdy się nie mieści, po jednej nazwie w linii. */
+export function formatImport(names: string[], from: string): string {
+	const line = `import { ${names.join(", ")} } from "${from}";`;
+	return line.length <= 80
+		? line
+		: `import {\n\t${names.join(",\n\t")},\n} from "${from}";`;
+}
+
+/** Wszystkie przykłady: `#id` stron i nazwy bloków. */
+export function listSources(files: Record<string, string>): string[] {
+	const code = Object.entries(files)
+		// Strony bloków nie mają własnego kodu, tylko każdy blok osobno.
+		.filter(([path]) => base(path) !== "pages")
+		.map(([, text]) => text)
+		.join("\n");
+	return [
+		...[...code.matchAll(/\n\t\tid: "([^"]+)",\n\t\tname/g)]
+			.map(([, id]) => `#${id}`)
+			.filter((id) => pageDemo(files, id)),
+		...[...code.matchAll(/\bsource(?:=|: )"(\w+)"/g)].map(
+			([, name]) => name,
+		),
+	];
+}
+
+/** Komponent, który pokazuje strona `#id`. */
+function pageDemo(files: Record<string, string>, id: string) {
+	const entry = new RegExp(
+		`\\n\\t\\tid: "${id.slice(1)}",(?:(?!\\n\\t\\},)[\\s\\S])*?render: \\(\\) => <(\\w+)`,
+	);
+	return Object.values(files)
+		.map((code) => entry.exec(code)?.[1])
+		.find(Boolean);
+}
+
 /**
  * Składa kod jednego przykładu: jego funkcję, wszystko, czego używa, i importy.
+ * Całość jest w jednym pliku, a obrazki mają pełny adres, więc działa od razu po skopiowaniu.
  * `files` to treści plików z `src/dev` według ścieżki.
  */
 export function extractSource(
 	files: Record<string, string>,
 	request: string,
-): { name: string; code: string }[] {
+	imageUrl: (path: string) => string,
+): { name: string; code: string } {
 	const all = new Map(
 		Object.entries(files).map(([path, code]) => [base(path), parse(code)]),
 	);
 
-	let name = request;
-	if (request.startsWith("#")) {
-		const id = request.slice(1);
-		const entry = Object.values(files)
-			.map((code) =>
-				new RegExp(
-					`\\n\\t\\tid: "${id}",[\\s\\S]*?render: \\(\\) => <(\\w+)`,
-				).exec(code),
-			)
-			.find(Boolean);
-		if (!entry) throw new Error(`Nie ma strony „${id}”.`);
-		name = entry[1];
-	}
+	const name = request.startsWith("#") ? pageDemo(files, request) : request;
+	if (!name) throw new Error(`Nie ma strony „${request}”.`);
 	const home = [...all].find(([, file]) => file.declarations.has(name))?.[0];
 	if (!home) throw new Error(`Nie ma przykładu „${name}”.`);
 
 	const seen = new Set<string>();
-	const separate = new Set<string>();
 	const imports = new Map<string, Set<string>>();
-	const defaults = new Map<string, string>();
+	/** Obrazki. */
+	const images = new Map<string, string>();
 	/** Pliki w kolejności, w jakiej skończyły się zbierać: najpierw używane, potem główny. */
 	const order: string[] = [];
 
@@ -136,12 +159,9 @@ export function extractSource(
 			if (!source) continue;
 			const { from, isDefault, names } = source;
 			if (isDefault) {
-				defaults.set(used, from);
+				images.set(used, from);
 			} else if (/^\.\.?\//.test(from) && all.has(base(from))) {
-				if (SEPARATE.includes(base(from))) {
-					separate.add(base(from));
-					add(`./${base(from)}`, used);
-				} else visit(base(from), used);
+				visit(base(from), used);
 			} else {
 				const item = names.find(
 					(entry) => entry.replace(/^type /, "") === used,
@@ -158,34 +178,22 @@ export function extractSource(
 	const byName = (a: string, b: string) =>
 		a.replace("type ", "").localeCompare(b.replace("type ", ""));
 	const head = [...imports]
-		// React, cornUI, własne pliki.
-		.sort(([a], [b]) => rankOf(a) - rankOf(b))
-		.map(([from, items]) => {
-			const list = [...items].sort(byName);
-			const line = `import { ${list.join(", ")} } from "${from}";`;
-			return line.length <= 80
-				? line
-				: `import {\n\t${list.join(",\n\t")},\n} from "${from}";`;
-		});
-	for (const [item, from] of defaults)
-		head.push(`import ${item} from "${from}";`);
+		// React przed cornUI.
+		.sort(([a], [b]) => Number(b === "react") - Number(a === "react"))
+		.map(([from, items]) => formatImport([...items].sort(byName), from));
 
-	const body = order.flatMap((file) =>
-		[...all.get(file)!.declarations]
-			.filter(([item]) => seen.has(`${file}:${item}`) && item !== name)
-			.map(([, code]) => code.replace(/^export /, "")),
+	const body = [...images].map(
+		([item, path]) => `const ${item} = "${imageUrl(path)}";`,
 	);
+	for (const file of order)
+		for (const [item, code] of all.get(file)!.declarations)
+			if (seen.has(`${file}:${item}`) && item !== name)
+				body.push(code.replace(/^export /, ""));
 	const main = all.get(home)!.declarations.get(name)!;
 	body.push(main.startsWith("export ") ? main : `export ${main}`);
 
-	return [
-		{
-			name: `${name}.tsx`,
-			code: `${head.join("\n")}\n\n${body.map(withoutComments).join("\n\n")}\n`,
-		},
-		...[...separate].flatMap((file) => extractSource(files, file)),
-	];
+	return {
+		name,
+		code: `${head.join("\n")}\n\n${body.map(withoutComments).join("\n\n")}\n`,
+	};
 }
-
-const rankOf = (from: string) =>
-	from === "react" ? 0 : from.startsWith(".") ? 2 : 1;
