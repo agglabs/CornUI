@@ -283,3 +283,15 @@ export {
 	type HeaderLink,
 	type HeaderProps,
 } from "./components/Header";
+export { ColorPicker, type ColorPickerProps } from "./components/ColorPicker";
+export {
+	ColorSwatches,
+	type ColorOption,
+	type ColorSwatchesProps,
+} from "./components/ColorSwatches";
+export {
+	ColorPalette,
+	type ColorPaletteProps,
+	type PaletteColor,
+} from "./components/ColorPalette";
+export { getContrast, getShades, type ColorFormat } from "./lib/color";

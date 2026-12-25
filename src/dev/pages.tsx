@@ -2,6 +2,7 @@ import { type ReactNode } from "react";
 import { type IconName } from "../components/Icon";
 import { BannerBlocks } from "./blocks/banners";
 import { components } from "./demos";
+import { BrandBlocks } from "./blocks/brandColors";
 import { CookieBlocks } from "./blocks/cookies";
 import { ErrorBlocks } from "./blocks/errorPages";
 import { FooterBlocks } from "./blocks/footers";
@@ -83,6 +84,8 @@ const groups: {
 		icon: "sliders",
 		ids: [
 			"checkbox",
+			"color-picker",
+			"color-swatches",
 			"combobox",
 			"date-picker",
 			"radio",
@@ -98,6 +101,7 @@ const groups: {
 		ids: [
 			"chart",
 			"code-block",
+			"color-palette",
 			"stat",
 			"status-label",
 			"status-summary",
@@ -222,6 +226,17 @@ export const blocks: Page[] = [
 		code: 'import { CookieConsent } from "cornui";',
 		folder: "CookieConsent",
 		render: () => <CookieBlocks />,
+	},
+	{
+		id: "brand",
+		name: "Brand colors",
+		description:
+			"The color page of brand guidelines. Change the list of colors, and the shades, codes and contrast follow.",
+		category: "Blocks",
+		icon: "pipette",
+		code: 'import { ColorPalette, getShades } from "cornui";',
+		folder: "ColorPalette",
+		render: () => <BrandBlocks />,
 	},
 	{
 		id: "error-pages",

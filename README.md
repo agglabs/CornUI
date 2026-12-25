@@ -75,8 +75,8 @@ In the Next.js app router, a file that passes functions such as `onClick` needs 
 - **Layout:** AppShell, Footer, Navbar, Sidebar
 - **Navigation:** Accordion, CommandMenu, Pagination, Stepper, Tabs
 - **Inputs:** CodeInput, FileUpload, Input, NumberInput, PasswordInput, TagInput, Textarea
-- **Choices:** Checkbox, Combobox, DatePicker, DateRangePicker, RadioGroup, RangeSlider, Select, Slider, Switch
-- **Data:** Chart, CodeBlock, Stat, StatusLabel, StatusSummary, Table, Timeline, UptimeBar
+- **Choices:** Checkbox, ColorPicker, ColorSwatches, Combobox, DatePicker, DateRangePicker, RadioGroup, RangeSlider, Select, Slider, Switch
+- **Data:** Chart, CodeBlock, ColorPalette, Stat, StatusLabel, StatusSummary, Table, Timeline, UptimeBar
 - **Overlays:** ConfirmDialog, Dialog, DropdownMenu, Popover, Sheet, Tooltip
 - **Feedback:** Alert, EmptyState, LoadingScreen, OfflineNotice, Progress, Skeleton, Toaster
 - **Website:** Banner, CookieConsent, Header, SiteFooter

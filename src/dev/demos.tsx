@@ -35,6 +35,11 @@ import {
 	StatusSummaryDemo,
 	UptimeBarDemo,
 } from "./statusDemos";
+import {
+	ColorPaletteDemo,
+	ColorPickerDemo,
+	ColorSwatchesDemo,
+} from "./colorDemos";
 import { CodeBlockDemo, NumberInputDemo, TagInputDemo } from "./inputDemos";
 import { OfflineNoticeDemo } from "./offlineDemo";
 import { SketchDemo } from "./sketchDemos";
@@ -3536,6 +3541,27 @@ export const components: ComponentEntry[] = [
 		description:
 			"A number with minus and plus. Hold a button to go faster, or use the up and down arrows. Page Up and Page Down move ten steps.",
 		render: () => <NumberInputDemo />,
+	},
+	{
+		id: "color-picker",
+		name: "ColorPicker",
+		description:
+			"Any color, from a small window, a typed HEX code or anywhere on the screen. Can also show opacity and your saved colors.",
+		render: () => <ColorPickerDemo />,
+	},
+	{
+		id: "color-swatches",
+		name: "ColorSwatches",
+		description:
+			"One color from a few ready ones: circles next to each other or a whole palette. Arrow keys move the choice.",
+		render: () => <ColorSwatchesDemo />,
+	},
+	{
+		id: "color-palette",
+		name: "ColorPalette",
+		description:
+			"Shows brand colors with codes that copy on click. As cards with contrast, as columns with proportions, or as a row of shades. CMYK is approximate.",
+		render: () => <ColorPaletteDemo />,
 	},
 	{
 		id: "tag-input",
