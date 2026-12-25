@@ -1,6 +1,7 @@
 import { type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { Skeleton } from "../Skeleton";
+import { Icon } from "../../icons/Icon";
 
 export interface StatProps {
 	/** Co mierzy liczba, np. „Revenue”. */
@@ -103,21 +104,16 @@ export function Stat({
 									)}
 								>
 									{change !== 0 && (
-										<svg
-											viewBox="0 0 24 24"
-											fill="none"
-											stroke="currentColor"
+										<Icon
+											name="arrow-up"
 											strokeWidth={2.5}
-											strokeLinecap="round"
-											strokeLinejoin="round"
-											aria-hidden="true"
 											className={cn(
 												"size-3",
-												change < 0 && "rotate-90",
+												change < 0
+													? "rotate-135"
+													: "rotate-45",
 											)}
-										>
-											<path d="M7 17 17 7M8 7h9v9" />
-										</svg>
+										/>
 									)}
 									{change > 0 && "+"}
 									{change}%

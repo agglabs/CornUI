@@ -5,6 +5,11 @@ import "./styles.css";
 export { Button, buttonVariants, type ButtonProps } from "./components/Button";
 export { cn } from "./lib/cn";
 export {
+	IconProvider,
+	type IconProviderProps,
+	type IconVariant,
+} from "./icons/Icon";
+export {
 	Badge,
 	badgeVariants,
 	type BadgeProps,

@@ -14,6 +14,7 @@ import {
 	choiceSizes,
 	type ChoiceSize,
 } from "../Choice";
+import { Icon } from "../../icons/Icon";
 
 export interface CheckboxProps extends Omit<
 	InputHTMLAttributes<HTMLInputElement>,
@@ -83,18 +84,11 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 						className={cn(choiceBoxClass, "block rounded-md")}
 						{...props}
 					/>
-					<svg
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
+					<Icon
+						name="check"
 						strokeWidth={3.5}
-						strokeLinecap="round"
-						strokeLinejoin="round"
-						aria-hidden="true"
 						className="pointer-events-none absolute inset-0 m-auto size-3/4 text-primary-foreground opacity-0 peer-checked:opacity-100 peer-indeterminate:opacity-0"
-					>
-						<path d="M19 7 10 17l-5-5" />
-					</svg>
+					/>
 					<span
 						aria-hidden="true"
 						className="pointer-events-none absolute inset-0 m-auto h-0.5 w-1/2 rounded-full bg-primary-foreground opacity-0 peer-indeterminate:opacity-100"

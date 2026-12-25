@@ -10,6 +10,7 @@ import {
 	today,
 	weekOffset,
 } from "./dates";
+import { Icon } from "../../icons/Icon";
 
 export interface CalendarOptions {
 	/** Najwcześniejszy dzień, „RRRR-MM-DD”. */
@@ -22,22 +23,6 @@ export interface CalendarOptions {
 	weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
 	/** Język nazw miesięcy i dni, np. „pl”. Domyślnie „en”. */
 	locale?: string;
-}
-
-function Arrow({ d }: { d: string }) {
-	return (
-		<svg
-			viewBox="0 0 24 24"
-			fill="none"
-			stroke="currentColor"
-			strokeWidth={2}
-			strokeLinecap="round"
-			strokeLinejoin="round"
-			aria-hidden="true"
-		>
-			<path d={d} />
-		</svg>
-	);
 }
 
 /** Kalendarz jednego miesiąca. Kliknięcie w tytuł pokazuje miesiące, a potem lata. */
@@ -218,11 +203,9 @@ export function Calendar({
 								)
 							}
 						>
-							<Arrow
-								d={
-									step < 0
-										? "m15 18-6-6 6-6"
-										: "m9 18 6-6-6-6"
+							<Icon
+								name={
+									step < 0 ? "chevron-left" : "chevron-right"
 								}
 							/>
 						</Button>

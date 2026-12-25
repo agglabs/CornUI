@@ -1,5 +1,6 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/cn";
+import { Icon } from "../../icons/Icon";
 
 export const paginationItemVariants = cva(
 	[
@@ -63,22 +64,6 @@ export interface PaginationProps extends VariantProps<
 	className?: string;
 }
 
-function Arrow({ d }: { d: string }) {
-	return (
-		<svg
-			viewBox="0 0 24 24"
-			fill="none"
-			stroke="currentColor"
-			strokeWidth={2}
-			strokeLinecap="round"
-			strokeLinejoin="round"
-			aria-hidden="true"
-		>
-			<path d={d} />
-		</svg>
-	);
-}
-
 /** Przechodzenie między stronami. Na wąskim ekranie zamiast numerów jest „3 / 12”. */
 export function Pagination({
 	page,
@@ -105,7 +90,7 @@ export function Pagination({
 						onClick={() => !isFirst && onPageChange(page - 1)}
 						className={itemClass}
 					>
-						<Arrow d="m15 18-6-6 6-6" />
+						<Icon name="chevron-left" />
 					</button>
 				</li>
 				<li className="px-2 text-sm tabular-nums text-muted-foreground sm:hidden">
@@ -151,7 +136,7 @@ export function Pagination({
 						onClick={() => !isLast && onPageChange(page + 1)}
 						className={itemClass}
 					>
-						<Arrow d="m9 18 6-6-6-6" />
+						<Icon name="chevron-right" />
 					</button>
 				</li>
 			</ul>

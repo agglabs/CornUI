@@ -2,6 +2,7 @@ import { forwardRef, useId, useState } from "react";
 import { cn } from "../../lib/cn";
 import { Input, type InputProps } from "../Input";
 import { getPasswordStrength } from "./strength";
+import { Icon } from "../../icons/Icon";
 
 export interface PasswordInputLabels {
 	show: string;
@@ -88,19 +89,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
 									: "-mr-2 size-8",
 							)}
 						>
-							<svg
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth={1.75}
-								strokeLinecap="round"
-								strokeLinejoin="round"
-								aria-hidden="true"
-							>
-								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
-								<circle cx="12" cy="12" r="3" />
-								{visible && <path d="M4 4l16 16" />}
-							</svg>
+							<Icon name={visible ? "eye-off" : "eye"} />
 						</button>
 					}
 				/>

@@ -3,6 +3,7 @@ import { cn } from "../../lib/cn";
 import { Button } from "../Button";
 import { Field, fieldMessageId, type FieldOwnProps } from "../Field";
 import { Progress } from "../Progress";
+import { Icon } from "../../icons/Icon";
 
 export interface FileUploadStatus {
 	/** Postęp wysyłania od 0 do 100. */
@@ -68,18 +69,7 @@ function FilePreview({ file }: { file: File }) {
 			{url ? (
 				<img src={url} alt="" className="size-full object-cover" />
 			) : (
-				<svg
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					strokeWidth={1.75}
-					strokeLinecap="round"
-					strokeLinejoin="round"
-					aria-hidden="true"
-					className="size-4"
-				>
-					<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5ZM14 3v5h5" />
-				</svg>
+				<Icon name="file" className="size-4" />
 			)}
 		</span>
 	);
@@ -227,17 +217,7 @@ export function FileUpload({
 					aria-hidden="true"
 					className="mb-3 flex size-10 items-center justify-center rounded-full border border-border bg-secondary"
 				>
-					<svg
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						strokeWidth={2}
-						strokeLinecap="round"
-						strokeLinejoin="round"
-						className="size-4"
-					>
-						<path d="M12 16V4M7 9l5-5 5 5M4 20h16" />
-					</svg>
+					<Icon name="upload" className="size-4" />
 				</span>
 				<span className="text-sm font-medium">
 					{dragging
@@ -310,16 +290,7 @@ export function FileUpload({
 									onClick={() => remove(file)}
 									className="size-8 text-muted-foreground"
 								>
-									<svg
-										viewBox="0 0 24 24"
-										fill="none"
-										stroke="currentColor"
-										strokeWidth={2}
-										strokeLinecap="round"
-										aria-hidden="true"
-									>
-										<path d="M18 6 6 18M6 6l12 12" />
-									</svg>
+									<Icon name="x" />
 								</Button>
 							</li>
 						);

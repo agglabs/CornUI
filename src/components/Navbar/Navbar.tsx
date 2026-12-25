@@ -7,8 +7,8 @@ import {
 } from "react";
 import { cn } from "../../lib/cn";
 import { useAppShell } from "../AppShell/context";
-import { ShellIcon } from "../AppShell/ShellIcon";
 import { Button } from "../Button";
+import { Icon } from "../../icons/Icon";
 
 export interface NavbarBreadcrumb {
 	label: string;
@@ -66,7 +66,7 @@ export function Navbar({
 							onClick={() => shell.setMenuOpen(true)}
 							className={cn(iconButton, "@3xl:hidden")}
 						>
-							<ShellIcon name="sidebar" />
+							<Icon name="sidebar" />
 						</Button>
 						<Button
 							variant="ghost"
@@ -79,7 +79,7 @@ export function Navbar({
 								"hidden @3xl:inline-flex",
 							)}
 						>
-							<ShellIcon name="sidebar" />
+							<Icon name="sidebar" />
 						</Button>
 					</>
 				)}
@@ -146,7 +146,7 @@ export function Navbar({
 							onClick={() => setSearchOpen(!searchOpen)}
 							className={cn(iconButton, "@3xl:hidden")}
 						>
-							<ShellIcon name="search" />
+							<Icon name="search" />
 						</Button>
 						<div
 							ref={searchRef}

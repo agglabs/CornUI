@@ -7,33 +7,18 @@ import { Popover } from "../components/Popover";
 import { Stepper } from "../components/Stepper";
 import { Switch } from "../components/Switch";
 import { Timeline, type TimelineItem } from "../components/Timeline";
+import { DemoIcon } from "./DemoIcon";
 
 const sizes = ["sm", "md", "lg"] as const;
 
-const icon = (d: string) => (
-	<svg
-		viewBox="0 0 24 24"
-		fill="none"
-		stroke="currentColor"
-		strokeWidth={1.75}
-		strokeLinecap="round"
-		strokeLinejoin="round"
-		aria-hidden="true"
-	>
-		<path d={d} />
-	</svg>
-);
-
 const icons = {
-	bell: icon("M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16ZM10 21h4"),
-	cart: icon("M6 8h12l1 12H5L6 8ZM9 8a3 3 0 0 1 6 0"),
-	card: icon("M3 7h18v11H3zM3 11h18"),
-	truck: icon(
-		"M3 6h11v10H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z",
-	),
-	alert: icon("M12 8v5M12 16.5h.01M12 3l9.5 17h-19L12 3Z"),
-	user: icon("M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21c0-4 3-7 8-7s8 3 8 7"),
-	lock: icon("M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"),
+	bell: <DemoIcon name="bell" />,
+	cart: <DemoIcon name="shopping-bag" />,
+	card: <DemoIcon name="credit-card" />,
+	truck: <DemoIcon name="truck" />,
+	alert: <DemoIcon name="alert-triangle" />,
+	user: <DemoIcon name="user" />,
+	lock: <DemoIcon name="lock" />,
 };
 
 function Section({ title, children }: { title: string; children: ReactNode }) {

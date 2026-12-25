@@ -11,6 +11,7 @@ import { createPortal } from "react-dom";
 import { cn } from "../../lib/cn";
 import { useModal } from "../../lib/useModal";
 import { Button } from "../Button";
+import { Icon } from "../../icons/Icon";
 
 interface DialogContextValue {
 	titleId: string;
@@ -168,16 +169,7 @@ export function DialogClose() {
 			onClick={onClose}
 			className="absolute right-4 top-4 size-9 text-muted-foreground"
 		>
-			<svg
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				strokeWidth={2}
-				strokeLinecap="round"
-				aria-hidden="true"
-			>
-				<path d="M18 6 6 18M6 6l12 12" />
-			</svg>
+			<Icon name="x" />
 		</Button>
 	);
 }

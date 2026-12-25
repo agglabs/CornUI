@@ -8,6 +8,7 @@ import {
 } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/cn";
+import { Icon } from "../../icons/Icon";
 
 export const tabsListVariants = cva("relative flex min-w-0 max-w-full", {
 	variants: {
@@ -110,23 +111,10 @@ function ScrollArrow({
 				onClick={onClick}
 				className="pointer-events-auto flex size-8 cursor-pointer items-center justify-center rounded-control text-muted-foreground hover:bg-accent hover:text-foreground"
 			>
-				<svg
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					strokeWidth={2}
-					strokeLinecap="round"
-					strokeLinejoin="round"
+				<Icon
+					name={side === "start" ? "chevron-left" : "chevron-right"}
 					className="size-4"
-				>
-					<path
-						d={
-							side === "start"
-								? "m15 18-6-6 6-6"
-								: "m9 18 6-6-6-6"
-						}
-					/>
-				</svg>
+				/>
 			</button>
 		</div>
 	);

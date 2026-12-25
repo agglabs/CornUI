@@ -1,5 +1,6 @@
 import { useId, useState, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import { Icon } from "../../icons/Icon";
 
 export interface AccordionItem {
 	/** Stałe id sekcji. */
@@ -117,21 +118,13 @@ export function Accordion({
 										</span>
 									)}
 								</span>
-								<svg
-									viewBox="0 0 24 24"
-									fill="none"
-									stroke="currentColor"
-									strokeWidth={2}
-									strokeLinecap="round"
-									strokeLinejoin="round"
-									aria-hidden="true"
+								<Icon
+									name="chevron-down"
 									className={cn(
 										"size-4 shrink-0 text-muted-foreground transition-[rotate,color] duration-200 group-enabled:group-hover:text-foreground motion-reduce:transition-none",
 										open && "rotate-180",
 									)}
-								>
-									<path d="m6 9 6 6 6-6" />
-								</svg>
+								/>
 							</button>
 						</Heading>
 						<div

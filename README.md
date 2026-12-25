@@ -103,7 +103,12 @@ const { tableProps, reload } = useServerTable({
 	},
 });
 
-<Table {...tableProps} aria-label="Orders" columns={columns} getRowId={(order) => order.id} />;
+<Table
+	{...tableProps}
+	aria-label="Orders"
+	columns={columns}
+	getRowId={(order) => order.id}
+/>;
 ```
 
 Call `reload()` after you add, change or delete something.
@@ -123,6 +128,18 @@ With Tailwind:
 
 Without Tailwind, use `:root` instead of `@theme`. All variables are in [`src/theme.css`](src/theme.css).
 
+## Icon style
+
+Icons inside the components are outlined by default. Wrap your app in `IconProvider` to change all of them:
+
+```tsx
+<IconProvider variant="solid">
+	<App />
+</IconProvider>
+```
+
+`variant` is `outline`, `solid` or `two-tone`. Arrows, check marks and close buttons are always lines.
+
 ## Good to know
 
 - FileUpload only picks files. Your app sends them and passes the progress through `getStatus`.
@@ -130,4 +147,4 @@ Without Tailwind, use `:root` instead of `@theme`. All variables are in [`src/th
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE), except for the icons from [Lunicons](https://lunicons.app). See [NOTICE](NOTICE).

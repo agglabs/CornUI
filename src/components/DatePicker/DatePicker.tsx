@@ -6,6 +6,7 @@ import { Field, fieldMessageId, type FieldOwnProps } from "../Field";
 import { selectTriggerVariants } from "../Select";
 import { Calendar, type CalendarOptions } from "./Calendar";
 import { format, formatRange, today } from "./dates";
+import { Icon } from "../../icons/Icon";
 
 interface PickerBaseProps extends FieldOwnProps, CalendarOptions {
 	placeholder?: string;
@@ -159,19 +160,10 @@ function PickerShell({
 					>
 						{text ?? placeholder}
 					</span>
-					<svg
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						strokeWidth={2}
-						strokeLinecap="round"
-						strokeLinejoin="round"
-						aria-hidden="true"
+					<Icon
+						name="calendar"
 						className="size-4 shrink-0 text-muted-foreground"
-					>
-						<rect x="3" y="5" width="18" height="16" rx="3" />
-						<path d="M3 10h18M8 3v4M16 3v4" />
-					</svg>
+					/>
 				</button>
 				{open && (
 					<div

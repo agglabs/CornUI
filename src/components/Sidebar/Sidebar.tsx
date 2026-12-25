@@ -1,12 +1,12 @@
 import { useId, useState, type ElementType, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { useAppShell } from "../AppShell/context";
-import { ShellIcon } from "../AppShell/ShellIcon";
 import { Avatar } from "../Avatar";
 import { Button } from "../Button";
 import { DropdownMenu, type DropdownMenuItem } from "../DropdownMenu";
 import { Sheet, SheetTitle } from "../Sheet";
 import { Tooltip } from "../Tooltip";
+import { Icon } from "../../icons/Icon";
 
 export interface SidebarSubItem {
 	label: string;
@@ -167,21 +167,13 @@ function Row({
 		>
 			{content}
 			{!collapsed && (
-				<svg
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					strokeWidth={2}
-					strokeLinecap="round"
-					strokeLinejoin="round"
-					aria-hidden="true"
+				<Icon
+					name="chevron-right"
 					className={cn(
 						"size-3.5 shrink-0 transition-transform motion-reduce:transition-none",
 						open && "rotate-90",
 					)}
-				>
-					<path d="m9 6 6 6-6 6" />
-				</svg>
+				/>
 			)}
 		</button>
 	) : (
@@ -350,18 +342,10 @@ function AccountMenu({
 					{variant === "row" && (
 						<>
 							{text}
-							<svg
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth={2}
-								strokeLinecap="round"
-								strokeLinejoin="round"
-								aria-hidden="true"
+							<Icon
+								name="chevrons"
 								className="size-3.5 shrink-0 text-muted-foreground"
-							>
-								<path d="m8 9 4-4 4 4M8 15l4 4 4-4" />
-							</svg>
+							/>
 						</>
 					)}
 				</button>
@@ -444,7 +428,7 @@ export function Sidebar({
 						onClick={() => shell.setMenuOpen(true)}
 						className="size-8 text-muted-foreground"
 					>
-						<ShellIcon name="sidebar" />
+						<Icon name="sidebar" />
 					</Button>
 					{account && (
 						<div className="flex min-w-0 max-w-64 justify-end *:min-w-0">
@@ -492,7 +476,7 @@ export function Sidebar({
 									: "right-2.5 top-3",
 							)}
 						>
-							<ShellIcon name="sidebar" />
+							<Icon name="sidebar" />
 						</Button>
 					)}
 				</div>
@@ -546,7 +530,7 @@ export function Sidebar({
 							onClick={() => shell.setMenuOpen(false)}
 							className="size-8 text-muted-foreground"
 						>
-							<ShellIcon name="close" />
+							<Icon name="x" />
 						</Button>
 					</div>
 					<nav

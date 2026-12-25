@@ -5,29 +5,14 @@ import { EmptyState } from "../components/EmptyState";
 import { FileUpload } from "../components/FileUpload";
 import { Stat } from "../components/Stat";
 import { Table } from "../components/Table";
-
-const icon = (d: string) => (
-	<svg
-		viewBox="0 0 24 24"
-		fill="none"
-		stroke="currentColor"
-		strokeWidth={1.75}
-		strokeLinecap="round"
-		strokeLinejoin="round"
-		aria-hidden="true"
-	>
-		<path d={d} />
-	</svg>
-);
+import { DemoIcon } from "./DemoIcon";
 
 const icons = {
-	money: icon(
-		"M12 3v18M16.5 7.500C16 6 14.500 5 12 5c-2.500 0-4.500 1.200-4.500 3.300C7.500 13 16.500 11 16.500 15.700 16.500 17.800 14.500 19 12 19s-4.500-1-5-2.500",
-	),
-	cart: icon("M6 8h12l1 12H5L6 8ZM9 8a3 3 0 0 1 6 0"),
-	refund: icon("M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"),
-	search: icon("m20 20-4-4M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z"),
-	image: icon("M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15.500 9.500h.01"),
+	money: <DemoIcon name="wallet" />,
+	cart: <DemoIcon name="shopping-bag" />,
+	refund: <DemoIcon name="undo" />,
+	search: <DemoIcon name="search" />,
+	image: <DemoIcon name="image" />,
 };
 
 const dollars = (value: number) => `$${value.toLocaleString("en")}`;

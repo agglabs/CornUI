@@ -11,6 +11,7 @@ import { cn } from "../../lib/cn";
 import { useAnchoredPopover } from "../../lib/useAnchoredPopover";
 import { Field, fieldMessageId, type FieldOwnProps } from "../Field";
 import { OptionContent, OptionSections } from "./OptionList";
+import { Icon } from "../../icons/Icon";
 
 export interface SelectOption {
 	value: string;
@@ -102,21 +103,13 @@ export interface SelectProps extends FieldOwnProps {
 
 function ChevronIcon({ open }: { open: boolean }) {
 	return (
-		<svg
-			viewBox="0 0 24 24"
-			fill="none"
-			stroke="currentColor"
-			strokeWidth={2}
-			strokeLinecap="round"
-			strokeLinejoin="round"
-			aria-hidden="true"
+		<Icon
+			name="chevron-down"
 			className={cn(
 				"size-4 shrink-0 transition-transform",
 				open && "rotate-180",
 			)}
-		>
-			<path d="m6 9 6 6 6-6" />
-		</svg>
+		/>
 	);
 }
 

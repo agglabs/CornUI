@@ -1,21 +1,9 @@
 import { Fragment, type ReactNode } from "react";
 import { type SelectOption } from "./Select";
+import { Icon } from "../../icons/Icon";
 
 function CheckIcon() {
-	return (
-		<svg
-			viewBox="0 0 24 24"
-			fill="none"
-			stroke="currentColor"
-			strokeWidth={2}
-			strokeLinecap="round"
-			strokeLinejoin="round"
-			aria-hidden="true"
-			className="size-4 shrink-0"
-		>
-			<path d="M20 6 9 17l-5-5" />
-		</svg>
-	);
+	return <Icon name="check" className="size-4 shrink-0" />;
 }
 
 /** Wnętrze pozycji: ikona, etykieta, opis i ptaszek. Wspólne dla Select i Combobox. */

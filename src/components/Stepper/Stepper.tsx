@@ -1,5 +1,6 @@
 import { type ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import { Icon } from "../../icons/Icon";
 
 export interface StepperStep {
 	label: string;
@@ -72,24 +73,11 @@ export function Stepper({
 							)}
 						>
 							{step.error || done ? (
-								<svg
-									viewBox="0 0 24 24"
-									fill="none"
-									stroke="currentColor"
+								<Icon
+									name={step.error ? "exclamation" : "check"}
 									strokeWidth={2.5}
-									strokeLinecap="round"
-									strokeLinejoin="round"
-									aria-hidden="true"
 									className="size-[45%]"
-								>
-									<path
-										d={
-											step.error
-												? "M12 5v8M12 18.5h.01"
-												: "M20 6 9 17l-5-5"
-										}
-									/>
-								</svg>
+								/>
 							) : (
 								<span aria-hidden="true">{index + 1}</span>
 							)}
