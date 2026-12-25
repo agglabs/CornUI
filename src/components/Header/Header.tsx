@@ -32,7 +32,7 @@ export interface HeaderLink {
 export interface HeaderCard {
 	title: string;
 	description?: string;
-	/** Obrazek albo SVG. Wypełnia kafelek. */
+	/** Obrazek albo SVG. Wypełnia kafelek 120 × 120 px. */
 	image?: ReactNode;
 	/** Adres całego kafelka z obrazkiem. */
 	href?: string;
@@ -201,9 +201,9 @@ export function Header({
 
 	const renderCard = (card: HeaderCard, phone: boolean) => {
 		const tile = cn(
-			"block shrink-0 overflow-hidden border border-border bg-surface",
+			"block size-[120px] shrink-0 overflow-hidden border border-border bg-surface",
 			"[&>img]:size-full [&>img]:object-cover [&>svg]:size-full",
-			phone ? "size-24" : "mx-auto aspect-square w-full max-w-52",
+			!phone && "mx-auto",
 		);
 		return (
 			<li
