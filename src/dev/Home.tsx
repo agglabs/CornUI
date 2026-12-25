@@ -7,7 +7,7 @@ import { Sketch } from "../components/Sketch";
 import { Stat } from "../components/Stat";
 import { toast } from "../components/Toast";
 import { GitHubButton, REPO_URL, useStars } from "./github";
-import { blocks, categories, pages } from "./pages";
+import { areas, pages } from "./pages";
 
 /** Jeden wiersz kodu z przyciskiem kopiowania. */
 export function CodeLine({ code }: { code: string }) {
@@ -47,7 +47,7 @@ export function Home() {
 	const stars = useStars();
 	return (
 		<div className="space-y-16">
-			<header className="showcase-hero -mx-4 -mt-4 border-b border-border px-4 pb-16 pt-20 @3xl:-mx-6 @3xl:-mt-6 @3xl:px-6">
+			<header className="showcase-hero overflow-x-clip -mx-4 -mt-4 border-b border-border px-4 pb-16 pt-20 @3xl:-mx-6 @3xl:-mt-6 @3xl:px-6">
 				<div className="relative mx-auto max-w-page">
 					<Sketch
 						name="planet"
@@ -60,8 +60,8 @@ export function Home() {
 						cornUI
 					</h1>
 					<p className="mt-5 max-w-lg text-pretty text-lg text-muted-foreground">
-						React components for admin panels. Dark, monochrome and
-						free for anyone to use.
+						React components for admin panels, websites and shops.
+						Dark, monochrome and free for anyone to use.
 					</p>
 					<div className="mt-8 flex flex-wrap items-center gap-3">
 						<a
@@ -93,76 +93,83 @@ export function Home() {
 					/>
 				</div>
 
-				<section>
-					<h2 className="text-2xl font-medium tracking-tight">
-						Components
-					</h2>
-					<div className="mt-6 grid gap-4 @3xl:grid-cols-2">
-						{categories.map((category) => (
-							<Card key={category.name} className="gap-5 p-6">
-								<div className="flex items-start gap-3">
-									<Icon
-										name={category.icon}
-										className="mt-0.5 size-5 shrink-0"
-									/>
-									<div>
-										<h3 className="font-medium">
-											{category.name}
-										</h3>
-										<p className="mt-1 text-sm text-muted-foreground">
-											{category.description}
-										</p>
-									</div>
-								</div>
-								<ul className="flex flex-wrap gap-1.5">
-									{category.pages.map((page) => (
+				{areas.map((area) => (
+					<section key={area.name}>
+						<h2 className="text-2xl font-medium tracking-tight">
+							{area.name}
+						</h2>
+						<p className="mt-2 text-muted-foreground">
+							{area.description}
+						</p>
+						{area.categories.length > 0 && (
+							<div className="mt-6 grid gap-4 @3xl:grid-cols-2">
+								{area.categories.map((category) => (
+									<Card
+										key={category.name}
+										className="gap-5 p-6"
+									>
+										<div className="flex items-start gap-3">
+											<Icon
+												name={category.icon}
+												className="mt-0.5 size-5 shrink-0"
+											/>
+											<div>
+												<h3 className="font-medium">
+													{category.name}
+												</h3>
+												<p className="mt-1 text-sm text-muted-foreground">
+													{category.description}
+												</p>
+											</div>
+										</div>
+										<ul className="flex flex-wrap gap-1.5">
+											{category.pages.map((page) => (
+												<li key={page.id}>
+													<Badge
+														variant="secondary"
+														href={`#${page.id}`}
+													>
+														{page.name}
+													</Badge>
+												</li>
+											))}
+										</ul>
+									</Card>
+								))}
+							</div>
+						)}
+						{area.blocks.length > 0 && (
+							<>
+								<h3 className="mt-8 text-sm text-muted-foreground">
+									Blocks, ready parts of a page to copy
+								</h3>
+								<ul className="mt-4 grid gap-4 @xl:grid-cols-2 @4xl:grid-cols-3">
+									{area.blocks.map((page) => (
 										<li key={page.id}>
-											<Badge
-												variant="secondary"
+											<a
 												href={`#${page.id}`}
+												className="flex h-full items-start gap-3 rounded-panel border border-border bg-surface p-6 transition-colors hover:border-border-control focus-visible:outline-2 focus-visible:outline-primary"
 											>
-												{page.name}
-											</Badge>
+												<Icon
+													name={page.icon}
+													className="mt-0.5 size-5 shrink-0"
+												/>
+												<span>
+													<span className="block font-medium">
+														{page.name}
+													</span>
+													<span className="mt-1 line-clamp-2 text-sm text-muted-foreground">
+														{page.description}
+													</span>
+												</span>
+											</a>
 										</li>
 									))}
 								</ul>
-							</Card>
-						))}
-					</div>
-				</section>
-
-				<section>
-					<h2 className="text-2xl font-medium tracking-tight">
-						Blocks
-					</h2>
-					<p className="mt-2 text-muted-foreground">
-						Ready parts of a page. See the preview, then copy the
-						code.
-					</p>
-					<ul className="mt-6 grid gap-4 @xl:grid-cols-2 @4xl:grid-cols-3">
-						{blocks.map((page) => (
-							<li key={page.id}>
-								<a
-									href={`#${page.id}`}
-									className="flex h-full items-start gap-3 rounded-panel border border-border bg-surface p-6 transition-colors hover:border-border-control focus-visible:outline-2 focus-visible:outline-primary"
-								>
-									<Icon
-										name={page.icon}
-										className="mt-0.5 size-5 shrink-0"
-									/>
-									<span>
-										<span className="block font-medium">
-											{page.name}
-										</span>
-										<span className="mt-1 line-clamp-2 text-sm text-muted-foreground">
-											{page.description}
-										</span>
-									</span>
-								</a>
-							</li>
-						))}
-					</ul>
-				</section>
+							</>
+						)}
+					</section>
+				))}
 
 				<section className="flex flex-wrap items-center justify-between gap-6 border-t border-border py-10">
 					<div className="max-w-md">

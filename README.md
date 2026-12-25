@@ -1,6 +1,6 @@
 # cornUI
 
-React components for admin panels. Dark, monochrome, built with Tailwind CSS 4.
+React components for admin panels, websites and shops. Dark, monochrome, built with Tailwind CSS 4.
 
 See every component at [cornui.dev](https://cornui.dev).
 
@@ -71,15 +71,28 @@ In the Next.js app router, a file that passes functions such as `onClick` needs 
 
 ## Components
 
+**Everywhere**
+
 - **General:** Avatar, Badge, Button, Card, Icon, Kbd, Separator, Sketch, SsoButton
-- **Layout:** AppShell, Footer, Navbar, Sidebar
 - **Navigation:** Accordion, CommandMenu, Pagination, Stepper, Tabs
 - **Inputs:** CodeInput, FileUpload, Input, NumberInput, PasswordInput, TagInput, Textarea
 - **Choices:** Checkbox, ColorPicker, ColorSwatches, Combobox, DatePicker, DateRangePicker, RadioGroup, RangeSlider, Select, Slider, Switch
-- **Data:** Chart, CodeBlock, ColorPalette, Stat, StatusLabel, StatusSummary, Table, Timeline, UptimeBar
 - **Overlays:** ConfirmDialog, Dialog, DropdownMenu, Popover, Sheet, Tooltip
 - **Feedback:** Alert, EmptyState, LoadingScreen, OfflineNotice, Progress, Skeleton, Toaster
-- **Website:** Banner, CookieConsent, Header, Hero, PageHeader, SectionHeader, SiteFooter
+
+**Admin panels**
+
+- **Layout:** AppShell, Footer, Navbar, PageHeader, Sidebar
+- **Data:** Chart, CodeBlock, ColorPalette, Stat, StatusLabel, StatusSummary, Table, Timeline, UptimeBar
+
+**Websites**
+
+- Banner, CookieConsent, Header, Hero, SectionHeader, SiteFooter
+
+**Shops**
+
+- **Products:** BuyBar, CompareTable, NotifyMe, Price, ProductCard, ProductGallery, ProductGrid, Rating, Reviews, SpecTable, StockStatus, VariantPicker
+- **Cart and orders:** CartButton, CartList, CartSheet, DeliveryPicker, OrderSummary, OrderTracker
 
 To see them all, open [cornui.dev](https://cornui.dev). Every example has a preview and its code, in JSX and TypeScript. Under Blocks there are ready parts of a page to copy. To run that page on your computer, clone this repository:
 
@@ -112,6 +125,34 @@ const [open, setOpen] = useState(false);
 ```
 
 Render it once in your app. Change the shortcut with `keybind`, or set it to `null` if you only want to open it with your own button. Items can have a `keybind` too. It also works when the menu is closed.
+
+## Shop cart
+
+`useCart` keeps what is in the cart, and `CartSheet` shows it. With a `storageKey` the cart stays after a refresh.
+
+```tsx
+const cart = useCart({ storageKey: "cart" });
+const [open, setOpen] = useState(false);
+
+<Button
+	onClick={() =>
+		cart.add({ id: "camera-black", name: "Camera", price: 249 })
+	}
+>
+	Add to cart
+</Button>
+<CartButton count={cart.count} onClick={() => setOpen(true)} />
+<CartSheet
+	open={open}
+	onOpenChange={setOpen}
+	items={cart.items}
+	onQuantityChange={cart.setQuantity}
+	onRemove={cart.remove}
+	checkout={<a href="/checkout">Checkout</a>}
+/>
+```
+
+Call `useCart` once, near the root of your app, and pass it down. Prices in the browser can be changed by anyone, so your server has to count the total again before payment.
 
 ## Website header
 

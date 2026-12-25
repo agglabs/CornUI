@@ -13,7 +13,7 @@ export interface SectionHeaderProps {
 	/** `lg` na najważniejsze miejsca, np. zachętę na końcu strony. */
 	size?: "md" | "lg";
 	/** Poziom nagłówka. Domyślnie 2, bo stoi pod tytułem strony. */
-	headingLevel?: 2 | 3 | 4;
+	headingLevel?: 1 | 2 | 3 | 4;
 	className?: string;
 }
 

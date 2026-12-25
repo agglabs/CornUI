@@ -46,7 +46,7 @@ function parse(code: string): Parsed {
 			continue;
 		}
 		const name =
-			/^(?:export )?(?:function|const|let|type|interface) (\w+)/.exec(
+			/^(?:export )?(?:async )?(?:function|const|let|type|interface) (\w+)/.exec(
 				chunk,
 			)?.[1];
 		if (name) parsed.declarations.set(name, chunk);

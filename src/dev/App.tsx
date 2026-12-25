@@ -13,7 +13,7 @@ import { Toaster } from "../components/Toast";
 import { GitHubButton, REPO_URL } from "./github";
 import { CodeLine, Home } from "./Home";
 import { SourceCode, ViewSwitch, type View } from "./SourceCode";
-import { basics, categories, pages, blocks, type Page } from "./pages";
+import { areas, basics, pages, type Page } from "./pages";
 
 const HOME = "home";
 
@@ -56,23 +56,22 @@ const sectionsFor = (current: string): SidebarSection[] => [
 			...basics.map((page) => toItem(page, current)),
 		],
 	},
-	{
-		label: "Components",
-		items: categories.map((category) => ({
-			label: category.name,
-			icon: <Icon name={category.icon} />,
-			count: category.pages.length,
-			items: category.pages.map((page) => ({
-				label: page.name,
-				href: `#${page.id}`,
-				active: current === page.id,
+	...areas.map((area) => ({
+		label: area.name,
+		items: [
+			...area.categories.map((category) => ({
+				label: category.name,
+				icon: <Icon name={category.icon} />,
+				count: category.pages.length,
+				items: category.pages.map((page) => ({
+					label: page.name,
+					href: `#${page.id}`,
+					active: current === page.id,
+				})),
 			})),
-		})),
-	},
-	{
-		label: "Blocks",
-		items: blocks.map((page) => toItem(page, current)),
-	},
+			...area.blocks.map((page) => toItem(page, current)),
+		],
+	})),
 ];
 
 const searchItems: CommandMenuItem[] = [
@@ -87,7 +86,7 @@ const searchItems: CommandMenuItem[] = [
 		id: page.id,
 		label: page.name,
 		icon: <Icon name={page.icon} />,
-		group: page.category,
+		group: page.path.join(", "),
 		keywords: [page.description],
 		onSelect: () => go(page.id),
 	})),
@@ -115,7 +114,9 @@ function ComponentPage({ page }: { page: Page }) {
 	const [view, setView] = useState<View>("preview");
 	return (
 		<article className="mx-auto max-w-page py-6">
-			<div className="text-sm text-muted-foreground">{page.category}</div>
+			<div className="text-sm text-muted-foreground">
+				{page.path.join(" / ")}
+			</div>
 			<h1 className="mt-2 text-4xl font-medium tracking-tight">
 				{page.name}
 			</h1>
@@ -236,7 +237,9 @@ export function App() {
 							page
 								? [
 										{ label: "cornUI", href: `#${HOME}` },
-										{ label: page.category },
+										...page.path.map((label) => ({
+											label,
+										})),
 										{ label: page.name },
 									]
 								: [{ label: "Overview" }]

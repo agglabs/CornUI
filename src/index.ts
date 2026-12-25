@@ -301,3 +301,69 @@ export {
 	type SectionHeaderProps,
 } from "./components/SectionHeader";
 export { PageHeader, type PageHeaderProps } from "./components/PageHeader";
+export { formatPrice, type MoneyFormat } from "./lib/money";
+export { useCart, type CartOptions } from "./lib/useCart";
+export { Price, type PriceProps } from "./components/Price";
+export {
+	StockStatus,
+	type StockState,
+	type StockStatusProps,
+} from "./components/StockStatus";
+export { ProductCard, type ProductCardProps } from "./components/ProductCard";
+export {
+	ProductGrid,
+	type ProductFilter,
+	type ProductGridItem,
+	type ProductGridProps,
+	type ProductSort,
+} from "./components/ProductGrid";
+export {
+	ProductGallery,
+	type GalleryImage,
+	type ProductGalleryProps,
+} from "./components/ProductGallery";
+export {
+	VariantPicker,
+	type VariantOption,
+	type VariantPickerProps,
+} from "./components/VariantPicker";
+export { BuyBar, type BuyBarProps } from "./components/BuyBar";
+export {
+	SpecTable,
+	type SpecGroup,
+	type SpecTableProps,
+} from "./components/SpecTable";
+export {
+	CompareTable,
+	type CompareProduct,
+	type CompareRow,
+	type CompareTableProps,
+} from "./components/CompareTable";
+export {
+	CartList,
+	type CartItem,
+	type CartListProps,
+} from "./components/CartList";
+export { CartSheet, type CartSheetProps } from "./components/CartSheet";
+export { CartButton, type CartButtonProps } from "./components/CartButton";
+export {
+	OrderSummary,
+	type OrderSummaryProps,
+} from "./components/OrderSummary";
+export {
+	DeliveryPicker,
+	type DeliveryOption,
+	type DeliveryPickerProps,
+} from "./components/DeliveryPicker";
+export {
+	OrderTracker,
+	type OrderTrackerProps,
+} from "./components/OrderTracker";
+export {
+	Rating,
+	RatingInput,
+	type RatingInputProps,
+	type RatingProps,
+} from "./components/Rating";
+export { Reviews, type Review, type ReviewsProps } from "./components/Reviews";
+export { NotifyMe, type NotifyMeProps } from "./components/NotifyMe";

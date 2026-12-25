@@ -8,13 +8,20 @@ import { ErrorBlocks } from "./blocks/errorPages";
 import { HeadingBlocks } from "./blocks/headings";
 import { FooterBlocks } from "./blocks/footers";
 import { HeaderBlocks } from "./blocks/header";
+import {
+	ShopCartBlocks,
+	ShopCheckoutBlocks,
+	ShopListBlocks,
+	ShopProductBlocks,
+} from "./blocks/shop";
 import { Tokens } from "./tokens";
 
 export interface Page {
 	id: string;
 	name: string;
 	description: string;
-	category: string;
+	/** Ścieżka nad nazwą, np. „Shops”, „Products”. */
+	path: string[];
 	icon: IconName;
 	/** Wiersz importu. Strony, które nie są komponentem, go nie mają. */
 	code?: string;
@@ -32,14 +39,27 @@ export interface Category {
 	pages: Page[];
 }
 
+/** Do czego służy grupa komponentów. */
+export interface Area {
+	name: string;
+	description: string;
+	categories: Category[];
+	/** Gotowe układy z komponentów, do skopiowania. */
+	blocks: Page[];
+}
+
+type AreaName = "Everywhere" | "Admin panels" | "Websites" | "Shops";
+
 /** Kategorie od najczęściej używanych. W każdej komponenty są alfabetycznie. */
 const groups: {
+	area: AreaName;
 	name: string;
 	description: string;
 	icon: IconName;
 	ids: string[];
 }[] = [
 	{
+		area: "Everywhere",
 		name: "General",
 		description: "Small pieces you use everywhere.",
 		icon: "star",
@@ -54,18 +74,21 @@ const groups: {
 		],
 	},
 	{
+		area: "Admin panels",
 		name: "Layout",
 		description: "The frame of an admin panel.",
 		icon: "dashboard",
 		ids: ["app-shell", "footer", "navbar", "sidebar"],
 	},
 	{
+		area: "Everywhere",
 		name: "Navigation",
 		description: "Ways to move around.",
 		icon: "arrow-up-right",
 		ids: ["accordion", "command-menu", "pagination", "stepper", "tabs"],
 	},
 	{
+		area: "Everywhere",
 		name: "Inputs",
 		description: "Fields people type or drop things into.",
 		icon: "text",
@@ -80,6 +103,7 @@ const groups: {
 		],
 	},
 	{
+		area: "Everywhere",
 		name: "Choices",
 		description: "Picking from what is there.",
 		icon: "sliders",
@@ -96,6 +120,7 @@ const groups: {
 		],
 	},
 	{
+		area: "Admin panels",
 		name: "Data",
 		description: "Tables, charts and numbers.",
 		icon: "server",
@@ -113,6 +138,7 @@ const groups: {
 		],
 	},
 	{
+		area: "Everywhere",
 		name: "Overlays",
 		description: "Windows and menus above the page.",
 		icon: "layers",
@@ -126,6 +152,7 @@ const groups: {
 		],
 	},
 	{
+		area: "Everywhere",
 		name: "Feedback",
 		description: "What is happening right now.",
 		icon: "info",
@@ -139,6 +166,40 @@ const groups: {
 			"toast",
 		],
 	},
+	{
+		area: "Shops",
+		name: "Products",
+		description: "Showing what you sell and choosing the right version.",
+		icon: "star",
+		ids: [
+			"buy-bar",
+			"compare-table",
+			"notify-me",
+			"price",
+			"product-card",
+			"product-gallery",
+			"product-grid",
+			"rating",
+			"reviews",
+			"spec-table",
+			"stock-status",
+			"variant-picker",
+		],
+	},
+	{
+		area: "Shops",
+		name: "Cart and orders",
+		description: "From the cart to the package at the door.",
+		icon: "cart",
+		ids: [
+			"cart-button",
+			"cart-list",
+			"cart-sheet",
+			"delivery-picker",
+			"order-summary",
+			"order-tracker",
+		],
+	},
 ];
 
 /** Tam, gdzie nazwa strony różni się od nazwy w bibliotece. */
@@ -147,26 +208,23 @@ const imports: Record<string, { names?: string; folder?: string }> = {
 	toast: { names: "Toaster, toast" },
 	"server-table": { names: "Table, useServerTable", folder: "Table" },
 	form: { names: "" },
+	"cart-sheet": { names: "CartSheet, useCart" },
+	rating: { names: "Rating, RatingInput" },
 };
 
-function toPage(id: string, category: string, icon: IconName): Page {
+function toPage(id: string, path: string[], icon: IconName): Page {
 	const entry = components.find((component) => component.id === id);
 	if (!entry) throw new Error(`Nie ma przykładu „${id}”.`);
 	const names = imports[id]?.names ?? entry.name;
 	return {
 		...entry,
 		source: `#${id}`,
-		category,
+		path,
 		icon,
 		code: names ? `import { ${names} } from "cornui";` : undefined,
 		folder: names ? (imports[id]?.folder ?? entry.name) : undefined,
 	};
 }
-
-export const categories: Category[] = groups.map(({ ids, ...group }) => ({
-	...group,
-	pages: ids.map((id) => toPage(id, group.name, group.icon)),
-}));
 
 /** Podstawy, nad kategoriami w menu. */
 export const basics: Page[] = [
@@ -174,22 +232,24 @@ export const basics: Page[] = [
 		id: "tokens",
 		name: "Tokens",
 		description: "CSS variables from @theme in src/theme.css.",
-		category: "Basics",
+		path: ["Basics"],
 		icon: "sun",
 		render: () => <Tokens />,
 	},
-	toPage("icon", "Basics", "star"),
-	toPage("sketch", "Basics", "scan"),
+	toPage("icon", ["Basics"], "star"),
+	toPage("sketch", ["Basics"], "scan"),
 ];
 
-/** Gotowe układy z komponentów, do skopiowania. */
-export const blocks: Page[] = [
+const WEBSITE_BLOCKS = ["Websites", "Blocks"];
+const SHOP_BLOCKS = ["Shops", "Blocks"];
+
+const websiteBlocks: Page[] = [
 	{
 		id: "header",
 		name: "Header",
 		description:
 			"The top of a website with a menu that opens on hover. Main products sit on the left, other links on the side. On a phone it becomes a full menu.",
-		category: "Blocks",
+		path: WEBSITE_BLOCKS,
 		icon: "menu",
 		code: 'import { Header } from "cornui";',
 		folder: "Header",
@@ -200,7 +260,7 @@ export const blocks: Page[] = [
 		name: "Headings",
 		description:
 			"Titles for every place on a page. Each one says where to put it: the top of a page, a section in the middle, the end, or an admin panel.",
-		category: "Blocks",
+		path: WEBSITE_BLOCKS,
 		icon: "text",
 		code: 'import { Hero, PageHeader, SectionHeader } from "cornui";',
 		folder: "Hero",
@@ -211,7 +271,7 @@ export const blocks: Page[] = [
 		name: "Banners",
 		description:
 			"Announcement bars above the header. The header moves down to make room and goes back up when the bar is closed. Scroll inside a preview to see it.",
-		category: "Blocks",
+		path: WEBSITE_BLOCKS,
 		icon: "asterisk",
 		code: 'import { Banner } from "cornui";',
 		folder: "Banner",
@@ -222,7 +282,7 @@ export const blocks: Page[] = [
 		name: "Footers",
 		description:
 			"The end of a page. Two for a website, one small for an admin panel. On a phone the columns move below each other.",
-		category: "Blocks",
+		path: WEBSITE_BLOCKS,
 		icon: "layers",
 		code: 'import { SiteFooter } from "cornui";',
 		folder: "SiteFooter",
@@ -233,7 +293,7 @@ export const blocks: Page[] = [
 		name: "Cookies",
 		description:
 			"Consent for cookies in five looks. Nothing optional is on until someone agrees, and rejecting is as easy as accepting.",
-		category: "Blocks",
+		path: WEBSITE_BLOCKS,
 		icon: "check-circle",
 		code: 'import { CookieConsent } from "cornui";',
 		folder: "CookieConsent",
@@ -244,7 +304,7 @@ export const blocks: Page[] = [
 		name: "Brand colors",
 		description:
 			"The color page of brand guidelines. Change the list of colors, and the shades, codes and contrast follow.",
-		category: "Blocks",
+		path: WEBSITE_BLOCKS,
 		icon: "pipette",
 		code: 'import { ColorPalette, getShades } from "cornui";',
 		folder: "ColorPalette",
@@ -255,19 +315,110 @@ export const blocks: Page[] = [
 		name: "Error pages",
 		description:
 			"Whole pages for when something is missing, closed or offline. Each one says what happened and offers a way out.",
-		category: "Blocks",
+		path: WEBSITE_BLOCKS,
 		icon: "warning",
 		code: 'import { EmptyState } from "cornui";',
 		folder: "EmptyState",
 		render: () => <ErrorBlocks />,
 	},
-	{ ...toPage("form", "Blocks", "sliders"), name: "Form" },
 ];
+
+const adminBlocks: Page[] = [
+	{
+		...toPage("form", ["Admin panels", "Blocks"], "sliders"),
+		name: "Form",
+	},
+];
+
+const shopBlocks: Page[] = [
+	{
+		id: "shop-list",
+		name: "Product list",
+		description:
+			"All products with filters and sorting. Add something and open the cart in the header.",
+		path: SHOP_BLOCKS,
+		icon: "dashboard",
+		code: 'import { CartSheet, ProductGrid, useCart } from "cornui";',
+		folder: "ProductGrid",
+		render: () => <ShopListBlocks />,
+	},
+	{
+		id: "shop-product",
+		name: "Product page",
+		description:
+			"One product: pictures, versions, details and reviews. The price stays on the screen while you scroll.",
+		path: SHOP_BLOCKS,
+		icon: "camera",
+		code: 'import { BuyBar, ProductGallery, VariantPicker } from "cornui";',
+		folder: "ProductGallery",
+		render: () => <ShopProductBlocks />,
+	},
+	{
+		id: "shop-cart",
+		name: "Cart",
+		description:
+			"The whole cart on one page, with a discount code and the total.",
+		path: SHOP_BLOCKS,
+		icon: "cart",
+		code: 'import { CartList, OrderSummary, useCart } from "cornui";',
+		folder: "CartList",
+		render: () => <ShopCartBlocks />,
+	},
+	{
+		id: "shop-checkout",
+		name: "Checkout",
+		description:
+			"Contact, address and delivery next to the order. The last step before payment.",
+		path: SHOP_BLOCKS,
+		icon: "truck",
+		code: 'import { DeliveryPicker, OrderSummary } from "cornui";',
+		folder: "DeliveryPicker",
+		render: () => <ShopCheckoutBlocks />,
+	},
+];
+
+/** Obszary w menu i na stronie głównej. */
+export const areas: Area[] = (
+	[
+		{
+			name: "Everywhere",
+			description: "Fits in a panel, on a website and in a shop.",
+			blocks: [],
+		},
+		{
+			name: "Admin panels",
+			description: "Apps where people work with data.",
+			blocks: adminBlocks,
+		},
+		{
+			name: "Websites",
+			description: "Pages that tell people about you.",
+			blocks: websiteBlocks,
+		},
+		{
+			name: "Shops",
+			description: "From the first look at a product to the delivery.",
+			blocks: shopBlocks,
+		},
+	] satisfies (Omit<Area, "categories"> & { name: AreaName })[]
+).map((area) => ({
+	...area,
+	categories: groups
+		.filter((group) => group.area === area.name)
+		.map(({ name, description, icon, ids }) => ({
+			name,
+			description,
+			icon,
+			pages: ids.map((id) => toPage(id, [area.name, name], icon)),
+		})),
+}));
 
 export const pages: Page[] = [
 	...basics,
-	...categories.flatMap((category) => category.pages),
-	...blocks,
+	...areas.flatMap(({ categories, blocks }) => [
+		...categories.flatMap((category) => category.pages),
+		...blocks,
+	]),
 ];
 
 // Nowy przykład bez kategorii byłby niewidoczny w menu.
