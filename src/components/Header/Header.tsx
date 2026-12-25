@@ -78,6 +78,9 @@ const hasMenu = (item: HeaderItem) =>
 const focusRing =
 	"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 const itemClass = `flex h-9 items-center gap-1.5 whitespace-nowrap rounded-control px-3 text-sm transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary @min-[58rem]:px-4`;
+/** Obrót strzałek: pół obrotu z lekkim odbiciem na końcu. */
+const turnClass =
+	"transition-[rotate,color] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none";
 const rowClass =
 	"flex w-full items-center justify-between py-4 text-left font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary";
 
@@ -466,7 +469,13 @@ export function Header({
 										{item.label}
 										<Icon
 											name="chevrons"
-											className="-mr-0.5 size-[17px] shrink-0 text-muted-foreground"
+											className={cn(
+												"-mr-0.5 size-[17px] shrink-0",
+												turnClass,
+												current
+													? "rotate-180 text-foreground"
+													: "text-muted-foreground",
+											)}
 										/>
 									</button>
 								) : (
@@ -542,7 +551,8 @@ export function Header({
 												<Icon
 													name="chevron-down"
 													className={cn(
-														"size-4 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none",
+														"size-4 text-muted-foreground",
+														turnClass,
 														expanded &&
 															"rotate-180",
 													)}
