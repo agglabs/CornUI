@@ -7,6 +7,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "../Dialog";
+import { type SketchName } from "../Sketch";
 
 export interface ConfirmDialogProps {
 	open: boolean;
@@ -24,6 +25,8 @@ export interface ConfirmDialogProps {
 	onConfirm: () => unknown;
 	/** Komunikat, gdy `onConfirm` się nie uda. Okno zostaje otwarte. */
 	errorMessage?: ReactNode;
+	/** Rysunek nad pytaniem. Najlepiej tylko przy ważnych pytaniach. */
+	sketch?: SketchName;
 	/** Dodatkowa treść, np. lista usuwanych rzeczy. */
 	children?: ReactNode;
 }
@@ -42,6 +45,7 @@ export function ConfirmDialog({
 	destructive = false,
 	onConfirm,
 	errorMessage = "Something went wrong. Try again.",
+	sketch,
 	children,
 }: ConfirmDialogProps) {
 	const cancelRef = useRef<HTMLButtonElement>(null);
@@ -79,6 +83,7 @@ export function ConfirmDialog({
 			closeOnOverlayClick={false}
 			role="alertdialog"
 			size="sm"
+			sketch={sketch}
 		>
 			<DialogHeader className="pr-0">
 				<DialogTitle>{title}</DialogTitle>

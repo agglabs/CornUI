@@ -190,6 +190,7 @@ export function ServerTableDemo() {
 			<ConfirmDialog
 				open={confirming}
 				onOpenChange={setConfirming}
+				sketch="trash"
 				title={`Delete ${orderCount(selected.length)}?`}
 				description="They disappear from the list for everyone. You cannot undo this."
 				confirmLabel="Delete"
@@ -223,6 +224,7 @@ export function ConfirmDialogDemo() {
 			<ConfirmDialog
 				open={open === "publish"}
 				onOpenChange={onOpenChange}
+				sketch="box"
 				title="Publish the product?"
 				description="Customers will see it in the store right away."
 				confirmLabel="Publish"
@@ -231,6 +233,7 @@ export function ConfirmDialogDemo() {
 			<ConfirmDialog
 				open={open === "delete"}
 				onOpenChange={onOpenChange}
+				sketch="trash"
 				title="Delete this product?"
 				description="Its photos and reviews go with it. You cannot undo this."
 				confirmLabel="Delete"

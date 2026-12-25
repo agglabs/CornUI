@@ -30,6 +30,14 @@ import {
 	FileUploadDemo,
 	StatDemo,
 } from "./dashboardDemos";
+import {
+	StatusLabelDemo,
+	StatusSummaryDemo,
+	UptimeBarDemo,
+} from "./statusDemos";
+import { CodeBlockDemo, NumberInputDemo, TagInputDemo } from "./inputDemos";
+import { OfflineNoticeDemo } from "./offlineDemo";
+import { SketchDemo } from "./sketchDemos";
 import { LoadingScreenDemo } from "./loadingDemos";
 import {
 	AccordionDemo,
@@ -70,6 +78,7 @@ import {
 } from "../components/Dialog";
 import {
 	Card,
+	CardSketch,
 	CardHeader,
 	CardTitle,
 	CardDescription,
@@ -999,6 +1008,22 @@ function CardDemo() {
 	return (
 		<div className="grid max-w-3xl gap-6 md:grid-cols-2">
 			<Card>
+				<CardSketch name="camera" />
+				<CardHeader className="pb-6">
+					<CardTitle>Sky Camera</CardTitle>
+					<CardDescription>Live picture from above.</CardDescription>
+				</CardHeader>
+			</Card>
+			<Card>
+				<CardSketch name="planet" />
+				<CardHeader className="pb-6">
+					<CardTitle>One account for everything</CardTitle>
+					<CardDescription>
+						What changes for you this month.
+					</CardDescription>
+				</CardHeader>
+			</Card>
+			<Card>
 				<CardHeader>
 					<CardTitle>New project</CardTitle>
 					<CardDescription>
@@ -1266,7 +1291,11 @@ function DialogDemo() {
 				</DialogFooter>
 			</Dialog>
 
-			<Dialog open={isOpen("alert")} onOpenChange={setDialog("alert")}>
+			<Dialog
+				sketch="plug"
+				open={isOpen("alert")}
+				onOpenChange={setDialog("alert")}
+			>
 				<DialogHeader>
 					<DialogTitle>Connection lost</DialogTitle>
 					<DialogDescription>
@@ -3444,7 +3473,7 @@ export const components: ComponentEntry[] = [
 		id: "card",
 		name: "Card",
 		description:
-			"Content container with a border from the border token. Parts: CardHeader, CardTitle, CardDescription, CardContent, CardFooter.",
+			"Content container with a border from the border token. Parts: CardSketch, CardHeader, CardTitle, CardDescription, CardContent, CardFooter.",
 		render: () => <CardDemo />,
 	},
 	{
@@ -3488,6 +3517,27 @@ export const components: ComponentEntry[] = [
 		description:
 			"Boxes for a code from an app or a text message, or a longer recovery code with letters. You can paste the whole code.",
 		render: () => <CodeInputDemo />,
+	},
+	{
+		id: "number-input",
+		name: "NumberInput",
+		description:
+			"A number with minus and plus. Hold a button to go faster, or use the up and down arrows. Page Up and Page Down move ten steps.",
+		render: () => <NumberInputDemo />,
+	},
+	{
+		id: "tag-input",
+		name: "TagInput",
+		description:
+			"Several values in one field. Enter or a comma adds one, Backspace removes the last. A pasted list is split for you.",
+		render: () => <TagInputDemo />,
+	},
+	{
+		id: "code-block",
+		name: "CodeBlock",
+		description:
+			"Code with a copy button. Add a title, several files, line numbers or marked lines.",
+		render: () => <CodeBlockDemo />,
 	},
 	{
 		id: "textarea",
@@ -3664,11 +3714,46 @@ export const components: ComponentEntry[] = [
 		render: () => <ChartDemo />,
 	},
 	{
+		id: "uptime-bar",
+		name: "UptimeBar",
+		description:
+			"The last 90 days of a service, one bar per day. Point at a day, tap it or use the arrow keys to see what happened. A narrow screen shows fewer days.",
+		render: () => <UptimeBarDemo />,
+	},
+	{
+		id: "status-label",
+		name: "StatusLabel",
+		description:
+			"The state of one service: an icon and a word. Fits in a table, next to a name or in a footer.",
+		render: () => <StatusLabelDemo />,
+	},
+	{
+		id: "status-summary",
+		name: "StatusSummary",
+		description:
+			"One heading for all services. It shows the worst of their states.",
+		render: () => <StatusSummaryDemo />,
+	},
+	{
 		id: "file-upload",
 		name: "FileUpload",
 		description:
 			"Drop files or click to browse. It checks the type, size and number of files.",
 		render: () => <FileUploadDemo />,
+	},
+	{
+		id: "offline-notice",
+		name: "OfflineNotice",
+		description:
+			"Appears by itself when the connection is lost and hides when it is back. Add it once, next to your app.",
+		render: () => <OfflineNoticeDemo />,
+	},
+	{
+		id: "sketch",
+		name: "Sketch",
+		description:
+			"Drawings that look like a blueprint, all in one style. Use them where an icon is too small: empty places, errors and headers. Click one to copy its code.",
+		render: () => <SketchDemo />,
 	},
 	{
 		id: "empty-state",

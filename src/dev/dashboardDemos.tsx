@@ -26,8 +26,6 @@ const icons = {
 	),
 	cart: icon("M6 8h12l1 12H5L6 8ZM9 8a3 3 0 0 1 6 0"),
 	refund: icon("M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"),
-	search: icon("m20 20-4-4M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z"),
-	image: icon("M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15.500 9.500h.01"),
 };
 
 const dollars = (value: number) => `$${value.toLocaleString("en")}`;
@@ -297,7 +295,7 @@ export function EmptyStateDemo() {
 			<div className="md:col-span-2">
 				<EmptyState
 					variant="outline"
-					icon={icons.cart}
+					sketch="cart"
 					title="No orders yet"
 					description="Orders appear here as soon as someone buys from your store."
 					actions={
@@ -311,7 +309,7 @@ export function EmptyStateDemo() {
 			<EmptyState
 				variant="outline"
 				size="sm"
-				icon={icons.image}
+				sketch="image"
 				title="No photos"
 				description="Size sm, for small places."
 				actions={
@@ -331,7 +329,7 @@ export function EmptyStateDemo() {
 				emptyMessage={
 					<EmptyState
 						size="sm"
-						icon={icons.search}
+						sketch="search"
 						title="Nothing found"
 						description="Plain version inside a table."
 					/>
@@ -341,7 +339,7 @@ export function EmptyStateDemo() {
 				<EmptyState
 					variant="outline"
 					size="lg"
-					icon={icons.search}
+					sketch="box"
 					title="Size lg"
 					description="For a whole page."
 				/>

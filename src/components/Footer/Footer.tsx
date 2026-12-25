@@ -1,5 +1,6 @@
-import { useEffect, useState, type ElementType, type ReactNode } from "react";
+import { type ElementType, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import { useYear } from "../../lib/useYear";
 
 export interface FooterLink {
 	label: string;
@@ -20,7 +21,7 @@ export interface FooterProps {
 	className?: string;
 }
 
-/** Stopka: krótko o firmie po lewej, dokumenty i prawa autorskie po prawej. */
+/** Stopka panelu: krótko o firmie po lewej, dokumenty i prawa autorskie po prawej. */
 export function Footer({
 	company,
 	description,
@@ -29,9 +30,7 @@ export function Footer({
 	linkComponent: Link = "a",
 	className,
 }: FooterProps) {
-	// Rok dopiero w przeglądarce, żeby strona zbudowana wcześniej nie pokazywała starego.
-	const [year, setYear] = useState<number>();
-	useEffect(() => setYear(new Date().getFullYear()), []);
+	const year = useYear();
 	const notice =
 		copyright === undefined
 			? `© ${year ? `${year} ` : ""}${company}`

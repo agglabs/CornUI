@@ -70,7 +70,7 @@ export function AppShell({
 			<div
 				ref={rootRef}
 				className={cn(
-					"@container relative h-dvh w-full overflow-hidden bg-background text-foreground",
+					"@container relative h-[calc(100dvh-var(--banner-height,0px))] w-full overflow-hidden bg-background text-foreground",
 					className,
 				)}
 			>

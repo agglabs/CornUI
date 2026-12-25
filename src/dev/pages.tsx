@@ -1,6 +1,11 @@
 import { type ReactNode } from "react";
 import { type IconName } from "../components/Icon";
+import { BannerTemplates } from "./bannerTemplates";
 import { components } from "./demos";
+import { CookieTemplates } from "./cookieTemplates";
+import { ErrorTemplates } from "./errorTemplates";
+import { FooterTemplates } from "./footerTemplates";
+import { HeaderTemplates } from "./headerTemplates";
 import { Tokens } from "./tokens";
 
 export interface Page {
@@ -43,6 +48,8 @@ const groups: {
 			"input",
 			"password-input",
 			"code-input",
+			"number-input",
+			"tag-input",
 			"textarea",
 			"select",
 			"combobox",
@@ -66,7 +73,11 @@ const groups: {
 			"pagination",
 			"stat",
 			"chart",
+			"uptime-bar",
+			"status-label",
+			"status-summary",
 			"timeline",
+			"code-block",
 			"badge",
 			"avatar",
 		],
@@ -96,6 +107,7 @@ const groups: {
 			"skeleton",
 			"loading-screen",
 			"empty-state",
+			"offline-notice",
 		],
 	},
 	{
@@ -143,11 +155,72 @@ export const basics: Page[] = [
 		render: () => <Tokens />,
 	},
 	toPage("icon", "Basics", "star"),
+	toPage("sketch", "Basics", "scan"),
+];
+
+/** Gotowe układy z komponentów, do skopiowania. */
+export const templates: Page[] = [
+	{
+		id: "banners",
+		name: "Banners",
+		description:
+			"Announcement bars above the header. The header moves down to make room and goes back up when the bar is closed. Scroll inside a preview to see it.",
+		category: "Templates",
+		icon: "asterisk",
+		code: 'import { Banner } from "cornui";',
+		folder: "Banner",
+		render: () => <BannerTemplates />,
+	},
+	{
+		id: "header",
+		name: "Header",
+		description:
+			"The top of a website with a menu that opens on hover. Main products sit on the left, other links on the side. On a phone it becomes a full menu.",
+		category: "Templates",
+		icon: "menu",
+		code: 'import { Header } from "cornui";',
+		folder: "Header",
+		render: () => <HeaderTemplates />,
+	},
+	{
+		id: "footers",
+		name: "Footers",
+		description:
+			"The end of a page. Two for a website, one small for an admin panel. On a phone the columns move below each other.",
+		category: "Templates",
+		icon: "text",
+		code: 'import { SiteFooter } from "cornui";',
+		folder: "SiteFooter",
+		render: () => <FooterTemplates />,
+	},
+	{
+		id: "cookies",
+		name: "Cookies",
+		description:
+			"Consent for cookies in five looks. Nothing optional is on until someone agrees, and rejecting is as easy as accepting.",
+		category: "Templates",
+		icon: "check-circle",
+		code: 'import { CookieConsent } from "cornui";',
+		folder: "CookieConsent",
+		render: () => <CookieTemplates />,
+	},
+	{
+		id: "error-pages",
+		name: "Error pages",
+		description:
+			"Whole pages for when something is missing, closed or offline. Each one says what happened and offers a way out.",
+		category: "Templates",
+		icon: "warning",
+		code: 'import { EmptyState } from "cornui";',
+		folder: "EmptyState",
+		render: () => <ErrorTemplates />,
+	},
 ];
 
 export const pages: Page[] = [
 	...basics,
 	...categories.flatMap((category) => category.pages),
+	...templates,
 ];
 
 // Nowy przykład bez kategorii byłby niewidoczny w menu.

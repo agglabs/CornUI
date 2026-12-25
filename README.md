@@ -71,11 +71,11 @@ In the Next.js app router, a file that passes functions such as `onClick` needs 
 
 ## Components
 
-- **Layout:** AppShell, Sidebar, Navbar, Footer, Card, Separator
-- **Forms:** Input, PasswordInput, CodeInput, Textarea, Select, Combobox, Checkbox, RadioGroup, Switch, Slider, RangeSlider, DatePicker, DateRangePicker, FileUpload, SsoButton
-- **Data:** Table, Pagination, Stat, Chart, Timeline, Badge, Avatar
-- **Overlays:** Dialog, ConfirmDialog, Sheet, Popover, DropdownMenu, CommandMenu, Tooltip, Toaster
-- **Feedback:** Alert, Progress, Skeleton, LoadingScreen, EmptyState
+- **Layout:** AppShell, Sidebar, Navbar, Header, Banner, Footer, SiteFooter, Card, Separator
+- **Forms:** Input, PasswordInput, CodeInput, NumberInput, TagInput, Textarea, Select, Combobox, Checkbox, RadioGroup, Switch, Slider, RangeSlider, DatePicker, DateRangePicker, FileUpload, SsoButton
+- **Data:** Table, Pagination, Stat, Chart, UptimeBar, StatusLabel, StatusSummary, Timeline, CodeBlock, Badge, Avatar
+- **Overlays:** Dialog, ConfirmDialog, CookieConsent, Sheet, Popover, DropdownMenu, CommandMenu, Tooltip, Toaster
+- **Feedback:** Alert, Progress, Skeleton, LoadingScreen, EmptyState, OfflineNotice, Sketch
 - **Navigation:** Button, Kbd, Tabs, Accordion, Stepper
 
 To see them all with examples, open [cornui.dev](https://cornui.dev). To run that page on your computer, clone this repository:
@@ -109,6 +109,131 @@ const [open, setOpen] = useState(false);
 ```
 
 Render it once in your app. Change the shortcut with `keybind`, or set it to `null` if you only want to open it with your own button. Items can have a `keybind` too. It also works when the menu is closed.
+
+## Website header
+
+A header with a menu that opens on hover, click or from the keyboard. When the items do not fit, they scroll sideways with arrows, like in `Tabs`. On a phone it turns into a full menu.
+
+```tsx
+<Header
+	logo={<Logo />}
+	items={[
+		{
+			label: "Products",
+			cards: [
+				{
+					title: "One",
+					image: <img src="/one.jpg" alt="" />,
+					links: [{ label: "Learn more", href: "/one" }],
+				},
+			],
+			groups: [
+				{
+					label: "Other products",
+					links: [{ label: "Debugger", href: "/debugger" }],
+				},
+			],
+		},
+		{ label: "Newsroom", href: "/newsroom" },
+	]}
+	cta={<Button size="sm">Get in touch</Button>}
+/>
+```
+
+The header stays at the top of the screen and leaves room for itself, so it never covers the start of the page. If you link to sections, add `html { scroll-padding-top: 5rem; }` so they do not stop under it.
+
+`cards` are the main products, `groups` are the columns with links on the side. Use either one or both. The logo links to `logoHref`. Pass `logoItems` to open a menu from it instead, for example to copy the logo.
+
+The content is at most `--container-page` wide, 72rem by default. Change it once in your CSS and use `max-w-page` for the rest of the page, so everything lines up:
+
+```css
+@theme {
+	--container-page: 80rem;
+}
+```
+
+## Website footer
+
+`SiteFooter` is for websites. For an admin panel use the smaller `Footer`.
+
+```tsx
+<SiteFooter
+	company="AGGL Europe Ltd."
+	since={2023}
+	logo={<Logo />}
+	description="Building technology for a more secure future."
+	columns={[
+		{ label: "Company", links: [{ label: "About us", href: "/about" }] },
+	]}
+	socials={[
+		{
+			label: "GitHub",
+			href: "https://github.com/agglabs",
+			icon: <GitHub />,
+		},
+	]}
+/>
+```
+
+Add `title` and `action` for a large heading with buttons above the links, and `wordmark` for a big logo that lies under the page and is uncovered at the end of scrolling. For that, no element around the footer may have `overflow: hidden`, unless it is the one that scrolls.
+
+## Service status
+
+Three separate parts. Use one or put them together.
+
+```tsx
+<StatusSummary states={["operational", "outage"]} />
+
+<StatusLabel state="operational" />
+
+<UptimeBar
+	aria-label="API"
+	days={[
+		{ date: "2026-12-24", state: "operational" },
+		{
+			date: "2026-12-25",
+			state: "outage",
+			downtime: 42,
+			incidents: ["The database stopped responding."],
+		},
+	]}
+/>
+```
+
+`days` go from the oldest to today. `downtime` is in minutes and gives the uptime percentage. The components only draw the data, so load it from your own monitoring.
+
+## Cookie consent
+
+```tsx
+<CookieConsent
+	layout="card"
+	policyHref="/cookies"
+	categories={[
+		{ id: "necessary", label: "Necessary", required: true },
+		{ id: "analytics", label: "Analytics" },
+	]}
+	onConsent={(consent) => {
+		if (consent.analytics) startAnalytics();
+	}}
+/>
+```
+
+`layout` is `card`, `bar`, `pill` or `modal`. `onConsent` runs after a choice and again on every visit, so start your scripts only there. The choice is saved in `localStorage`. To let people change it, for example from the footer, control the window with `open` and `onOpenChange`.
+
+The component only asks and remembers. It does not block scripts you add elsewhere, and it is not legal advice.
+
+## Announcement banner
+
+A bar above your header. Put it right before `Header`, in the same parent:
+
+```tsx
+<Banner href="/plan" dismissible storageKey="plan-2027">
+	See our plan.
+</Banner>
+<Header logo={<Logo />} />
+```
+
+`Header` always sits right below the banner and moves up when someone closes it. For your own header use `fixed top-(--banner-height,0px)`. `AppShell` makes room for it by itself. With `storageKey` a closed banner stays closed after a reload.
 
 ## Keyboard shortcuts
 
@@ -179,6 +304,39 @@ Without Tailwind, use `:root` instead of `@theme`. All variables are in [`src/th
 ```
 
 The size comes from `className` and the color from the text color. All icons are in one file, [`src/components/Icon/icons.ts`](src/components/Icon/icons.ts), one line each. Change a line there and the icon changes everywhere.
+
+## Sketches
+
+`Sketch` draws larger pictures in a blueprint style, for empty places and error pages:
+
+```tsx
+<Sketch name="camera" className="h-40" />
+<EmptyState sketch="folder" title="No files yet" />
+```
+
+Some components draw one on their own: FileUpload, and Table, Chart and CommandMenu when they are empty. In others you choose it:
+
+```tsx
+<ConfirmDialog sketch="trash" title="Delete this product?" … />
+<Table emptySketch="drone" emptyMessage="No devices" … />
+<Card>
+	<CardSketch name="camera" />
+	…
+</Card>
+```
+
+`h-…` sets the height and the text color sets the color. Lines keep the same thickness at any size. To add your own, put its path in [`src/components/Sketch/sketches.ts`](src/components/Sketch/sketches.ts).
+
+## Offline notice
+
+Shows itself when the browser loses its connection and hides when it is back:
+
+```tsx
+<OfflineNotice />
+<OfflineNotice layout="screen" />
+```
+
+`card` is a small window at the bottom, `screen` covers the whole page. When the connection is back you see a toast, so keep one `<Toaster />` in your app. The browser only knows if there is a network, not if the internet or your server works. For that, pass your own `online`. The `useOnline()` hook gives you the browser's state.
 
 ## Good to know
 

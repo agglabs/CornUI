@@ -8,7 +8,12 @@ import {
 } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/cn";
-import { Icon } from "../Icon";
+import {
+	ARROW_SPACE,
+	ScrollArrow,
+	scrollerClass,
+	useScrollArrows,
+} from "../ScrollArrow";
 
 export const tabsListVariants = cva("relative flex min-w-0 max-w-full", {
 	variants: {
@@ -24,16 +29,6 @@ export const tabsListVariants = cva("relative flex min-w-0 max-w-full", {
 	defaultVariants: { variant: "underline" },
 });
 
-// Bez maski: Safari rysuje wtedy tekst przewijanego paska z opóźnieniem.
-const scrollerClass =
-	"relative flex min-w-0 flex-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
-
-// Miejsce na strzałkę i zanikanie. Wybrana zakładka nie chowa się pod nimi.
-const ARROW_SPACE = 56;
-
-const reduceMotion = () =>
-	window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
 /**
  * Szerokość samych zakładek. `scrollWidth` liczy też podświetlenie, które po ubyciu zakładek
  * stoi jeszcze chwilę na starym miejscu.
@@ -44,28 +39,6 @@ function tabsWidth(list: HTMLElement) {
 	return last ? last.offsetLeft + last.offsetWidth : 0;
 }
 
-/**
- * Przewija pasek w tempie podświetlenia. Safari samo skraca krótkie przewijanie do skoku.
- * Zwraca funkcję, która je przerywa.
- */
-function glide(list: HTMLElement, to: number) {
-	const from = list.scrollLeft;
-	const end = Math.max(0, Math.min(to, tabsWidth(list) - list.clientWidth));
-	if (reduceMotion()) {
-		list.scrollLeft = end;
-		return () => {};
-	}
-	let started: number | undefined;
-	const step = (now: number) => {
-		started ??= now;
-		const part = Math.min(1, (now - started) / 300);
-		list.scrollLeft = from + (end - from) * (1 - (1 - part) ** 4);
-		if (part < 1) frame = requestAnimationFrame(step);
-	};
-	let frame = requestAnimationFrame(step);
-	return () => cancelAnimationFrame(frame);
-}
-
 /** Miejsce paska, w którym cała zakładka jest widoczna, albo null, gdy już jest. */
 function placeFor(list: HTMLElement, tab: HTMLElement) {
 	const start = tab.offsetLeft - ARROW_SPACE;
@@ -74,51 +47,6 @@ function placeFor(list: HTMLElement, tab: HTMLElement) {
 	return end > list.scrollLeft + list.clientWidth
 		? end - list.clientWidth
 		: null;
-}
-
-/** Strzałka na skraju paska. Pod nią zakładki zanikają w kolorze tła. */
-function ScrollArrow({
-	side,
-	pill,
-	visible,
-	onClick,
-}: {
-	side: "start" | "end";
-	pill: boolean;
-	visible: boolean;
-	onClick: () => void;
-}) {
-	return (
-		<div
-			// Tylko dla myszy i dotyku: z klawiatury po zakładkach chodzi się strzałkami.
-			aria-hidden="true"
-			className={cn(
-				"pointer-events-none absolute z-10 flex w-16 items-center from-(--tabs-fade) from-55% to-transparent",
-				side === "start"
-					? "left-0 bg-linear-to-r pl-1"
-					: "right-0 justify-end bg-linear-to-l pr-1",
-				pill
-					? "inset-y-0 [--tabs-fade:color-mix(in_srgb,#fff_4%,var(--color-background))]"
-					: "top-0 bottom-0.5 [--tabs-fade:var(--color-background)]",
-				pill &&
-					(side === "start" ? "rounded-l-full" : "rounded-r-full"),
-				!visible && "invisible",
-			)}
-		>
-			<button
-				type="button"
-				tabIndex={-1}
-				onClick={onClick}
-				className="pointer-events-auto flex size-8 cursor-pointer items-center justify-center rounded-control text-muted-foreground hover:bg-accent hover:text-foreground"
-			>
-				<Icon
-					strokeWidth={2}
-					name={side === "start" ? "chevron-left" : "chevron-right"}
-					className="size-4"
-				/>
-			</button>
-		</div>
-	);
 }
 
 export const tabVariants = cva(
@@ -199,33 +127,15 @@ export function Tabs({
 		left: number;
 		width: number;
 	} | null>(null);
-	const [hidden, setHidden] = useState({ start: false, end: false });
 	const shownOnce = useRef(false);
-	const stopRef = useRef(() => {});
+	const {
+		hidden,
+		measure: measureEdges,
+		scrollTo,
+		scrollPage,
+		stop,
+	} = useScrollArrows(listRef, tabsWidth);
 	const current = value !== undefined ? value : internalValue;
-
-	// Po której stronie są jeszcze zakładki. Zapas 1 px na ułamki przy powiększeniu strony.
-	const measureEdges = () => {
-		const list = listRef.current;
-		if (!list) return;
-		const start = list.scrollLeft > 1;
-		const end = list.scrollLeft + list.clientWidth < tabsWidth(list) - 1;
-		setHidden((prev) =>
-			prev.start === start && prev.end === end ? prev : { start, end },
-		);
-	};
-
-	const scrollTo = (left: number) => {
-		stopRef.current();
-		if (listRef.current) stopRef.current = glide(listRef.current, left);
-	};
-
-	const scrollPage = (direction: 1 | -1) => {
-		const list = listRef.current;
-		if (!list) return;
-		const page = Math.max(80, list.clientWidth - 2 * ARROW_SPACE);
-		scrollTo(list.scrollLeft + direction * page);
-	};
 
 	const select = (next: string) => {
 		if (next === current) return;
@@ -275,8 +185,6 @@ export function Tabs({
 		shownOnce.current = true;
 	}, [current]);
 
-	useEffect(() => () => stopRef.current(), []);
-
 	const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
 		const tabs = Array.from(
 			listRef.current?.querySelectorAll<HTMLButtonElement>(
@@ -299,6 +207,13 @@ export function Tabs({
 
 	const tabId = (index: number) => `${id}-tab-${index}`;
 	const panelId = (index: number) => `${id}-panel-${index}`;
+	const arrowClass = (side: "start" | "end") =>
+		variant === "pill"
+			? cn(
+					"inset-y-0 [--scroll-fade:color-mix(in_srgb,#fff_4%,var(--color-background))]",
+					side === "start" ? "rounded-l-full" : "rounded-r-full",
+				)
+			: "top-0 bottom-0.5 [--scroll-fade:var(--color-background)]";
 	const isRendered = (item: TabItem) =>
 		item.content !== undefined && (keepMounted || item.value === current);
 
@@ -322,9 +237,10 @@ export function Tabs({
 					onKeyDown={onKeyDown}
 					onScroll={measureEdges}
 					// Palec albo mysz na pasku ma pierwszeństwo.
-					onPointerDown={() => stopRef.current()}
-					onWheel={() => stopRef.current()}
+					onPointerDown={stop}
+					onWheel={stop}
 					className={cn(
+						"relative",
 						scrollerClass,
 						variant === "pill" && "rounded-control",
 					)}
@@ -383,13 +299,13 @@ export function Tabs({
 				</div>
 				<ScrollArrow
 					side="start"
-					pill={variant === "pill"}
+					className={arrowClass("start")}
 					visible={hidden.start}
 					onClick={() => scrollPage(-1)}
 				/>
 				<ScrollArrow
 					side="end"
-					pill={variant === "pill"}
+					className={arrowClass("end")}
 					visible={hidden.end}
 					onClick={() => scrollPage(1)}
 				/>

@@ -4,6 +4,7 @@ import { Button } from "../Button";
 import { Checkbox } from "../Checkbox";
 import { Pagination } from "../Pagination";
 import { Skeleton } from "../Skeleton";
+import { Sketch, type SketchName } from "../Sketch";
 
 type SortValue = string | number | Date | boolean | null | undefined;
 
@@ -64,8 +65,10 @@ export interface TableProps<T> {
 	/** Przycisk „Try again” przy błędzie. */
 	onRetry?: () => void;
 	errorMessage?: ReactNode;
-	/** Treść, gdy nie ma danych. */
+	/** Treść, gdy nie ma danych. Własny element, np. EmptyState, zastępuje też rysunek. */
 	emptyMessage?: ReactNode;
+	/** Rysunek nad tekstem z `emptyMessage`. */
+	emptySketch?: SketchName;
 	size?: "sm" | "md" | "lg";
 	className?: string;
 }
@@ -141,6 +144,7 @@ export function Table<T>({
 	onRetry,
 	errorMessage = "The data did not load.",
 	emptyMessage = "No results",
+	emptySketch = "search",
 	size = "md",
 	className,
 }: TableProps<T>) {
@@ -381,7 +385,17 @@ export function Table<T>({
 									}
 									className="h-40 px-5 text-center text-sm text-muted-foreground"
 								>
-									{emptyMessage}
+									{typeof emptyMessage === "string" ? (
+										<div className="py-8">
+											<Sketch
+												name={emptySketch}
+												className="mx-auto mb-4 h-20"
+											/>
+											{emptyMessage}
+										</div>
+									) : (
+										emptyMessage
+									)}
 								</td>
 							</tr>
 						)}

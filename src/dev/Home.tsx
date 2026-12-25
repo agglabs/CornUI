@@ -3,6 +3,7 @@ import { Badge } from "../components/Badge";
 import { Button, buttonVariants } from "../components/Button";
 import { Card } from "../components/Card";
 import { Icon } from "../components/Icon";
+import { Sketch } from "../components/Sketch";
 import { Stat } from "../components/Stat";
 import { toast } from "../components/Toast";
 import { GitHubButton, REPO_URL, useStars } from "./github";
@@ -47,7 +48,11 @@ export function Home() {
 	return (
 		<div className="space-y-16">
 			<header className="showcase-hero -mx-4 -mt-4 border-b border-border px-4 pb-16 pt-20 @3xl:-mx-6 @3xl:-mt-6 @3xl:px-6">
-				<div className="mx-auto max-w-5xl">
+				<div className="relative mx-auto max-w-page">
+					<Sketch
+						name="planet"
+						className="pointer-events-none absolute -right-12 -top-10 h-32 max-w-none @xl:h-44 @4xl:-right-16 @4xl:top-1/2 @4xl:h-88 @4xl:-translate-y-1/2"
+					/>
 					<Badge variant="secondary">
 						Open source, v{pkg.version}
 					</Badge>
@@ -73,7 +78,7 @@ export function Home() {
 				</div>
 			</header>
 
-			<div className="mx-auto max-w-5xl space-y-16">
+			<div className="mx-auto max-w-page space-y-16">
 				<div className="grid grid-cols-2 gap-4 @3xl:grid-cols-4">
 					<Stat label="Components" value={componentCount} />
 					<Stat

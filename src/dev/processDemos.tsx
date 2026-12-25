@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Accordion, type AccordionItem } from "../components/Accordion";
 import { Button } from "../components/Button";
 import { Combobox } from "../components/Combobox";
+import { EmptyState } from "../components/EmptyState";
 import { Input } from "../components/Input";
 import { Popover } from "../components/Popover";
 import { Stepper } from "../components/Stepper";
@@ -72,7 +73,8 @@ const notifications: TimelineItem[] = [
 
 /** Dzwonek z listą powiadomień, do prawej strony Navbar. */
 export function NotificationsPopover() {
-	const [unread, setUnread] = useState(true);
+	const [items, setItems] = useState(notifications);
+	const empty = items.length === 0;
 	return (
 		<Popover
 			aria-label="Notifications"
@@ -83,12 +85,14 @@ export function NotificationsPopover() {
 					variant="ghost"
 					size="icon"
 					aria-label={
-						unread ? "Notifications, 3 new" : "Notifications"
+						empty
+							? "Notifications"
+							: `Notifications, ${items.length} new`
 					}
 					className="relative size-8 text-muted-foreground"
 				>
 					{icons.bell}
-					{unread && (
+					{!empty && (
 						<span
 							aria-hidden="true"
 							className="absolute left-1/2 top-1/2 ml-0.5 -mt-2 size-1.5 rounded-full bg-primary ring-2 ring-background"
@@ -97,27 +101,30 @@ export function NotificationsPopover() {
 				</Button>
 			}
 		>
-			{(close) => (
-				<>
-					<div className="mb-4 text-base font-medium tracking-tight">
-						Notifications
-					</div>
-					<Timeline size="sm" items={notifications} />
-					<Button
-						variant="outline"
+			<>
+				<div className="mb-4 text-base font-medium tracking-tight">
+					Notifications
+				</div>
+				{empty ? (
+					<EmptyState
 						size="sm"
-						fullWidth
-						className="mt-5"
-						disabled={!unread}
-						onClick={() => {
-							setUnread(false);
-							close();
-						}}
-					>
-						Mark all as read
-					</Button>
-				</>
-			)}
+						sketch="bell"
+						title="All quiet"
+						description="Nothing new since your last visit."
+					/>
+				) : (
+					<Timeline size="sm" items={items} />
+				)}
+				<Button
+					variant="outline"
+					size="sm"
+					fullWidth
+					className="mt-5"
+					onClick={() => setItems(empty ? notifications : [])}
+				>
+					{empty ? "Show them again" : "Clear all"}
+				</Button>
+			</>
 		</Popover>
 	);
 }

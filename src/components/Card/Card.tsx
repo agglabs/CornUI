@@ -1,9 +1,10 @@
 import { forwardRef, type HTMLAttributes } from "react";
 import { cn } from "../../lib/cn";
+import { Sketch, type SketchName } from "../Sketch";
 
 /**
  * Kontener treści z obramowaniem z tokenu `border`. Składa się z opcjonalnych części:
- * CardHeader (CardTitle, CardDescription), CardContent i CardFooter.
+ * CardSketch, CardHeader (CardTitle, CardDescription), CardContent i CardFooter.
  */
 export const Card = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
 	({ className, ...props }, ref) => (
@@ -18,6 +19,26 @@ export const Card = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
 	),
 );
 Card.displayName = "Card";
+
+/** Rysunek na górze karty, np. produktu albo artykułu. */
+export function CardSketch({
+	name,
+	className,
+}: {
+	name: SketchName;
+	className?: string;
+}) {
+	return (
+		<div
+			className={cn(
+				"flex justify-center overflow-hidden rounded-t-[inherit] border-b border-border bg-background py-6",
+				className,
+			)}
+		>
+			<Sketch name={name} className="h-32 max-w-none" />
+		</div>
+	);
+}
 
 export const CardHeader = forwardRef<
 	HTMLDivElement,

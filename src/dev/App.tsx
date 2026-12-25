@@ -12,7 +12,7 @@ import { Sidebar, type SidebarSection } from "../components/Sidebar";
 import { Toaster } from "../components/Toast";
 import { GitHubButton, REPO_URL } from "./github";
 import { CodeLine, Home } from "./Home";
-import { basics, categories, pages, type Page } from "./pages";
+import { basics, categories, pages, templates, type Page } from "./pages";
 
 const HOME = "home";
 
@@ -36,6 +36,13 @@ function usePageId(): string {
 	return id;
 }
 
+const toItem = (page: Page, current: string) => ({
+	label: page.id === "icon" ? "Icons" : page.name,
+	icon: <Icon name={page.icon} />,
+	href: `#${page.id}`,
+	active: current === page.id,
+});
+
 const sectionsFor = (current: string): SidebarSection[] => [
 	{
 		items: [
@@ -45,12 +52,7 @@ const sectionsFor = (current: string): SidebarSection[] => [
 				href: `#${HOME}`,
 				active: current === HOME,
 			},
-			...basics.map((page) => ({
-				label: page.id === "icon" ? "Icons" : page.name,
-				icon: <Icon name={page.icon} />,
-				href: `#${page.id}`,
-				active: current === page.id,
-			})),
+			...basics.map((page) => toItem(page, current)),
 		],
 	},
 	{
@@ -65,6 +67,10 @@ const sectionsFor = (current: string): SidebarSection[] => [
 				active: current === page.id,
 			})),
 		})),
+	},
+	{
+		label: "Templates",
+		items: templates.map((page) => toItem(page, current)),
 	},
 ];
 
@@ -106,7 +112,7 @@ function ComponentPage({ page }: { page: Page }) {
 	const previous = pages[index - 1];
 	const next = pages[index + 1];
 	return (
-		<article className="mx-auto max-w-5xl py-6">
+		<article className="mx-auto max-w-page py-6">
 			<div className="text-sm text-muted-foreground">{page.category}</div>
 			<h1 className="mt-2 text-4xl font-medium tracking-tight">
 				{page.name}

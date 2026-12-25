@@ -43,6 +43,9 @@
 	/* Liczony z --spacing: 6 jednostek = 24 px. Zmiana --spacing przelicza też promień. */
 	--radius-panel: calc(var(--spacing) * 6);
 
+	/* Największa szerokość treści strony (`max-w-page`). 72rem to tyle co 6xl. */
+	--container-page: 72rem;
+
 	--animate-overlay-in: cornui-overlay-in 200ms ease-out;
 	--animate-dialog-in: cornui-dialog-in 280ms cubic-bezier(0.16, 1, 0.3, 1);
 

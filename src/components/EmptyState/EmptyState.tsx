@@ -1,7 +1,11 @@
 import { type ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import { Sketch, type SketchName } from "../Sketch";
 
 export interface EmptyStateProps {
+	/** Rysunek nad tytułem, np. `sketch="folder"`. */
+	sketch?: SketchName;
+	/** Mała ikona w kółku, gdy na rysunek nie ma miejsca. */
 	icon?: ReactNode;
 	/** Co jest puste, np. „No orders yet”. */
 	title: string;
@@ -20,18 +24,21 @@ export interface EmptyStateProps {
 const sizes = {
 	sm: {
 		root: "px-4 py-8",
+		sketch: "mb-4 h-20",
 		icon: "size-10 [&_svg]:size-4",
 		title: "text-sm",
 		text: "text-xs",
 	},
 	md: {
 		root: "px-6 py-12",
+		sketch: "mb-6 h-32",
 		icon: "size-12 [&_svg]:size-5",
 		title: "text-lg",
 		text: "text-sm",
 	},
 	lg: {
 		root: "px-6 py-20",
+		sketch: "mb-8 h-44",
 		icon: "size-16 [&_svg]:size-7",
 		title: "text-2xl",
 		text: "text-base",
@@ -40,6 +47,7 @@ const sizes = {
 
 /** Widok, gdy nie ma jeszcze danych albo nic nie znaleziono. */
 export function EmptyState({
+	sketch,
 	icon,
 	title,
 	description,
@@ -60,7 +68,13 @@ export function EmptyState({
 				className,
 			)}
 		>
-			{icon && (
+			{sketch && (
+				<Sketch
+					name={sketch}
+					className={cn("shrink-0", sizes[size].sketch)}
+				/>
+			)}
+			{icon && !sketch && (
 				<span
 					className={cn(
 						"mb-4 flex items-center justify-center rounded-full border border-border bg-secondary text-secondary-foreground",

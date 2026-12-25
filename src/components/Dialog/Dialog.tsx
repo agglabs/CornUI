@@ -12,6 +12,7 @@ import { cn } from "../../lib/cn";
 import { useModal } from "../../lib/useModal";
 import { Button } from "../Button";
 import { Icon } from "../Icon";
+import { Sketch, type SketchName } from "../Sketch";
 
 interface DialogContextValue {
 	titleId: string;
@@ -45,6 +46,8 @@ export interface DialogProps {
 	size?: "sm" | "md" | "lg";
 	/** `alertdialog` dla pytań, na które trzeba odpowiedzieć. Zwykle przez ConfirmDialog. */
 	role?: "dialog" | "alertdialog";
+	/** Rysunek na górze. Tekst jest wtedy na środku, a przyciski mają równą szerokość. */
+	sketch?: SketchName;
 	children: ReactNode;
 }
 
@@ -59,6 +62,7 @@ export function Dialog({
 	closeOnOverlayClick = true,
 	size = "md",
 	role = "dialog",
+	sketch,
 	children,
 }: DialogProps) {
 	const titleId = useId();
@@ -86,12 +90,19 @@ export function Dialog({
 					aria-labelledby={titleId}
 					aria-describedby={descriptionId}
 					tabIndex={-1}
+					data-sketch={sketch}
 					className={cn(
-						"relative z-10 flex w-full flex-col gap-6 rounded-panel border border-border-control bg-surface p-6 text-foreground outline-4 outline-foreground/5",
+						"group/dialog relative z-10 flex w-full flex-col gap-6 rounded-panel border border-border-control bg-surface p-6 text-foreground outline-4 outline-foreground/5",
 						"animate-dialog-in shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_32px_80px_-16px_rgb(0_0_0/0.9)] motion-reduce:animate-none",
 						dialogSizes[size],
 					)}
 				>
+					{sketch && (
+						<Sketch
+							name={sketch}
+							className="mx-auto h-28 [@media(max-height:480px)]:hidden"
+						/>
+					)}
 					{children}
 				</div>
 			</div>
@@ -106,7 +117,10 @@ export function DialogHeader({
 }: HTMLAttributes<HTMLDivElement>) {
 	return (
 		<div
-			className={cn("flex flex-col gap-2 pr-10", className)}
+			className={cn(
+				"flex flex-col gap-2 pr-10 group-data-sketch/dialog:pr-0 group-data-sketch/dialog:text-center",
+				className,
+			)}
 			{...props}
 		/>
 	);
@@ -152,7 +166,10 @@ export function DialogFooter({
 }: HTMLAttributes<HTMLDivElement>) {
 	return (
 		<div
-			className={cn("flex items-center justify-end gap-2", className)}
+			className={cn(
+				"flex items-center justify-end gap-2 sm:group-data-sketch/dialog:*:flex-1",
+				className,
+			)}
 			{...props}
 		/>
 	);

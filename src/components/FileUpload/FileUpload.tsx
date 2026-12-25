@@ -4,6 +4,7 @@ import { Button } from "../Button";
 import { Field, fieldMessageId, type FieldOwnProps } from "../Field";
 import { Progress } from "../Progress";
 import { Icon } from "../Icon";
+import { Sketch } from "../Sketch";
 
 export interface FileUploadStatus {
 	/** Postęp wysyłania od 0 do 100. */
@@ -99,6 +100,15 @@ export function FileUpload({
 	const [dragging, setDragging] = useState(false);
 	const [rejected, setRejected] = useState<string[]>([]);
 	const files = value ?? internal;
+	const onlyImages = Boolean(
+		accept
+			?.split(",")
+			.every((type) =>
+				/^\s*(image\/|\.(png|jpe?g|webp|gif|avif|svg|heic)\s*$)/i.test(
+					type,
+				),
+			),
+	);
 
 	// Pole formularza ma zawsze te same pliki co lista, także po usunięciu któregoś.
 	const syncInput = (next: File[]) => {
@@ -213,12 +223,10 @@ export function FileUpload({
 						disabled ? "cursor-not-allowed" : "cursor-pointer",
 					)}
 				/>
-				<span
-					aria-hidden="true"
-					className="mb-3 flex size-10 items-center justify-center rounded-full border border-border bg-secondary"
-				>
-					<Icon strokeWidth={2} name="upload" className="size-4" />
-				</span>
+				<Sketch
+					name={onlyImages ? "image" : "file"}
+					className="mb-4 h-24"
+				/>
 				<span className="text-sm font-medium">
 					{dragging
 						? "Drop to add"

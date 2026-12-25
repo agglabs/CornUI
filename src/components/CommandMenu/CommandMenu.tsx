@@ -16,6 +16,7 @@ import { useModal } from "../../lib/useModal";
 import { Icon } from "../Icon";
 import { Kbd } from "../Kbd";
 import { OptionContent } from "../Select";
+import { Sketch } from "../Sketch";
 
 export interface CommandMenuItem {
 	/** Musi być inne dla każdej pozycji. */
@@ -299,9 +300,13 @@ function CommandPanel({
 					))}
 				</div>
 				{found.length === 0 && (
-					<p className="px-4 pb-10 pt-8 text-center text-sm text-muted-foreground">
+					<div className="px-4 py-8 text-center text-sm text-muted-foreground">
+						<Sketch
+							name="search"
+							className="mx-auto mb-4 h-20 [@media(max-height:480px)]:hidden"
+						/>
 						{emptyMessage}
-					</p>
+					</div>
 				)}
 				<span role="status" className="sr-only">
 					{query &&

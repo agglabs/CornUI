@@ -7,6 +7,7 @@ import {
 	type ReactNode,
 } from "react";
 import { cn } from "../../lib/cn";
+import { Sketch } from "../Sketch";
 
 export type ChartRow = Record<string, string | number | null>;
 
@@ -32,6 +33,7 @@ export interface ChartProps {
 	formatAxis?: (value: number) => string;
 	/** Wysokość samego wykresu w px. */
 	height?: number;
+	/** Tekst pod rysunkiem. Własny element, np. EmptyState, zastępuje też rysunek. */
 	emptyMessage?: ReactNode;
 	className?: string;
 }
@@ -260,8 +262,21 @@ export function Chart({
 				onKeyDown={onKeyDown}
 			>
 				{data.length === 0 ? (
-					<div className="flex h-full items-center justify-center text-sm text-muted-foreground">
-						{emptyMessage}
+					<div className="flex h-full items-center justify-center text-center text-sm text-muted-foreground">
+						{typeof emptyMessage === "string" ? (
+							<div className="px-4">
+								{/* W niskim wykresie zostaje sam tekst. */}
+								{height >= 160 && (
+									<Sketch
+										name="chart"
+										className="mx-auto mb-4 h-24"
+									/>
+								)}
+								{emptyMessage}
+							</div>
+						) : (
+							emptyMessage
+						)}
 					</div>
 				) : (
 					width > 0 && (

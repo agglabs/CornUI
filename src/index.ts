@@ -17,6 +17,7 @@ export {
 	type BadgeIcon,
 } from "./components/Badge";
 export { Alert, alertVariants, type AlertProps } from "./components/Alert";
+export { Banner, bannerVariants, type BannerProps } from "./components/Banner";
 export {
 	Tooltip,
 	tooltipVariants,
@@ -60,6 +61,7 @@ export {
 } from "./components/Avatar";
 export {
 	Card,
+	CardSketch,
 	CardHeader,
 	CardTitle,
 	CardDescription,
@@ -96,6 +98,26 @@ export {
 	textareaVariants,
 	type TextareaProps,
 } from "./components/Textarea";
+export { NumberInput, type NumberInputProps } from "./components/NumberInput";
+export {
+	TagInput,
+	type TagInputProps,
+	type TagPerson,
+} from "./components/TagInput";
+export {
+	CodeBlock,
+	type CodeBlockProps,
+	type CodeFile,
+	type CodeLanguage,
+} from "./components/CodeBlock";
+export {
+	CookieConsent,
+	readConsent,
+	type Consent,
+	type CookieCategory,
+	type CookieConsentLabels,
+	type CookieConsentProps,
+} from "./components/CookieConsent";
 export { Checkbox, type CheckboxProps } from "./components/Checkbox";
 export {
 	RadioGroup,
@@ -176,6 +198,13 @@ export {
 	type SidebarSection,
 } from "./components/Sidebar";
 export { Footer, type FooterProps, type FooterLink } from "./components/Footer";
+export {
+	SiteFooter,
+	type SiteFooterColumn,
+	type SiteFooterLink,
+	type SiteFooterProps,
+	type SiteFooterSocial,
+} from "./components/SiteFooter";
 export { Popover, type PopoverProps } from "./components/Popover";
 export {
 	Accordion,
@@ -192,6 +221,17 @@ export {
 	type TimelineProps,
 	type TimelineItem,
 } from "./components/Timeline";
+export {
+	UptimeBar,
+	type UptimeBarProps,
+	type UptimeDay,
+} from "./components/UptimeBar";
+export { StatusLabel, type StatusLabelProps } from "./components/StatusLabel";
+export {
+	StatusSummary,
+	type StatusSummaryProps,
+} from "./components/StatusSummary";
+export { type ServiceState } from "./lib/serviceStates";
 export { Stat, type StatProps } from "./components/Stat";
 export {
 	Chart,
@@ -205,6 +245,17 @@ export {
 	type FileUploadProps,
 	type FileUploadStatus,
 } from "./components/FileUpload";
+export {
+	Sketch,
+	sketchNames,
+	type SketchName,
+	type SketchProps,
+} from "./components/Sketch";
+export {
+	OfflineNotice,
+	type OfflineNoticeProps,
+} from "./components/OfflineNotice";
+export { useOnline } from "./lib/useOnline";
 export { EmptyState, type EmptyStateProps } from "./components/EmptyState";
 export {
 	SsoButton,
@@ -223,3 +274,11 @@ export {
 	ConfirmDialog,
 	type ConfirmDialogProps,
 } from "./components/ConfirmDialog";
+export {
+	Header,
+	type HeaderCard,
+	type HeaderGroup,
+	type HeaderItem,
+	type HeaderLink,
+	type HeaderProps,
+} from "./components/Header";
