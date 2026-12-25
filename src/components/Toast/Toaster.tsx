@@ -10,7 +10,7 @@ import {
 	toast,
 	type ToastItem,
 } from "./store";
-import { Icon } from "../../icons/Icon";
+import { Icon } from "../Icon";
 
 export interface ToasterProps {
 	position?: "top" | "bottom";
@@ -110,7 +110,7 @@ function Toast({
 								className={cn(buttonClass, "size-8")}
 								onClick={() => toast.dismiss(id)}
 							>
-								<Icon name="x" />
+								<Icon strokeWidth={2} name="x" />
 							</Button>
 						</span>
 					)

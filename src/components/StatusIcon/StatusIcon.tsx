@@ -1,4 +1,4 @@
-import { Icon } from "../../icons/Icon";
+import { Icon } from "../Icon";
 
 export type StatusIconName =
 	"info" | "success" | "warning" | "error" | "loading";
@@ -6,7 +6,7 @@ export type StatusIconName =
 const names = {
 	info: "info",
 	success: "check-circle",
-	warning: "alert-triangle",
+	warning: "warning",
 	error: "x-circle",
 } as const;
 
@@ -37,5 +37,5 @@ export function StatusIcon({ name }: { name: StatusIconName }) {
 			</svg>
 		);
 	}
-	return <Icon name={names[name]} />;
+	return <Icon name={names[name]} strokeWidth={2} />;
 }

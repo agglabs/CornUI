@@ -1,7 +1,7 @@
 import { type ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import { Icon } from "../Icon";
 import { Skeleton } from "../Skeleton";
-import { Icon } from "../../icons/Icon";
 
 export interface StatProps {
 	/** Co mierzy liczba, np. „Revenue”. */
@@ -105,13 +105,11 @@ export function Stat({
 								>
 									{change !== 0 && (
 										<Icon
-											name="arrow-up"
+											name="arrow-up-right"
 											strokeWidth={2.5}
 											className={cn(
 												"size-3",
-												change < 0
-													? "rotate-135"
-													: "rotate-45",
+												change < 0 && "rotate-90",
 											)}
 										/>
 									)}

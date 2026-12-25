@@ -128,28 +128,15 @@ With Tailwind:
 
 Without Tailwind, use `:root` instead of `@theme`. All variables are in [`src/theme.css`](src/theme.css).
 
-## Icon style
+## Icons
 
-Icons inside the components are outlined by default. Wrap your app in `IconProvider` to change all of them:
-
-```tsx
-<IconProvider variant="solid">
-	<App />
-</IconProvider>
-```
-
-`variant` is `outline`, `solid` or `two-tone`. Arrows, check marks and close buttons are always lines.
-
-Use `createIcon` for your own icons, so they follow the same setting. Each style is the content of a 24×24 SVG. A missing style falls back to `outline`.
+`Icon` draws every icon in the library. You can use it in your app too:
 
 ```tsx
-const FlagIcon = createIcon({
-	outline: "<path d='M5 21V4h13l-3 4 3 4H5'/>",
-	solid: "<path d='M4 3h16l-4 5 4 5H6v8H4Z'/>",
-});
+<Icon name="camera" className="size-5" />
 ```
 
-The text goes into the page as HTML, so never build it from user input.
+The size comes from `className` and the color from the text color. All icons are in one file, [`src/components/Icon/icons.ts`](src/components/Icon/icons.ts), one line each. Change a line there and the icon changes everywhere.
 
 ## Good to know
 
@@ -158,4 +145,4 @@ The text goes into the page as HTML, so never build it from user input.
 
 ## License
 
-[MIT](LICENSE), except for the icons from [Lunicons](https://lunicons.app). See [NOTICE](NOTICE).
+[MIT](LICENSE). Some icons come from [Lucide](https://lucide.dev), see [NOTICE](NOTICE).

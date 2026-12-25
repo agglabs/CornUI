@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/cn";
-import { Icon } from "../../icons/Icon";
+import { Icon } from "../Icon";
 
 export const paginationItemVariants = cva(
 	[
@@ -90,7 +90,7 @@ export function Pagination({
 						onClick={() => !isFirst && onPageChange(page - 1)}
 						className={itemClass}
 					>
-						<Icon name="chevron-left" />
+						<Icon strokeWidth={2} name="chevron-left" />
 					</button>
 				</li>
 				<li className="px-2 text-sm tabular-nums text-muted-foreground sm:hidden">
@@ -136,7 +136,7 @@ export function Pagination({
 						onClick={() => !isLast && onPageChange(page + 1)}
 						className={itemClass}
 					>
-						<Icon name="chevron-right" />
+						<Icon strokeWidth={2} name="chevron-right" />
 					</button>
 				</li>
 			</ul>

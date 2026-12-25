@@ -6,7 +6,7 @@ import { Field, fieldMessageId, type FieldOwnProps } from "../Field";
 import { selectTriggerVariants } from "../Select";
 import { Calendar, type CalendarOptions } from "./Calendar";
 import { format, formatRange, today } from "./dates";
-import { Icon } from "../../icons/Icon";
+import { Icon } from "../Icon";
 
 interface PickerBaseProps extends FieldOwnProps, CalendarOptions {
 	placeholder?: string;
@@ -161,6 +161,7 @@ function PickerShell({
 						{text ?? placeholder}
 					</span>
 					<Icon
+						strokeWidth={2}
 						name="calendar"
 						className="size-4 shrink-0 text-muted-foreground"
 					/>

@@ -1,9 +1,9 @@
 import { Fragment, type ReactNode } from "react";
 import { type SelectOption } from "./Select";
-import { Icon } from "../../icons/Icon";
+import { Icon } from "../Icon";
 
 function CheckIcon() {
-	return <Icon name="check" className="size-4 shrink-0" />;
+	return <Icon strokeWidth={2} name="check" className="size-4 shrink-0" />;
 }
 
 /** Wnętrze pozycji: ikona, etykieta, opis i ptaszek. Wspólne dla Select i Combobox. */

@@ -11,7 +11,7 @@ import { cn } from "../../lib/cn";
 import { useAnchoredPopover } from "../../lib/useAnchoredPopover";
 import { Field, fieldMessageId, type FieldOwnProps } from "../Field";
 import { OptionContent, OptionSections } from "./OptionList";
-import { Icon } from "../../icons/Icon";
+import { Icon } from "../Icon";
 
 export interface SelectOption {
 	value: string;
@@ -104,6 +104,7 @@ export interface SelectProps extends FieldOwnProps {
 function ChevronIcon({ open }: { open: boolean }) {
 	return (
 		<Icon
+			strokeWidth={2}
 			name="chevron-down"
 			className={cn(
 				"size-4 shrink-0 transition-transform",

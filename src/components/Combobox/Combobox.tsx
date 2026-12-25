@@ -10,7 +10,7 @@ import {
 	selectOptionVariants,
 	type SelectOption,
 } from "../Select";
-import { Icon } from "../../icons/Icon";
+import { Icon } from "../Icon";
 
 export interface ComboboxProps extends FieldOwnProps {
 	options: SelectOption[];
@@ -189,10 +189,11 @@ export function Combobox({
 									inputRef.current?.focus();
 								}}
 							>
-								<Icon name="x" />
+								<Icon strokeWidth={2} name="x" />
 							</button>
 						)}
 						<Icon
+							strokeWidth={2}
 							name="chevron-down"
 							className={cn(
 								"pointer-events-none text-foreground transition-transform",

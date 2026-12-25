@@ -11,7 +11,7 @@ import { createPortal } from "react-dom";
 import { cn } from "../../lib/cn";
 import { useModal } from "../../lib/useModal";
 import { Button } from "../Button";
-import { Icon } from "../../icons/Icon";
+import { Icon } from "../Icon";
 
 interface DialogContextValue {
 	titleId: string;
@@ -169,7 +169,7 @@ export function DialogClose() {
 			onClick={onClose}
 			className="absolute right-4 top-4 size-9 text-muted-foreground"
 		>
-			<Icon name="x" />
+			<Icon strokeWidth={2} name="x" />
 		</Button>
 	);
 }

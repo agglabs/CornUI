@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 import { cn } from "../../lib/cn";
-import { Icon } from "../../icons/Icon";
+import { Icon } from "../Icon";
 
 export interface StepperStep {
 	label: string;

@@ -3,7 +3,7 @@ import { cn } from "../../lib/cn";
 import { Button } from "../Button";
 import { Field, fieldMessageId, type FieldOwnProps } from "../Field";
 import { Progress } from "../Progress";
-import { Icon } from "../../icons/Icon";
+import { Icon } from "../Icon";
 
 export interface FileUploadStatus {
 	/** Postęp wysyłania od 0 do 100. */
@@ -217,7 +217,7 @@ export function FileUpload({
 					aria-hidden="true"
 					className="mb-3 flex size-10 items-center justify-center rounded-full border border-border bg-secondary"
 				>
-					<Icon name="upload" className="size-4" />
+					<Icon strokeWidth={2} name="upload" className="size-4" />
 				</span>
 				<span className="text-sm font-medium">
 					{dragging
@@ -290,7 +290,7 @@ export function FileUpload({
 									onClick={() => remove(file)}
 									className="size-8 text-muted-foreground"
 								>
-									<Icon name="x" />
+									<Icon strokeWidth={2} name="x" />
 								</Button>
 							</li>
 						);

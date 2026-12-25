@@ -6,7 +6,7 @@ import { Button } from "../Button";
 import { DropdownMenu, type DropdownMenuItem } from "../DropdownMenu";
 import { Sheet, SheetTitle } from "../Sheet";
 import { Tooltip } from "../Tooltip";
-import { Icon } from "../../icons/Icon";
+import { Icon } from "../Icon";
 
 export interface SidebarSubItem {
 	label: string;
@@ -168,6 +168,7 @@ function Row({
 			{content}
 			{!collapsed && (
 				<Icon
+					strokeWidth={2}
 					name="chevron-right"
 					className={cn(
 						"size-3.5 shrink-0 transition-transform motion-reduce:transition-none",
@@ -343,6 +344,7 @@ function AccountMenu({
 						<>
 							{text}
 							<Icon
+								strokeWidth={2}
 								name="chevrons"
 								className="size-3.5 shrink-0 text-muted-foreground"
 							/>
@@ -428,7 +430,7 @@ export function Sidebar({
 						onClick={() => shell.setMenuOpen(true)}
 						className="size-8 text-muted-foreground"
 					>
-						<Icon name="sidebar" />
+						<Icon strokeWidth={2} name="sidebar" />
 					</Button>
 					{account && (
 						<div className="flex min-w-0 max-w-64 justify-end *:min-w-0">
@@ -476,7 +478,7 @@ export function Sidebar({
 									: "right-2.5 top-3",
 							)}
 						>
-							<Icon name="sidebar" />
+							<Icon strokeWidth={2} name="sidebar" />
 						</Button>
 					)}
 				</div>
@@ -530,7 +532,7 @@ export function Sidebar({
 							onClick={() => shell.setMenuOpen(false)}
 							className="size-8 text-muted-foreground"
 						>
-							<Icon name="x" />
+							<Icon strokeWidth={2} name="x" />
 						</Button>
 					</div>
 					<nav

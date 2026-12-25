@@ -14,7 +14,7 @@ import {
 	choiceSizes,
 	type ChoiceSize,
 } from "../Choice";
-import { Icon } from "../../icons/Icon";
+import { Icon } from "../Icon";
 
 export interface CheckboxProps extends Omit<
 	InputHTMLAttributes<HTMLInputElement>,

@@ -10,7 +10,7 @@ import {
 	today,
 	weekOffset,
 } from "./dates";
-import { Icon } from "../../icons/Icon";
+import { Icon } from "../Icon";
 
 export interface CalendarOptions {
 	/** Najwcześniejszy dzień, „RRRR-MM-DD”. */
@@ -204,6 +204,7 @@ export function Calendar({
 							}
 						>
 							<Icon
+								strokeWidth={2}
 								name={
 									step < 0 ? "chevron-left" : "chevron-right"
 								}

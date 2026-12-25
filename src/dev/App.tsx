@@ -78,13 +78,7 @@ import {
 } from "../components/Card";
 import pkg from "../../package.json";
 import { cn } from "../lib/cn";
-import { DemoIcon } from "./DemoIcon";
-import {
-	Icon,
-	IconProvider,
-	type IconName,
-	type IconVariant,
-} from "../icons/Icon";
+import { Icon, iconNames } from "../components/Icon";
 
 /* ---------- Registry: every component and every version of it ---------- */
 
@@ -162,8 +156,35 @@ function ButtonMatrix() {
 	);
 }
 
-const PlusIcon = () => <DemoIcon name="plus" />;
-const ArrowRightIcon = () => <DemoIcon name="arrow-right" />;
+function PlusIcon() {
+	return (
+		<svg
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="2"
+			strokeLinecap="round"
+			strokeLinejoin="round"
+		>
+			<path d="M12 5v14M5 12h14" />
+		</svg>
+	);
+}
+
+function ArrowRightIcon() {
+	return (
+		<svg
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="2"
+			strokeLinecap="round"
+			strokeLinejoin="round"
+		>
+			<path d="M5 12h14M13 6l6 6-6 6" />
+		</svg>
+	);
+}
 
 function ButtonIconMatrix() {
 	return (
@@ -739,10 +760,42 @@ function SeparatorDemo() {
 	);
 }
 
-const EditIcon = () => <DemoIcon name="edit" />;
-const CopyIcon = () => <DemoIcon name="copy" />;
-const ArchiveIcon = () => <DemoIcon name="archive" />;
-const TrashIcon = () => <DemoIcon name="trash" />;
+const iconProps = {
+	viewBox: "0 0 24 24",
+	fill: "none",
+	stroke: "currentColor",
+	strokeWidth: 2,
+	strokeLinecap: "round" as const,
+	strokeLinejoin: "round" as const,
+	"aria-hidden": true,
+};
+
+const EditIcon = () => (
+	<svg {...iconProps}>
+		<path d="M12 20h9" />
+		<path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+	</svg>
+);
+const CopyIcon = () => (
+	<svg {...iconProps}>
+		<rect x="9" y="9" width="13" height="13" rx="2" />
+		<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+	</svg>
+);
+const ArchiveIcon = () => (
+	<svg {...iconProps}>
+		<rect x="2" y="3" width="20" height="5" rx="1" />
+		<path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" />
+		<path d="M10 12h4" />
+	</svg>
+);
+const TrashIcon = () => (
+	<svg {...iconProps}>
+		<path d="M3 6h18" />
+		<path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+		<path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+	</svg>
+);
 
 function DropdownDemo() {
 	const [last, setLast] = useState<string>("—");
@@ -1394,9 +1447,46 @@ const languageNames = [
 	"Vietnamese",
 ];
 
-const planIcon = <DemoIcon name="layers" />;
-const boltIcon = <DemoIcon name="flash" />;
-const starIcon = <DemoIcon name="star" />;
+const planIcon = (
+	<svg
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		strokeWidth={2}
+		strokeLinecap="round"
+		strokeLinejoin="round"
+		aria-hidden="true"
+	>
+		<path d="M12 2 2 7l10 5 10-5-10-5Z" />
+		<path d="m2 17 10 5 10-5M2 12l10 5 10-5" />
+	</svg>
+);
+const boltIcon = (
+	<svg
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		strokeWidth={2}
+		strokeLinecap="round"
+		strokeLinejoin="round"
+		aria-hidden="true"
+	>
+		<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" />
+	</svg>
+);
+const starIcon = (
+	<svg
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		strokeWidth={2}
+		strokeLinecap="round"
+		strokeLinejoin="round"
+		aria-hidden="true"
+	>
+		<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z" />
+	</svg>
+);
 
 function SelectDemo() {
 	const [country, setCountry] = useState("pl");
@@ -1561,7 +1651,19 @@ function SelectDemo() {
 	);
 }
 
-const searchIcon = <DemoIcon name="search" />;
+const searchIcon = (
+	<svg
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		strokeWidth={2}
+		strokeLinecap="round"
+		aria-hidden="true"
+	>
+		<circle cx="11" cy="11" r="7" />
+		<path d="m20 20-4-4" />
+	</svg>
+);
 
 function InputDemo() {
 	const [email, setEmail] = useState("anna@");
@@ -2215,7 +2317,15 @@ const missionColumns: TableColumn<Mission>[] = [
 						className="size-8"
 						aria-label={`Actions for ${m.name}`}
 					>
-						<DemoIcon name="more-horizontal" />
+						<svg
+							viewBox="0 0 24 24"
+							fill="currentColor"
+							aria-hidden="true"
+						>
+							<circle cx="5" cy="12" r="2" />
+							<circle cx="12" cy="12" r="2" />
+							<circle cx="19" cy="12" r="2" />
+						</svg>
 					</Button>
 				}
 				items={[
@@ -2702,6 +2812,20 @@ function SheetDemo() {
 	);
 }
 
+const navIcon = (d: string) => (
+	<svg
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		strokeWidth={1.75}
+		strokeLinecap="round"
+		strokeLinejoin="round"
+		aria-hidden="true"
+	>
+		<path d={d} />
+	</svg>
+);
+
 /** Znak One, ten sam co w SsoButton. */
 const panelLogo = (
 	<svg
@@ -2742,17 +2866,23 @@ const panelAccount: SidebarAccount = {
 	items: [
 		{
 			label: "Profile",
-			icon: <DemoIcon name="user" />,
+			icon: navIcon(
+				"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.5 20.5c0-3.5 3.3-5.5 7.5-5.5s7.5 2 7.5 5.5",
+			),
 			onSelect: () => {},
 		},
 		{
 			label: "Billing",
-			icon: <DemoIcon name="credit-card" />,
+			icon: navIcon(
+				"M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3 10h18M7 15h3",
+			),
 			onSelect: () => {},
 		},
 		{
 			label: "Sign out",
-			icon: <DemoIcon name="log-out" />,
+			icon: navIcon(
+				"M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9",
+			),
 			variant: "destructive",
 			onSelect: () => {},
 		},
@@ -2765,18 +2895,22 @@ const panelSections: SidebarSection[] = [
 			{
 				label: "Dashboard",
 				href: "#dashboard",
-				icon: <DemoIcon name="home" />,
+				icon: navIcon(
+					"M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z",
+				),
 			},
 			{
 				label: "Orders",
 				href: "#orders",
 				count: 12,
-				icon: <DemoIcon name="shopping-bag" />,
+				icon: navIcon("M6 8h12l1 12H5L6 8ZM9 8a3 3 0 0 1 6 0"),
 			},
 			{
 				label: "Customers",
 				href: "#customers",
-				icon: <DemoIcon name="users" />,
+				icon: navIcon(
+					"M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM3 20c0-3.5 2.5-6 6-6s6 2.5 6 6M16 4.5a3.5 3.5 0 0 1 0 6M18 14.5c2 .8 3 2.800 3 5.500",
+				),
 			},
 		],
 	},
@@ -2785,22 +2919,26 @@ const panelSections: SidebarSection[] = [
 		items: [
 			{
 				label: "Products",
-				icon: <DemoIcon name="package" />,
+				icon: navIcon(
+					"m12 3 8 4.500v9L12 21l-8-4.500v-9L12 3ZM4 7.500l8 4.500 8-4.500M12 12v9",
+				),
 				items: [
 					{
 						label: "All products",
 						href: "#products",
-						icon: <DemoIcon name="list" />,
+						icon: navIcon("M4 6h16M4 12h16M4 18h16"),
 					},
 					{
 						label: "Categories",
 						href: "#categories",
-						icon: <DemoIcon name="tag" />,
+						icon: navIcon(
+							"M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+						),
 					},
 					{
 						label: "Inventory",
 						href: "#inventory",
-						icon: <DemoIcon name="archive" />,
+						icon: navIcon("M4 9h16v11H4zM3 4h18v5H3zM10 13h4"),
 						badge: "Low",
 					},
 				],
@@ -2809,7 +2947,7 @@ const panelSections: SidebarSection[] = [
 				label: "Reports",
 				href: "#reports",
 				badge: "New",
-				icon: <DemoIcon name="bar-chart" />,
+				icon: navIcon("M4 20h16M7 16v-5M12 16V5M17 16V9"),
 			},
 		],
 	},
@@ -2819,7 +2957,9 @@ const panelFooterItems: SidebarItem[] = [
 	{
 		label: "Settings",
 		href: "#settings",
-		icon: <DemoIcon name="sliders" />,
+		icon: navIcon(
+			"M4 8h9M17 8h3M4 16h3M11 16h9M15 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM9 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z",
+		),
 	},
 ];
 
@@ -3082,6 +3222,25 @@ const components: ComponentEntry[] = [
 					<Button fullWidth>Full width</Button>
 				</div>
 			</>
+		),
+	},
+	{
+		id: "icon",
+		name: "Icon",
+		description:
+			"Every icon by its name. They are all in one file, one line each.",
+		render: () => (
+			<div className="grid grid-cols-3 gap-6 sm:grid-cols-5">
+				{iconNames.map((name) => (
+					<div
+						key={name}
+						className="flex flex-col items-center gap-3 text-center text-xs text-muted-foreground"
+					>
+						<Icon name={name} className="size-6 text-foreground" />
+						{name}
+					</div>
+				))}
+			</div>
 		),
 	},
 	{
@@ -3435,45 +3594,7 @@ function Section({
 	);
 }
 
-const iconVariants: { value: IconVariant; label: string }[] = [
-	{ value: "outline", label: "Outline" },
-	{ value: "solid", label: "Solid" },
-	{ value: "two-tone", label: "Two-tone" },
-];
-
-const builtInIcons: IconName[] = [
-	"info",
-	"check-circle",
-	"alert-triangle",
-	"x-circle",
-	"eye",
-	"eye-off",
-	"upload",
-	"file",
-	"calendar",
-	"search",
-	"sidebar",
-];
-
 export function App() {
-	const [iconVariant, setIconVariant] = useState<IconVariant>("outline");
-	return (
-		<IconProvider variant={iconVariant}>
-			<Showcase
-				iconVariant={iconVariant}
-				onIconVariantChange={setIconVariant}
-			/>
-		</IconProvider>
-	);
-}
-
-function Showcase({
-	iconVariant,
-	onIconVariantChange,
-}: {
-	iconVariant: IconVariant;
-	onIconVariantChange: (variant: IconVariant) => void;
-}) {
 	return (
 		<div className="flex min-h-screen bg-background text-foreground">
 			<aside className="sticky top-0 hidden h-screen w-56 shrink-0 overflow-y-auto border-r border-border p-6 md:block">
@@ -3489,12 +3610,6 @@ function Showcase({
 						className="rounded-control px-3 py-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
 					>
 						Tokens
-					</a>
-					<a
-						href="#icons"
-						className="rounded-control px-3 py-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-					>
-						Icons
 					</a>
 					{components.map((c) => (
 						<a
@@ -3535,35 +3650,6 @@ function Showcase({
 									{t.name}
 								</div>
 							</div>
-						))}
-					</div>
-				</Section>
-
-				<Section
-					id="icons"
-					title="Icons"
-					description="IconProvider changes the icons in all components at once. Pick a style to see it on the whole page."
-				>
-					<div className="flex flex-wrap gap-2">
-						{iconVariants.map(({ value, label }) => (
-							<Button
-								key={value}
-								size="sm"
-								variant={
-									value === iconVariant
-										? "primary"
-										: "secondary"
-								}
-								aria-pressed={value === iconVariant}
-								onClick={() => onIconVariantChange(value)}
-							>
-								{label}
-							</Button>
-						))}
-					</div>
-					<div className="mt-8 flex flex-wrap gap-6">
-						{builtInIcons.map((name) => (
-							<Icon key={name} name={name} className="size-6" />
 						))}
 					</div>
 				</Section>

@@ -2,7 +2,7 @@ import { forwardRef, useId, useState } from "react";
 import { cn } from "../../lib/cn";
 import { Input, type InputProps } from "../Input";
 import { getPasswordStrength } from "./strength";
-import { Icon } from "../../icons/Icon";
+import { Icon } from "../Icon";
 
 export interface PasswordInputLabels {
 	show: string;

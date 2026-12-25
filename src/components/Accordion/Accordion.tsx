@@ -1,6 +1,6 @@
 import { useId, useState, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
-import { Icon } from "../../icons/Icon";
+import { Icon } from "../Icon";
 
 export interface AccordionItem {
 	/** Stałe id sekcji. */
@@ -119,6 +119,7 @@ export function Accordion({
 									)}
 								</span>
 								<Icon
+									strokeWidth={2}
 									name="chevron-down"
 									className={cn(
 										"size-4 shrink-0 text-muted-foreground transition-[rotate,color] duration-200 group-enabled:group-hover:text-foreground motion-reduce:transition-none",
