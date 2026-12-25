@@ -79,7 +79,7 @@ In the Next.js app router, a file that passes functions such as `onClick` needs 
 - **Data:** Chart, CodeBlock, ColorPalette, Stat, StatusLabel, StatusSummary, Table, Timeline, UptimeBar
 - **Overlays:** ConfirmDialog, Dialog, DropdownMenu, Popover, Sheet, Tooltip
 - **Feedback:** Alert, EmptyState, LoadingScreen, OfflineNotice, Progress, Skeleton, Toaster
-- **Website:** Banner, CookieConsent, Header, SiteFooter
+- **Website:** Banner, CookieConsent, Header, Hero, PageHeader, SectionHeader, SiteFooter
 
 To see them all, open [cornui.dev](https://cornui.dev). Every example has a preview and its code, in JSX and TypeScript. Under Blocks there are ready parts of a page to copy. To run that page on your computer, clone this repository:
 

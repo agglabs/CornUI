@@ -5,6 +5,7 @@ import { components } from "./demos";
 import { BrandBlocks } from "./blocks/brandColors";
 import { CookieBlocks } from "./blocks/cookies";
 import { ErrorBlocks } from "./blocks/errorPages";
+import { HeadingBlocks } from "./blocks/headings";
 import { FooterBlocks } from "./blocks/footers";
 import { HeaderBlocks } from "./blocks/header";
 import { Tokens } from "./tokens";
@@ -195,6 +196,17 @@ export const blocks: Page[] = [
 		render: () => <HeaderBlocks />,
 	},
 	{
+		id: "headings",
+		name: "Headings",
+		description:
+			"Titles for every place on a page. Each one says where to put it: the top of a page, a section in the middle, the end, or an admin panel.",
+		category: "Blocks",
+		icon: "text",
+		code: 'import { Hero, PageHeader, SectionHeader } from "cornui";',
+		folder: "Hero",
+		render: () => <HeadingBlocks />,
+	},
+	{
 		id: "banners",
 		name: "Banners",
 		description:
@@ -211,7 +223,7 @@ export const blocks: Page[] = [
 		description:
 			"The end of a page. Two for a website, one small for an admin panel. On a phone the columns move below each other.",
 		category: "Blocks",
-		icon: "text",
+		icon: "layers",
 		code: 'import { SiteFooter } from "cornui";',
 		folder: "SiteFooter",
 		render: () => <FooterBlocks />,

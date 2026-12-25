@@ -295,3 +295,9 @@ export {
 	type PaletteColor,
 } from "./components/ColorPalette";
 export { getContrast, getShades, type ColorFormat } from "./lib/color";
+export { Hero, type HeroProps } from "./components/Hero";
+export {
+	SectionHeader,
+	type SectionHeaderProps,
+} from "./components/SectionHeader";
+export { PageHeader, type PageHeaderProps } from "./components/PageHeader";
