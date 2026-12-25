@@ -413,7 +413,7 @@ const alertIcons: Exclude<NonNullable<AlertProps["icon"]>, never>[] = [
 	"error",
 ];
 
-function AlertMatrix() {
+function AlertDemo() {
 	return (
 		<div className="overflow-x-auto">
 			<table className="w-full border-separate border-spacing-y-3 text-left text-sm">
@@ -2564,8 +2564,8 @@ function CommandMenuDemo() {
 				Open menu
 			</Button>
 			<p className="mt-4 text-sm text-muted-foreground">
-				Press <Kbd keybind="mod+k" className="mx-1" /> to search the
-				components.
+				Press <Kbd keybind="mod+k" className="mx-1" /> to search all
+				pages.
 			</p>
 			<CommandMenu
 				open={open}
@@ -3364,61 +3364,73 @@ function FooterDemo() {
 	);
 }
 
+function ButtonDemo() {
+	return (
+		<>
+			<ButtonMatrix />
+			<ButtonIconMatrix />
+			<div className="mt-10 max-w-sm">
+				<h3 className="mb-2 text-base font-medium">fullWidth</h3>
+				<Button fullWidth>Full width</Button>
+			</div>
+		</>
+	);
+}
+
+function IconDemo() {
+	return (
+		<div className="grid grid-cols-3 gap-6 sm:grid-cols-5">
+			{iconNames.map((name) => (
+				<div
+					key={name}
+					className="flex flex-col items-center gap-3 text-center text-xs text-muted-foreground"
+				>
+					<Icon name={name} className="size-6 text-foreground" />
+					{name}
+				</div>
+			))}
+		</div>
+	);
+}
+
+function BadgeDemo() {
+	return (
+		<>
+			<BadgeMatrix />
+			<BadgeSizeMatrix />
+			<BadgeInteractive />
+		</>
+	);
+}
+
 export const components: ComponentEntry[] = [
 	{
 		id: "button",
 		name: "Button",
 		description:
 			"Button with variants (primary, secondary, outline, ghost, destructive), sizes (sm, md, lg), disabled state, focus preview, icons (left, right, icon only), loading and fullWidth.",
-		render: () => (
-			<>
-				<ButtonMatrix />
-				<ButtonIconMatrix />
-				<div className="mt-10 max-w-sm">
-					<h3 className="mb-2 text-base font-medium">fullWidth</h3>
-					<Button fullWidth>Full width</Button>
-				</div>
-			</>
-		),
+		render: () => <ButtonDemo />,
 	},
 	{
 		id: "icon",
 		name: "Icon",
 		description:
 			"Every icon by its name. They are all in one file, one line each.",
-		render: () => (
-			<div className="grid grid-cols-3 gap-6 sm:grid-cols-5">
-				{iconNames.map((name) => (
-					<div
-						key={name}
-						className="flex flex-col items-center gap-3 text-center text-xs text-muted-foreground"
-					>
-						<Icon name={name} className="size-6 text-foreground" />
-						{name}
-					</div>
-				))}
-			</div>
-		),
+		render: () => <IconDemo />,
 	},
 	{
 		id: "badge",
 		name: "Badge",
 		description:
 			"Rounded label. The status icon is chosen by name: info, success, warning, error, loading. A Badge can be a button (onClick) or a link (href).",
-		render: () => (
-			<>
-				<BadgeMatrix />
-				<BadgeSizeMatrix />
-				<BadgeInteractive />
-			</>
-		),
+		render: () => <BadgeDemo />,
 	},
 	{
 		id: "alert",
 		name: "Alert",
 		description:
 			"Message styled like buttons: primary, secondary, destructive variants; status icons; loading with a spinner.",
-		render: () => <AlertMatrix />,
+		render: () => <AlertDemo />,
 	},
 	{
 		id: "tooltip",

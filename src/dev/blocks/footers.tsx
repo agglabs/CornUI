@@ -1,17 +1,16 @@
-import { useState, type ReactNode } from "react";
-import { Button } from "../components/Button";
-import { Footer } from "../components/Footer";
+import { type ReactNode } from "react";
+import { Button } from "../../components/Button";
+import { Footer } from "../../components/Footer";
 import {
 	SiteFooter,
 	type SiteFooterColumn,
 	type SiteFooterSocial,
-} from "../components/SiteFooter";
-import { StatusLabel } from "../components/StatusLabel";
-import { Tooltip } from "../components/Tooltip";
-import { cn } from "../lib/cn";
+} from "../../components/SiteFooter";
+import { StatusLabel } from "../../components/StatusLabel";
+import { Tooltip } from "../../components/Tooltip";
 import { AgglabsSketch } from "./AgglabsSketch";
-import { DeviceSwitch } from "./DeviceSwitch";
-import { agglabsHeader, agglabsLogo, PageBody } from "./headerTemplates";
+import { Block } from "./Block";
+import { agglabsLogo, PageBody, WebsiteHeader } from "./header";
 import { PreviewFrame } from "./PreviewFrame";
 
 const here = "#footers";
@@ -117,121 +116,105 @@ const status = (
 	</Tooltip>
 );
 
-function Preview({
-	title,
-	description,
-	page = false,
-	children,
-}: {
-	title: string;
-	description: string;
-	/** Cała strona do przewijania zamiast samej stopki. */
-	page?: boolean;
-	children: ReactNode;
-}) {
-	const [phone, setPhone] = useState(false);
+export function WebsiteFooter() {
 	return (
-		<section aria-label={title}>
-			<div className="flex flex-wrap items-end justify-between gap-3">
-				<div>
-					<h2 className="font-medium">{title}</h2>
-					<p className="mt-1 text-sm text-muted-foreground">
-						{description}
-					</p>
-				</div>
-				<DeviceSwitch phone={phone} onChange={setPhone} />
-			</div>
-			{page ? (
-				<PreviewFrame
-					key={String(phone)}
-					label={`${title} preview`}
-					height={760}
-					className={cn("mt-4", phone && "max-w-[390px]")}
-				>
-					{agglabsHeader}
-					<PageBody />
-					{children}
-				</PreviewFrame>
-			) : (
-				<div
-					className={cn(
-						"mt-4 overflow-hidden rounded-panel border border-border *:border-t-0",
-						phone && "max-w-[390px]",
-					)}
-				>
-					{children}
-				</div>
-			)}
-		</section>
+		<SiteFooter
+			company={company}
+			logo={agglabsLogo}
+			logoHref={here}
+			logoLabel="agglabs"
+			description="Building technology for a more secure future."
+			columns={columns}
+			status={status}
+			socials={socials}
+			since={2023}
+			wordmark={<AgglabsSketch company={company} />}
+		/>
 	);
 }
 
-export function FooterTemplates() {
+export function LargeWebsiteFooter() {
+	return (
+		<SiteFooter
+			company={company}
+			title="Technology for a more secure future."
+			action={
+				<>
+					<Button>Get in touch</Button>
+					<Button variant="outline">See products</Button>
+				</>
+			}
+			columns={[
+				{ label: "Products", links: products },
+				{
+					label: "Company",
+					links: links("About us", "Newsroom", "Careers"),
+				},
+				{
+					label: "Developers",
+					links: links("Documentation", "Integrations"),
+				},
+				{
+					label: "Legal",
+					links: links("Terms of Service", "Privacy Policy"),
+				},
+			]}
+			status={status}
+			socials={socials}
+			since={2023}
+			wordmark={<AgglabsSketch company={company} />}
+		/>
+	);
+}
+
+export function PanelFooter() {
+	return (
+		<Footer
+			company={company}
+			description="Building technology for a more secure future."
+			links={links("Privacy Policy", "Terms of Service")}
+		/>
+	);
+}
+
+/** Cała strona do przewijania, bo logo odsłania się dopiero na końcu. */
+const page = (footer: ReactNode) => (
+	<PreviewFrame label="Footer preview" height={760}>
+		<WebsiteHeader />
+		<PageBody />
+		{footer}
+	</PreviewFrame>
+);
+
+export function FooterBlocks() {
 	return (
 		<div className="space-y-14">
-			<Preview
+			<Block
 				title="Website"
 				description="All links in columns, with the latest news. Scroll to the end to uncover the logo."
-				page
+				source="WebsiteFooter"
+				devices
 			>
-				<SiteFooter
-					company={company}
-					logo={agglabsLogo}
-					logoHref={here}
-					logoLabel="agglabs"
-					description="Building technology for a more secure future."
-					columns={columns}
-					status={status}
-					socials={socials}
-					since={2023}
-					wordmark={<AgglabsSketch company={company} />}
-				/>
-			</Preview>
-			<Preview
+				{page(<WebsiteFooter />)}
+			</Block>
+			<Block
 				title="Website, large"
 				description="The same, with a large heading and buttons above the links."
-				page
+				source="LargeWebsiteFooter"
+				devices
 			>
-				<SiteFooter
-					company={company}
-					title="Technology for a more secure future."
-					action={
-						<>
-							<Button>Get in touch</Button>
-							<Button variant="outline">See products</Button>
-						</>
-					}
-					columns={[
-						{ label: "Products", links: products },
-						{
-							label: "Company",
-							links: links("About us", "Newsroom", "Careers"),
-						},
-						{
-							label: "Developers",
-							links: links("Documentation", "Integrations"),
-						},
-						{
-							label: "Legal",
-							links: links("Terms of Service", "Privacy Policy"),
-						},
-					]}
-					status={status}
-					socials={socials}
-					since={2023}
-					wordmark={<AgglabsSketch company={company} />}
-				/>
-			</Preview>
-			<Preview
+				{page(<LargeWebsiteFooter />)}
+			</Block>
+			<Block
 				title="Admin panel"
 				description="Small, for the bottom of an app."
+				source="PanelFooter"
+				devices
 			>
-				<Footer
-					company={company}
-					description="Building technology for a more secure future."
-					links={links("Privacy Policy", "Terms of Service")}
-				/>
-			</Preview>
+				<div className="overflow-hidden rounded-panel border border-border *:border-t-0">
+					<PanelFooter />
+				</div>
+			</Block>
 		</div>
 	);
 }

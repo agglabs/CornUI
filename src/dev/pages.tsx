@@ -1,11 +1,11 @@
 import { type ReactNode } from "react";
 import { type IconName } from "../components/Icon";
-import { BannerTemplates } from "./bannerTemplates";
+import { BannerBlocks } from "./blocks/banners";
 import { components } from "./demos";
-import { CookieTemplates } from "./cookieTemplates";
-import { ErrorTemplates } from "./errorTemplates";
-import { FooterTemplates } from "./footerTemplates";
-import { HeaderTemplates } from "./headerTemplates";
+import { CookieBlocks } from "./blocks/cookies";
+import { ErrorBlocks } from "./blocks/errorPages";
+import { FooterBlocks } from "./blocks/footers";
+import { HeaderBlocks } from "./blocks/header";
 import { Tokens } from "./tokens";
 
 export interface Page {
@@ -18,6 +18,8 @@ export interface Page {
 	code?: string;
 	/** Folder w `src/components`. */
 	folder?: string;
+	/** Nazwa przykładu do pokazania w „Code”. Bloki mają własny przełącznik przy każdym układzie. */
+	source?: string;
 	render: () => ReactNode;
 }
 
@@ -28,6 +30,7 @@ export interface Category {
 	pages: Page[];
 }
 
+/** Kategorie od najczęściej używanych. W każdej komponenty są alfabetycznie. */
 const groups: {
 	name: string;
 	description: string;
@@ -35,32 +38,57 @@ const groups: {
 	ids: string[];
 }[] = [
 	{
+		name: "General",
+		description: "Small pieces you use everywhere.",
+		icon: "star",
+		ids: [
+			"avatar",
+			"badge",
+			"button",
+			"card",
+			"kbd",
+			"separator",
+			"sso-button",
+		],
+	},
+	{
 		name: "Layout",
 		description: "The frame of an admin panel.",
 		icon: "dashboard",
-		ids: ["app-shell", "sidebar", "navbar", "footer", "card", "separator"],
+		ids: ["app-shell", "footer", "navbar", "sidebar"],
 	},
 	{
-		name: "Forms",
-		description: "Fields with labels, hints and errors.",
-		icon: "sliders",
+		name: "Navigation",
+		description: "Ways to move around.",
+		icon: "arrow-up-right",
+		ids: ["accordion", "command-menu", "pagination", "stepper", "tabs"],
+	},
+	{
+		name: "Inputs",
+		description: "Fields people type or drop things into.",
+		icon: "text",
 		ids: [
-			"input",
-			"password-input",
 			"code-input",
+			"file-upload",
+			"input",
 			"number-input",
+			"password-input",
 			"tag-input",
 			"textarea",
-			"select",
-			"combobox",
+		],
+	},
+	{
+		name: "Choices",
+		description: "Picking from what is there.",
+		icon: "sliders",
+		ids: [
 			"checkbox",
-			"radio",
-			"switch",
-			"slider",
+			"combobox",
 			"date-picker",
-			"file-upload",
-			"sso-button",
-			"form",
+			"radio",
+			"select",
+			"slider",
+			"switch",
 		],
 	},
 	{
@@ -68,18 +96,15 @@ const groups: {
 		description: "Tables, charts and numbers.",
 		icon: "server",
 		ids: [
-			"table",
-			"server-table",
-			"pagination",
-			"stat",
 			"chart",
-			"uptime-bar",
+			"code-block",
+			"stat",
 			"status-label",
 			"status-summary",
+			"table",
+			"server-table",
 			"timeline",
-			"code-block",
-			"badge",
-			"avatar",
+			"uptime-bar",
 		],
 	},
 	{
@@ -87,12 +112,11 @@ const groups: {
 		description: "Windows and menus above the page.",
 		icon: "layers",
 		ids: [
-			"dialog",
 			"confirm-dialog",
-			"sheet",
-			"popover",
+			"dialog",
 			"dropdown",
-			"command-menu",
+			"popover",
+			"sheet",
 			"tooltip",
 		],
 	},
@@ -102,19 +126,13 @@ const groups: {
 		icon: "info",
 		ids: [
 			"alert",
-			"toast",
+			"empty-state",
+			"loading-screen",
+			"offline-notice",
 			"progress",
 			"skeleton",
-			"loading-screen",
-			"empty-state",
-			"offline-notice",
+			"toast",
 		],
-	},
-	{
-		name: "Navigation",
-		description: "Actions and moving around.",
-		icon: "arrow-up-right",
-		ids: ["button", "kbd", "tabs", "accordion", "stepper"],
 	},
 ];
 
@@ -132,6 +150,7 @@ function toPage(id: string, category: string, icon: IconName): Page {
 	const names = imports[id]?.names ?? entry.name;
 	return {
 		...entry,
+		source: `#${id}`,
 		category,
 		icon,
 		code: names ? `import { ${names} } from "cornui";` : undefined,
@@ -159,68 +178,69 @@ export const basics: Page[] = [
 ];
 
 /** Gotowe układy z komponentów, do skopiowania. */
-export const templates: Page[] = [
-	{
-		id: "banners",
-		name: "Banners",
-		description:
-			"Announcement bars above the header. The header moves down to make room and goes back up when the bar is closed. Scroll inside a preview to see it.",
-		category: "Templates",
-		icon: "asterisk",
-		code: 'import { Banner } from "cornui";',
-		folder: "Banner",
-		render: () => <BannerTemplates />,
-	},
+export const blocks: Page[] = [
 	{
 		id: "header",
 		name: "Header",
 		description:
 			"The top of a website with a menu that opens on hover. Main products sit on the left, other links on the side. On a phone it becomes a full menu.",
-		category: "Templates",
+		category: "Blocks",
 		icon: "menu",
 		code: 'import { Header } from "cornui";',
 		folder: "Header",
-		render: () => <HeaderTemplates />,
+		render: () => <HeaderBlocks />,
+	},
+	{
+		id: "banners",
+		name: "Banners",
+		description:
+			"Announcement bars above the header. The header moves down to make room and goes back up when the bar is closed. Scroll inside a preview to see it.",
+		category: "Blocks",
+		icon: "asterisk",
+		code: 'import { Banner } from "cornui";',
+		folder: "Banner",
+		render: () => <BannerBlocks />,
 	},
 	{
 		id: "footers",
 		name: "Footers",
 		description:
 			"The end of a page. Two for a website, one small for an admin panel. On a phone the columns move below each other.",
-		category: "Templates",
+		category: "Blocks",
 		icon: "text",
 		code: 'import { SiteFooter } from "cornui";',
 		folder: "SiteFooter",
-		render: () => <FooterTemplates />,
+		render: () => <FooterBlocks />,
 	},
 	{
 		id: "cookies",
 		name: "Cookies",
 		description:
 			"Consent for cookies in five looks. Nothing optional is on until someone agrees, and rejecting is as easy as accepting.",
-		category: "Templates",
+		category: "Blocks",
 		icon: "check-circle",
 		code: 'import { CookieConsent } from "cornui";',
 		folder: "CookieConsent",
-		render: () => <CookieTemplates />,
+		render: () => <CookieBlocks />,
 	},
 	{
 		id: "error-pages",
 		name: "Error pages",
 		description:
 			"Whole pages for when something is missing, closed or offline. Each one says what happened and offers a way out.",
-		category: "Templates",
+		category: "Blocks",
 		icon: "warning",
 		code: 'import { EmptyState } from "cornui";',
 		folder: "EmptyState",
-		render: () => <ErrorTemplates />,
+		render: () => <ErrorBlocks />,
 	},
+	{ ...toPage("form", "Blocks", "sliders"), name: "Form" },
 ];
 
 export const pages: Page[] = [
 	...basics,
 	...categories.flatMap((category) => category.pages),
-	...templates,
+	...blocks,
 ];
 
 // Nowy przykład bez kategorii byłby niewidoczny w menu.

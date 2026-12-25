@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { useYear } from "../lib/useYear";
+import { useYear } from "../../lib/useYear";
 
 /** Logo agglabs: znak i litery jako linie, w wymiarach pliku images/agglabs.png. */
 const MARK =

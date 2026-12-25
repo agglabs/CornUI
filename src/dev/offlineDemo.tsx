@@ -4,8 +4,8 @@ import { Header } from "../components/Header";
 import { OfflineNotice } from "../components/OfflineNotice";
 import { Switch } from "../components/Switch";
 import { Example } from "./Example";
-import { agglabsLogo, PageBody } from "./headerTemplates";
-import { PreviewFrame } from "./PreviewFrame";
+import { agglabsLogo, PageBody } from "./blocks/header";
+import { PreviewFrame } from "./blocks/PreviewFrame";
 
 const here = "#offline-notice";
 

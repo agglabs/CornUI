@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { cn } from "../lib/cn";
+import { cn } from "../../lib/cn";
 
 /**
  * Mała strona w ramce. `transform` sprawia, że elementy `fixed` trzymają się ramki,

@@ -71,14 +71,17 @@ In the Next.js app router, a file that passes functions such as `onClick` needs 
 
 ## Components
 
-- **Layout:** AppShell, Sidebar, Navbar, Header, Banner, Footer, SiteFooter, Card, Separator
-- **Forms:** Input, PasswordInput, CodeInput, NumberInput, TagInput, Textarea, Select, Combobox, Checkbox, RadioGroup, Switch, Slider, RangeSlider, DatePicker, DateRangePicker, FileUpload, SsoButton
-- **Data:** Table, Pagination, Stat, Chart, UptimeBar, StatusLabel, StatusSummary, Timeline, CodeBlock, Badge, Avatar
-- **Overlays:** Dialog, ConfirmDialog, CookieConsent, Sheet, Popover, DropdownMenu, CommandMenu, Tooltip, Toaster
-- **Feedback:** Alert, Progress, Skeleton, LoadingScreen, EmptyState, OfflineNotice, Sketch
-- **Navigation:** Button, Kbd, Tabs, Accordion, Stepper
+- **General:** Avatar, Badge, Button, Card, Icon, Kbd, Separator, Sketch, SsoButton
+- **Layout:** AppShell, Footer, Navbar, Sidebar
+- **Navigation:** Accordion, CommandMenu, Pagination, Stepper, Tabs
+- **Inputs:** CodeInput, FileUpload, Input, NumberInput, PasswordInput, TagInput, Textarea
+- **Choices:** Checkbox, Combobox, DatePicker, DateRangePicker, RadioGroup, RangeSlider, Select, Slider, Switch
+- **Data:** Chart, CodeBlock, Stat, StatusLabel, StatusSummary, Table, Timeline, UptimeBar
+- **Overlays:** ConfirmDialog, Dialog, DropdownMenu, Popover, Sheet, Tooltip
+- **Feedback:** Alert, EmptyState, LoadingScreen, OfflineNotice, Progress, Skeleton, Toaster
+- **Website:** Banner, CookieConsent, Header, SiteFooter
 
-To see them all with examples, open [cornui.dev](https://cornui.dev). To run that page on your computer, clone this repository:
+To see them all, open [cornui.dev](https://cornui.dev). Every example has a preview and its code. Under Blocks there are ready parts of a page to copy. To run that page on your computer, clone this repository:
 
 ```bash
 npm install

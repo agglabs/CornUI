@@ -2,7 +2,6 @@ import {
 	forwardRef,
 	type HTMLAttributes,
 	type MouseEvent,
-	type ReactNode,
 	type Ref,
 } from "react";
 import { cva, type VariantProps } from "class-variance-authority";

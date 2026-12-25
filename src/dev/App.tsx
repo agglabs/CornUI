@@ -12,7 +12,8 @@ import { Sidebar, type SidebarSection } from "../components/Sidebar";
 import { Toaster } from "../components/Toast";
 import { GitHubButton, REPO_URL } from "./github";
 import { CodeLine, Home } from "./Home";
-import { basics, categories, pages, templates, type Page } from "./pages";
+import { SourceCode, ViewSwitch, type View } from "./SourceCode";
+import { basics, categories, pages, blocks, type Page } from "./pages";
 
 const HOME = "home";
 
@@ -69,8 +70,8 @@ const sectionsFor = (current: string): SidebarSection[] => [
 		})),
 	},
 	{
-		label: "Templates",
-		items: templates.map((page) => toItem(page, current)),
+		label: "Blocks",
+		items: blocks.map((page) => toItem(page, current)),
 	},
 ];
 
@@ -111,6 +112,7 @@ function ComponentPage({ page }: { page: Page }) {
 	const index = pages.indexOf(page);
 	const previous = pages[index - 1];
 	const next = pages[index + 1];
+	const [view, setView] = useState<View>("preview");
 	return (
 		<article className="mx-auto max-w-page py-6">
 			<div className="text-sm text-muted-foreground">{page.category}</div>
@@ -138,10 +140,24 @@ function ComponentPage({ page }: { page: Page }) {
 				</div>
 			)}
 			<div className="mt-10 border-t border-border pt-10">
+				{page.source && (
+					<div className="mb-10 flex">
+						<ViewSwitch
+							label={page.name}
+							view={view}
+							onChange={setView}
+						/>
+					</div>
+				)}
+				{page.source && view === "code" && (
+					<SourceCode name={page.source} />
+				)}
 				{/* Przykłady Sidebar i Navbar nie mogą sterować menu tej strony. */}
-				<AppShellContext.Provider value={null}>
-					{page.render()}
-				</AppShellContext.Provider>
+				<div hidden={view === "code"}>
+					<AppShellContext.Provider value={null}>
+						{page.render()}
+					</AppShellContext.Provider>
+				</div>
 			</div>
 			<nav
 				aria-label="Previous and next"

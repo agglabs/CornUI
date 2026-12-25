@@ -7,7 +7,7 @@ import { Sketch } from "../components/Sketch";
 import { Stat } from "../components/Stat";
 import { toast } from "../components/Toast";
 import { GitHubButton, REPO_URL, useStars } from "./github";
-import { categories, pages } from "./pages";
+import { blocks, categories, pages } from "./pages";
 
 /** Jeden wiersz kodu z przyciskiem kopiowania. */
 export function CodeLine({ code }: { code: string }) {
@@ -129,6 +129,39 @@ export function Home() {
 							</Card>
 						))}
 					</div>
+				</section>
+
+				<section>
+					<h2 className="text-2xl font-medium tracking-tight">
+						Blocks
+					</h2>
+					<p className="mt-2 text-muted-foreground">
+						Ready parts of a page. See the preview, then copy the
+						code.
+					</p>
+					<ul className="mt-6 grid gap-4 @xl:grid-cols-2 @4xl:grid-cols-3">
+						{blocks.map((page) => (
+							<li key={page.id}>
+								<a
+									href={`#${page.id}`}
+									className="flex h-full items-start gap-3 rounded-panel border border-border bg-surface p-6 transition-colors hover:border-border-control focus-visible:outline-2 focus-visible:outline-primary"
+								>
+									<Icon
+										name={page.icon}
+										className="mt-0.5 size-5 shrink-0"
+									/>
+									<span>
+										<span className="block font-medium">
+											{page.name}
+										</span>
+										<span className="mt-1 line-clamp-2 text-sm text-muted-foreground">
+											{page.description}
+										</span>
+									</span>
+								</a>
+							</li>
+						))}
+					</ul>
 				</section>
 
 				<section className="flex flex-wrap items-center justify-between gap-6 border-t border-border py-10">

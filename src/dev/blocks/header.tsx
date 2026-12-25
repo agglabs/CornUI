@@ -1,16 +1,15 @@
-import { Fragment, useState, type ReactNode } from "react";
-import { Button } from "../components/Button";
+import { useState } from "react";
+import { Button } from "../../components/Button";
 import {
 	DropdownMenu,
 	type DropdownMenuItem,
-} from "../components/DropdownMenu";
-import { Header, type HeaderItem } from "../components/Header";
-import { Icon } from "../components/Icon";
-import { Select } from "../components/Select";
-import { toast } from "../components/Toast";
-import { cn } from "../lib/cn";
+} from "../../components/DropdownMenu";
+import { Header, type HeaderItem } from "../../components/Header";
+import { Icon } from "../../components/Icon";
+import { Select } from "../../components/Select";
+import { toast } from "../../components/Toast";
 import { banners } from "./banners";
-import { DeviceSwitch } from "./DeviceSwitch";
+import { Block } from "./Block";
 import { PreviewFrame } from "./PreviewFrame";
 import accretion from "./images/accretion.webp";
 import agglabs from "./images/agglabs.png";
@@ -20,61 +19,6 @@ import zerotrust from "./images/zerotrust.webp";
 
 const HEIGHT = 840;
 const NO_BANNER = "none";
-
-/** Strona w prawdziwym rozmiarze, na komputerze albo telefonie. */
-function DevicePreview({ children }: { children: ReactNode }) {
-	const [phone, setPhone] = useState(false);
-	const [selected, setSelected] = useState(NO_BANNER);
-	const banner = banners.find(({ value }) => value === selected);
-
-	// Lista wraca na „No banner” dopiero, gdy pasek skończy się zwijać.
-	const onDismiss = () =>
-		setTimeout(
-			() =>
-				setSelected((current) =>
-					current === selected ? NO_BANNER : current,
-				),
-			300,
-		);
-
-	return (
-		<section>
-			<div className="flex flex-wrap items-center justify-between gap-3">
-				<DeviceSwitch phone={phone} onChange={setPhone} />
-				<div className="w-60">
-					<Select
-						size="sm"
-						fullWidth
-						aria-label="Banner"
-						value={selected}
-						onValueChange={setSelected}
-						options={[
-							{ value: NO_BANNER, label: "No banner" },
-							...banners.map(({ value, title }) => ({
-								value,
-								label: title,
-								group: "Banners",
-							})),
-						]}
-					/>
-				</div>
-			</div>
-			<PreviewFrame
-				key={String(phone)}
-				label="Header preview"
-				height={HEIGHT}
-				className={cn("mt-4", phone && "max-w-[390px]")}
-			>
-				{banner && (
-					<Fragment key={banner.value}>
-						{banner.render({ href: here, onDismiss })}
-					</Fragment>
-				)}
-				{children}
-			</PreviewFrame>
-		</section>
-	);
-}
 
 export function PageBody() {
 	return (
@@ -308,22 +252,71 @@ const actions = (
 	</>
 );
 
-export const agglabsHeader = (
-	<Header
-		logo={agglabsLogo}
-		logoLabel="agglabs menu"
-		logoItems={logoItems}
-		items={items}
-		actions={actions}
-		cta={<Button size="sm">Get in touch</Button>}
-	/>
-);
-
-export function HeaderTemplates() {
+export function WebsiteHeader() {
 	return (
-		<DevicePreview>
-			{agglabsHeader}
-			<PageBody />
-		</DevicePreview>
+		<Header
+			logo={agglabsLogo}
+			logoLabel="agglabs menu"
+			logoItems={logoItems}
+			items={items}
+			actions={actions}
+			cta={<Button size="sm">Get in touch</Button>}
+		/>
+	);
+}
+
+/** Header z paskiem do wyboru. */
+export function HeaderBlocks() {
+	const [selected, setSelected] = useState(NO_BANNER);
+	const banner = banners.find(({ value }) => value === selected);
+
+	// Lista wraca na „No banner” dopiero, gdy pasek skończy się zwijać.
+	const onDismiss = () =>
+		setTimeout(
+			() =>
+				setSelected((current) =>
+					current === selected ? NO_BANNER : current,
+				),
+			300,
+		);
+
+	return (
+		<Block
+			title="Website"
+			description="Hover the menu, or open the logo menu on the left."
+			source="WebsiteHeader"
+			devices
+			actions={
+				<div className="w-52">
+					<Select
+						size="sm"
+						fullWidth
+						aria-label="Banner"
+						value={selected}
+						onValueChange={setSelected}
+						options={[
+							{ value: NO_BANNER, label: "No banner" },
+							...banners.map(({ value, title }) => ({
+								value,
+								label: title,
+								group: "Banners",
+							})),
+						]}
+					/>
+				</div>
+			}
+		>
+			<PreviewFrame label="Header preview" height={HEIGHT}>
+				{banner && (
+					<banner.Banner
+						key={banner.value}
+						href={here}
+						onDismiss={onDismiss}
+					/>
+				)}
+				<WebsiteHeader />
+				<PageBody />
+			</PreviewFrame>
+		</Block>
 	);
 }

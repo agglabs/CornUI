@@ -256,6 +256,7 @@ export {
 	type OfflineNoticeProps,
 } from "./components/OfflineNotice";
 export { useOnline } from "./lib/useOnline";
+export { useYear } from "./lib/useYear";
 export { EmptyState, type EmptyStateProps } from "./components/EmptyState";
 export {
 	SsoButton,
