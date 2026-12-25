@@ -6,9 +6,12 @@ export { Button, buttonVariants, type ButtonProps } from "./components/Button";
 export { cn } from "./lib/cn";
 export {
 	IconProvider,
+	createIcon,
 	type IconProviderProps,
+	type IconSvgProps,
 	type IconVariant,
 } from "./icons/Icon";
+export type { IconShapes } from "./icons/lunicons";
 export {
 	Badge,
 	badgeVariants,

@@ -77,3 +77,13 @@ export function IconShape({
 export function Icon({ name, ...props }: IconSvgProps & { name: IconName }) {
 	return <IconShape shape={shapes[name]} {...props} />;
 }
+
+/**
+ * Tworzy ikonę z własnego rysunku, która zmienia wygląd razem z `IconProvider`.
+ * Rysunek to zawartość `<svg viewBox="0 0 24 24">`. Nie podawaj w nim tekstu od użytkowników.
+ */
+export function createIcon(shape: IconShapes) {
+	return function CustomIcon(props: IconSvgProps) {
+		return <IconShape shape={shape} {...props} />;
+	};
+}

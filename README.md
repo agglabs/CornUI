@@ -140,6 +140,17 @@ Icons inside the components are outlined by default. Wrap your app in `IconProvi
 
 `variant` is `outline`, `solid` or `two-tone`. Arrows, check marks and close buttons are always lines.
 
+Use `createIcon` for your own icons, so they follow the same setting. Each style is the content of a 24×24 SVG. A missing style falls back to `outline`.
+
+```tsx
+const FlagIcon = createIcon({
+	outline: "<path d='M5 21V4h13l-3 4 3 4H5'/>",
+	solid: "<path d='M4 3h16l-4 5 4 5H6v8H4Z'/>",
+});
+```
+
+The text goes into the page as HTML, so never build it from user input.
+
 ## Good to know
 
 - FileUpload only picks files. Your app sends them and passes the progress through `getStatus`.
