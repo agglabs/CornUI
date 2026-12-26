@@ -6,6 +6,7 @@ import { BrandBlocks } from "./blocks/brandColors";
 import { CookieBlocks } from "./blocks/cookies";
 import { DocsBlocks } from "./blocks/docs";
 import { ErrorBlocks } from "./blocks/errorPages";
+import { HomeBlocks } from "./blocks/home";
 import { HeadingBlocks } from "./blocks/headings";
 import { LegalBlocks } from "./blocks/legal";
 import { NewsroomBlocks } from "./blocks/newsroom";
@@ -171,6 +172,22 @@ const groups: {
 	},
 	{
 		area: "Websites",
+		name: "Sections",
+		description: "Parts of a home page or a product page.",
+		icon: "layers",
+		ids: [
+			"blueprint",
+			"call-to-action",
+			"feature-grid",
+			"feature-split",
+			"hero",
+			"logo-row",
+			"number-row",
+			"testimonials",
+		],
+	},
+	{
+		area: "Websites",
 		name: "Docs",
 		description: "Pages that explain your product or API.",
 		icon: "file",
@@ -263,6 +280,17 @@ const WEBSITE_BLOCKS = ["Websites", "Blocks"];
 const SHOP_BLOCKS = ["Shops", "Blocks"];
 
 const websiteBlocks: Page[] = [
+	{
+		id: "home-page",
+		name: "Home page",
+		description:
+			"A whole home page made of ready sections. The texts, numbers and quotes are examples to change.",
+		path: WEBSITE_BLOCKS,
+		icon: "home",
+		code: 'import { CallToAction, FeatureGrid, FeatureSplit, Hero } from "cornui";',
+		folder: "Hero",
+		render: () => <HomeBlocks />,
+	},
 	{
 		id: "header",
 		name: "Header",

@@ -16,6 +16,10 @@ export interface HeroProps {
 	 * np. produkt. `cover`: tekst na obrazku, np. premiera.
 	 */
 	layout?: "center" | "left" | "split" | "cover";
+	/** Tło pod tekstem, np. Blueprint. W `cover` tłem jest `media`. */
+	background?: ReactNode;
+	/** Na cały ekran pod headerem. Tekst stoi na środku wysokości. */
+	fullHeight?: boolean;
 	/** Poziom nagłówka. Domyślnie 1, bo to tytuł całej strony. */
 	headingLevel?: 1 | 2 | 3;
 	className?: string;
@@ -28,6 +32,10 @@ const titleSizes = {
 	cover: "text-5xl @3xl:text-7xl",
 };
 
+/** Wysokość ekranu bez headera i paska nad nim. */
+const screenClass =
+	"min-h-[calc(var(--viewport-height,100dvh)-4rem-var(--banner-height,0px))]";
+
 /** Duży tytuł na samej górze strony internetowej. Jeden na stronę. */
 export function Hero({
 	eyebrow,
@@ -35,7 +43,9 @@ export function Hero({
 	description,
 	actions,
 	media,
+	background,
 	layout = "center",
+	fullHeight = false,
 	headingLevel = 1,
 	className,
 }: HeroProps) {
@@ -100,19 +110,36 @@ export function Hero({
 					{media}
 				</div>
 				<div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/35 to-black/10" />
-				<div className="relative mx-auto flex min-h-[min(44rem,var(--viewport-height,100dvh))] max-w-page flex-col justify-end px-4 pb-12 pt-32 @4xl:px-6 @4xl:pb-16">
+				<div
+					className={cn(
+						"relative mx-auto flex max-w-page flex-col justify-end px-4 pb-12 pt-32 @4xl:px-6 @4xl:pb-16",
+						fullHeight
+							? screenClass
+							: "min-h-[min(44rem,var(--viewport-height,100dvh))]",
+					)}
+				>
 					{text}
 				</div>
 			</section>
 		);
 
 	return (
-		<section className={cn("@container w-full text-foreground", className)}>
+		<section
+			className={cn(
+				"@container relative w-full overflow-hidden text-foreground",
+				className,
+			)}
+		>
+			{background}
 			<div
 				className={cn(
-					"mx-auto max-w-page px-4 py-16 @4xl:px-6 @4xl:py-24",
+					"relative mx-auto max-w-page px-4 py-16 @4xl:px-6 @4xl:py-24",
 					center && "text-center",
 					split && "grid items-center gap-12 @3xl:grid-cols-2",
+					fullHeight && [
+						screenClass,
+						!split && "flex flex-col justify-center",
+					],
 				)}
 			>
 				{text}

@@ -406,3 +406,33 @@ export {
 	type ArticleAuthor,
 	type ArticleLayoutProps,
 } from "./components/ArticleLayout";
+export { Blueprint, type BlueprintProps } from "./components/Blueprint";
+export {
+	CallToAction,
+	type CallToActionProps,
+} from "./components/CallToAction";
+export {
+	FeatureGrid,
+	type Feature,
+	type FeatureGridProps,
+} from "./components/FeatureGrid";
+export {
+	FeatureSplit,
+	type FeaturePoint,
+	type FeatureSplitProps,
+} from "./components/FeatureSplit";
+export {
+	LogoRow,
+	type LogoItem,
+	type LogoRowProps,
+} from "./components/LogoRow";
+export {
+	NumberRow,
+	type NumberItem,
+	type NumberRowProps,
+} from "./components/NumberRow";
+export {
+	Testimonials,
+	type Testimonial,
+	type TestimonialsProps,
+} from "./components/Testimonials";

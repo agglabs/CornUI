@@ -43,6 +43,7 @@ import {
 import { CodeBlockDemo, NumberInputDemo, TagInputDemo } from "./inputDemos";
 import { docsComponents } from "./docsDemos";
 import { newsComponents } from "./newsDemos";
+import { sectionComponents } from "./sectionDemos";
 import { shopComponents } from "./shopDemos";
 import { OfflineNoticeDemo } from "./offlineDemo";
 import { SketchDemo } from "./sketchDemos";
@@ -3818,5 +3819,6 @@ export const components: ComponentEntry[] = [
 	},
 	...docsComponents,
 	...newsComponents,
+	...sectionComponents,
 	...shopComponents,
 ];
