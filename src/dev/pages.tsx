@@ -4,6 +4,7 @@ import { BannerBlocks } from "./blocks/banners";
 import { components } from "./demos";
 import { BrandBlocks } from "./blocks/brandColors";
 import { CookieBlocks } from "./blocks/cookies";
+import { DocsBlocks } from "./blocks/docs";
 import { ErrorBlocks } from "./blocks/errorPages";
 import { HeadingBlocks } from "./blocks/headings";
 import { FooterBlocks } from "./blocks/footers";
@@ -167,6 +168,13 @@ const groups: {
 		],
 	},
 	{
+		area: "Websites",
+		name: "Docs",
+		description: "Pages that explain your product or API.",
+		icon: "file",
+		ids: ["api-endpoint", "docs-layout", "table-of-contents"],
+	},
+	{
 		area: "Shops",
 		name: "Products",
 		description: "Showing what you sell and choosing the right version.",
@@ -208,6 +216,7 @@ const imports: Record<string, { names?: string; folder?: string }> = {
 	toast: { names: "Toaster, toast" },
 	"server-table": { names: "Table, useServerTable", folder: "Table" },
 	form: { names: "" },
+	"docs-layout": { names: "DocsHeading, DocsLayout" },
 	"cart-sheet": { names: "CartSheet, useCart" },
 	rating: { names: "Rating, RatingInput" },
 };
@@ -309,6 +318,17 @@ const websiteBlocks: Page[] = [
 		code: 'import { ColorPalette, getShades } from "cornui";',
 		folder: "ColorPalette",
 		render: () => <BrandBlocks />,
+	},
+	{
+		id: "docs",
+		name: "Documentation",
+		description:
+			"A whole documentation: a menu, search, code to copy and a list of headings. Each page is one small function.",
+		path: WEBSITE_BLOCKS,
+		icon: "file",
+		code: 'import { ApiEndpoint, DocsHeading, DocsLayout } from "cornui";',
+		folder: "DocsLayout",
+		render: () => <DocsBlocks />,
 	},
 	{
 		id: "error-pages",

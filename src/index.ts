@@ -367,3 +367,22 @@ export {
 } from "./components/Rating";
 export { Reviews, type Review, type ReviewsProps } from "./components/Reviews";
 export { NotifyMe, type NotifyMeProps } from "./components/NotifyMe";
+export {
+	DocsHeading,
+	DocsLayout,
+	type DocsGroup,
+	type DocsHeadingProps,
+	type DocsLayoutProps,
+	type DocsLink,
+} from "./components/DocsLayout";
+export {
+	TableOfContents,
+	type TableOfContentsProps,
+	type TocItem,
+} from "./components/TableOfContents";
+export {
+	ApiEndpoint,
+	type ApiEndpointProps,
+	type ApiMethod,
+	type ApiParam,
+} from "./components/ApiEndpoint";

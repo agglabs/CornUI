@@ -41,6 +41,7 @@ import {
 	ColorSwatchesDemo,
 } from "./colorDemos";
 import { CodeBlockDemo, NumberInputDemo, TagInputDemo } from "./inputDemos";
+import { docsComponents } from "./docsDemos";
 import { shopComponents } from "./shopDemos";
 import { OfflineNoticeDemo } from "./offlineDemo";
 import { SketchDemo } from "./sketchDemos";
@@ -3814,5 +3815,6 @@ export const components: ComponentEntry[] = [
 		description: "All fields together. Submit it empty to see the errors.",
 		render: () => <FormDemo />,
 	},
+	...docsComponents,
 	...shopComponents,
 ];

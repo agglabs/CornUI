@@ -213,6 +213,8 @@ export function App() {
 				open={searchOpen}
 				onOpenChange={setSearchOpen}
 				items={searchItems}
+				// Na tej stronie skrót otwiera wyszukiwarkę z przykładu.
+				keybind={id === "docs" ? null : "mod+k"}
 				placeholder="Search components…"
 			/>
 			<AppShell

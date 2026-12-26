@@ -88,6 +88,7 @@ In the Next.js app router, a file that passes functions such as `onClick` needs 
 **Websites**
 
 - Banner, CookieConsent, Header, Hero, SectionHeader, SiteFooter
+- **Docs:** ApiEndpoint, DocsHeading, DocsLayout, TableOfContents
 
 **Shops**
 
@@ -125,6 +126,31 @@ const [open, setOpen] = useState(false);
 ```
 
 Render it once in your app. Change the shortcut with `keybind`, or set it to `null` if you only want to open it with your own button. Items can have a `keybind` too. It also works when the menu is closed.
+
+## Documentation pages
+
+`DocsLayout` makes the menu, search, list of headings and links to the next page. You write only the text.
+
+```tsx
+<DocsLayout
+	current="/docs"
+	groups={[
+		{
+			title: "Start here",
+			items: [
+				{ label: "Quickstart", href: "/docs" },
+				{ label: "API keys", href: "/docs/api-keys" },
+			],
+		},
+	]}
+>
+	<DocsHeading>Install</DocsHeading>
+	<p>Run this command in your project.</p>
+	<CodeBlock language="bash" code="npm install your-package" />
+</DocsLayout>
+```
+
+With a router, pass its link as `linkComponent`. It has to accept `href`. If there is no `Header` above, set `top="0px"`.
 
 ## Shop cart
 
