@@ -7,6 +7,7 @@ import { CookieBlocks } from "./blocks/cookies";
 import { DocsBlocks } from "./blocks/docs";
 import { ErrorBlocks } from "./blocks/errorPages";
 import { HeadingBlocks } from "./blocks/headings";
+import { LegalBlocks } from "./blocks/legal";
 import { FooterBlocks } from "./blocks/footers";
 import { HeaderBlocks } from "./blocks/header";
 import {
@@ -329,6 +330,17 @@ const websiteBlocks: Page[] = [
 		code: 'import { ApiEndpoint, DocsHeading, DocsLayout } from "cornui";',
 		folder: "DocsLayout",
 		render: () => <DocsBlocks />,
+	},
+	{
+		id: "legal",
+		name: "Legal",
+		description:
+			"Terms, privacy, cookies, data processing and GDPR in one look. The texts are examples to fill in, not legal advice.",
+		path: WEBSITE_BLOCKS,
+		icon: "text",
+		code: 'import { LegalPage } from "cornui";',
+		folder: "LegalPage",
+		render: () => <LegalBlocks />,
 	},
 	{
 		id: "error-pages",

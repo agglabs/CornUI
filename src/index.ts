@@ -386,3 +386,9 @@ export {
 	type ApiMethod,
 	type ApiParam,
 } from "./components/ApiEndpoint";
+export {
+	LegalPage,
+	type LegalDocument,
+	type LegalPageProps,
+	type LegalSection,
+} from "./components/LegalPage";

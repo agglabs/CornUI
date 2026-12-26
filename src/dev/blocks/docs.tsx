@@ -1,4 +1,4 @@
-import { useState, type ElementType, type MouseEvent } from "react";
+import { type ElementType } from "react";
 import { Alert } from "../../components/Alert";
 import { ApiEndpoint } from "../../components/ApiEndpoint";
 import { CodeBlock, type CodeFile } from "../../components/CodeBlock";
@@ -7,10 +7,8 @@ import {
 	DocsLayout,
 	type DocsGroup,
 } from "../../components/DocsLayout";
-import { Header } from "../../components/Header";
 import { Block } from "./Block";
-import { agglabsLogo } from "./header";
-import { PreviewFrame } from "./PreviewFrame";
+import { SitePreview } from "./SitePreview";
 
 const docsPath = "/docs";
 
@@ -311,44 +309,6 @@ export function DocsPage({
 	);
 }
 
-/** Podgląd bez routera: linki zmieniają stronę tylko w ramce. */
-export function DocsPreview({
-	start = docsPath,
-	height,
-}: {
-	start?: string;
-	height: number;
-}) {
-	const [path, setPath] = useState(start);
-	const onClick = (event: MouseEvent<HTMLDivElement>) => {
-		const link = (event.target as HTMLElement).closest("a");
-		const href = link?.getAttribute("href");
-		if (!href) return;
-		event.preventDefault();
-		if (href.startsWith("#"))
-			document.getElementById(href.slice(1))?.scrollIntoView();
-		else if (href in docsContent) {
-			setPath(href);
-			event.currentTarget
-				.querySelector('[role="region"]')
-				?.scrollTo({ top: 0 });
-		}
-	};
-	return (
-		<div onClick={onClick}>
-			<PreviewFrame label="Documentation preview" height={height}>
-				<Header
-					logo={agglabsLogo}
-					logoHref={docsPath}
-					logoLabel="agglabs"
-					items={[{ label: "Documentation", href: docsPath }]}
-				/>
-				<DocsPage path={path} />
-			</PreviewFrame>
-		</div>
-	);
-}
-
 export function DocsBlocks() {
 	return (
 		<Block
@@ -357,7 +317,14 @@ export function DocsBlocks() {
 			source="DocsPage"
 			devices
 		>
-			<DocsPreview height={860} />
+			<SitePreview
+				label="Documentation"
+				start={docsPath}
+				height={860}
+				hasPage={(path) => path in docsContent}
+			>
+				{(path) => <DocsPage path={path} />}
+			</SitePreview>
 		</Block>
 	);
 }
