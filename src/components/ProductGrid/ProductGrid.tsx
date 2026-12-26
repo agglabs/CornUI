@@ -171,7 +171,6 @@ export function ProductGrid({
 				{filters.length > 0 && (
 					<Button
 						variant="outline"
-						size="sm"
 						leftIcon={<Icon name="sliders" />}
 						aria-haspopup="dialog"
 						onClick={() => setOpen(true)}
@@ -195,7 +194,6 @@ export function ProductGrid({
 					<div className="ml-auto">
 						<Select
 							aria-label="Sort products"
-							size="sm"
 							options={sortOptions}
 							value={sort}
 							onValueChange={(value) =>
