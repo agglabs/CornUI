@@ -13,7 +13,8 @@ import { StatusLabel } from "../StatusLabel";
 export interface UptimeDay {
 	/** Dzień jako `YYYY-MM-DD`. */
 	date: string;
-	state: ServiceState;
+	/** Bez niego dzień jest szary: brak danych, np. sprzed dodania usługi. */
+	state?: ServiceState;
 	/** Ile minut usługa nie działała. Z tego liczy się procent dostępności. */
 	downtime?: number;
 	/** Co się stało, jedno zdanie na zdarzenie. */
@@ -50,8 +51,13 @@ function formatDowntime(minutes: number) {
 		.join(" ");
 }
 
+const NO_DATA = "No data";
+
 /** W dół, żeby krótka awaria nie zaokrągliła się do 100%. */
-function getUptime(days: UptimeDay[]) {
+function getUptime(allDays: UptimeDay[]) {
+	// Dni bez danych nie mogą podnosić wyniku.
+	const days = allDays.filter((day) => day.state);
+	if (days.length === 0) return;
 	const down = days.reduce((sum, day) => sum + (day.downtime ?? 0), 0);
 	const part = 1 - down / (days.length * 24 * 60);
 	return `${Math.max(0, Math.floor(part * 10000) / 100)}%`;
@@ -71,7 +77,7 @@ function DayTooltip({ day, anchor }: { day: UptimeDay; anchor: HTMLElement }) {
 		>
 			<div className="text-muted-foreground">{formatDate(day.date)}</div>
 			<div className="mt-1.5 font-medium">
-				<StatusLabel state={day.state} />
+				{day.state ? <StatusLabel state={day.state} /> : NO_DATA}
 			</div>
 			{Boolean(day.downtime) && (
 				<div className="mt-1.5 text-muted-foreground">
@@ -117,6 +123,8 @@ export function UptimeBar({
 
 	const days = allDays.slice(-Math.min(limit, fits));
 	const last = days.length - 1;
+	const uptime = getUptime(days);
+	const uptimeText = uptime ? `${uptime} uptime` : "No data yet";
 	const day = active === undefined ? undefined : days[active];
 	const anchor =
 		active === undefined
@@ -162,7 +170,7 @@ export function UptimeBar({
 				<>
 					<div
 						role="group"
-						aria-label={`${ariaLabel}, last ${days.length} days, ${getUptime(days)} uptime`}
+						aria-label={`${ariaLabel}, last ${days.length} days, ${uptimeText}`}
 						tabIndex={0}
 						onPointerMove={onPointer}
 						onPointerDown={onPointer}
@@ -192,7 +200,9 @@ export function UptimeBar({
 									key={date}
 									className={cn(
 										"min-w-0 flex-1 rounded-full transition-opacity duration-150",
-										serviceStates[state].bar,
+										state
+											? serviceStates[state].bar
+											: "bg-foreground/10",
 										active !== undefined &&
 											active !== index &&
 											"opacity-40",
@@ -204,7 +214,9 @@ export function UptimeBar({
 							{day &&
 								[
 									formatDate(day.date),
-									serviceStates[day.state].label,
+									day.state
+										? serviceStates[day.state].label
+										: NO_DATA,
 									day.downtime &&
 										`down for ${formatDowntime(day.downtime)}`,
 									...(day.incidents ?? []),
@@ -220,9 +232,7 @@ export function UptimeBar({
 								aria-hidden="true"
 								className="h-px flex-1 bg-border"
 							/>
-							<span className="tabular-nums">
-								{getUptime(days)} uptime
-							</span>
+							<span className="tabular-nums">{uptimeText}</span>
 							<span
 								aria-hidden="true"
 								className="h-px flex-1 bg-border"
