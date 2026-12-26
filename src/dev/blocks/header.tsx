@@ -227,7 +227,7 @@ const actions = (
 			variant="ghost"
 			size="icon"
 			aria-label="Search"
-			className="size-9 text-muted-foreground"
+			className="size-8 text-muted-foreground"
 		>
 			<Icon name="search" />
 		</Button>
@@ -239,7 +239,7 @@ const actions = (
 					variant="ghost"
 					size="icon"
 					aria-label="Language"
-					className="size-9 text-muted-foreground"
+					className="size-8 text-muted-foreground"
 				>
 					<Icon name="globe" />
 				</Button>

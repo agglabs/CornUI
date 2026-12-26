@@ -400,7 +400,8 @@ export function Header({
 										setSection(null);
 										setPhoneOpen(!phoneOpen);
 									}}
-									className="size-9 @2xl:hidden"
+									// Pole klikania jest większe od przycisku, żeby łatwo trafić palcem.
+									className="size-8 after:absolute after:-inset-y-2 after:-left-0.5 after:-right-2 @2xl:hidden"
 								>
 									<Icon name={phoneOpen ? "x" : "menu"} />
 								</Button>

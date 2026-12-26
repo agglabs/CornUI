@@ -72,6 +72,7 @@ function ShopHeader({ cart }: { cart: ReturnType<typeof useCart> }) {
 				]}
 				actions={
 					<CartButton
+						size="sm"
 						count={cart.count}
 						onClick={() => setOpen(true)}
 					/>
