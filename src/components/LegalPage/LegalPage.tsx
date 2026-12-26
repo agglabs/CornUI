@@ -1,5 +1,6 @@
 import { type ElementType, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import { formatDate } from "../../lib/formatDate";
 import { normalize } from "../../lib/normalize";
 import { textClass } from "../../lib/textClass";
 import { DocsHeading } from "../DocsLayout";
@@ -68,12 +69,7 @@ export function LegalPage({
 		id: section.id ?? toId(section.title),
 		label: `${index + 1}. ${section.title}`,
 	}));
-	const date = new Date(`${updated}T00:00:00Z`).toLocaleDateString(locale, {
-		day: "numeric",
-		month: "long",
-		year: "numeric",
-		timeZone: "UTC",
-	});
+	const date = formatDate(updated, locale);
 
 	return (
 		<div

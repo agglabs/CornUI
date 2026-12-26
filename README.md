@@ -89,6 +89,7 @@ In the Next.js app router, a file that passes functions such as `onClick` needs 
 
 - Banner, CookieConsent, Header, Hero, LegalPage, SectionHeader, SiteFooter
 - **Docs:** ApiEndpoint, DocsHeading, DocsLayout, TableOfContents
+- **News:** ArticleLayout, PostCard, PostList
 
 **Shops**
 

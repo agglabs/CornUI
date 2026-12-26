@@ -8,6 +8,7 @@ import { DocsBlocks } from "./blocks/docs";
 import { ErrorBlocks } from "./blocks/errorPages";
 import { HeadingBlocks } from "./blocks/headings";
 import { LegalBlocks } from "./blocks/legal";
+import { NewsroomBlocks } from "./blocks/newsroom";
 import { FooterBlocks } from "./blocks/footers";
 import { HeaderBlocks } from "./blocks/header";
 import {
@@ -176,6 +177,13 @@ const groups: {
 		ids: ["api-endpoint", "docs-layout", "table-of-contents"],
 	},
 	{
+		area: "Websites",
+		name: "News",
+		description: "Posts for a blog or a newsroom.",
+		icon: "recordings",
+		ids: ["article-layout", "post-card", "post-list"],
+	},
+	{
 		area: "Shops",
 		name: "Products",
 		description: "Showing what you sell and choosing the right version.",
@@ -217,6 +225,7 @@ const imports: Record<string, { names?: string; folder?: string }> = {
 	toast: { names: "Toaster, toast" },
 	"server-table": { names: "Table, useServerTable", folder: "Table" },
 	form: { names: "" },
+	"post-card": { folder: "PostList" },
 	"docs-layout": { names: "DocsHeading, DocsLayout" },
 	"cart-sheet": { names: "CartSheet, useCart" },
 	rating: { names: "Rating, RatingInput" },
@@ -330,6 +339,17 @@ const websiteBlocks: Page[] = [
 		code: 'import { ApiEndpoint, DocsHeading, DocsLayout } from "cornui";',
 		folder: "DocsLayout",
 		render: () => <DocsBlocks />,
+	},
+	{
+		id: "newsroom",
+		name: "Newsroom",
+		description:
+			"News or a blog: a list with categories and search, the page of one post, and smaller parts for the home page.",
+		path: WEBSITE_BLOCKS,
+		icon: "recordings",
+		code: 'import { ArticleLayout, PostCard, PostList } from "cornui";',
+		folder: "PostList",
+		render: () => <NewsroomBlocks />,
 	},
 	{
 		id: "legal",

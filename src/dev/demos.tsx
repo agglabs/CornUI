@@ -42,6 +42,7 @@ import {
 } from "./colorDemos";
 import { CodeBlockDemo, NumberInputDemo, TagInputDemo } from "./inputDemos";
 import { docsComponents } from "./docsDemos";
+import { newsComponents } from "./newsDemos";
 import { shopComponents } from "./shopDemos";
 import { OfflineNoticeDemo } from "./offlineDemo";
 import { SketchDemo } from "./sketchDemos";
@@ -3816,5 +3817,6 @@ export const components: ComponentEntry[] = [
 		render: () => <FormDemo />,
 	},
 	...docsComponents,
+	...newsComponents,
 	...shopComponents,
 ];
