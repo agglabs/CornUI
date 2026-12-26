@@ -42,7 +42,7 @@ export interface SiteFooterProps {
 	title?: ReactNode;
 	/** Przyciski obok hasła. */
 	action?: ReactNode;
-	/** Wielkie logo pod stroną. Odsłania się na końcu przewijania. Obrazek albo SVG. */
+	/** Wielkie logo pod stroną. Na komputerze odsłania się na końcu przewijania. Obrazek albo SVG. */
 	wordmark?: ReactNode;
 	/** Pierwszy rok działalności, np. 2023 daje „© 2023–2026”. */
 	since?: number;
@@ -243,8 +243,9 @@ export function SiteFooter({
 				</div>
 			</div>
 			{wordmark && (
-				// Trzyma się dołu ekranu, a zjeżdżająca z niego strona je odsłania.
-				<div className="sticky bottom-0">
+				// Z myszką trzyma się dołu ekranu, a zjeżdżająca strona je odsłania.
+				// Na telefonie leży pod stopką, bo w Safari prześwitywało za wcześnie.
+				<div className="pointer-fine:sticky pointer-fine:bottom-0">
 					<div className="mx-auto max-w-page px-4 py-5 @4xl:px-6 [&>*]:mx-auto [&>*]:h-auto [&>*]:w-full [&>*]:max-w-4xl">
 						{wordmark}
 					</div>
