@@ -323,8 +323,9 @@ export const icons = {
 		lines: "M6.5 9.25v5.5M9.25 17.5h4.25a4 4 0 0 0 4-4V9.25",
 	},
 	server: {
-		body: box(3.5, 3.75, 17, 7, 2.75) + box(3.5, 13.25, 17, 7, 2.75),
-		sign: circle(7.5, 7.25, 1.4) + box(6.1, 15.75, 6, 2, 1),
+		// Dwie połówki jednego zaokrąglonego kwadratu.
+		body: "M7.75 3.75h8.5a4.25 4.25 0 0 1 4.25 4.25v1.25a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1V8a4.25 4.25 0 0 1 4.25-4.25ZM4.5 13.75h15a1 1 0 0 1 1 1V16a4.25 4.25 0 0 1-4.25 4.25h-8.5A4.25 4.25 0 0 1 3.5 16v-1.25a1 1 0 0 1 1-1Z",
+		sign: circle(7.75, 7.25, 1.2) + circle(7.75, 16.75, 1.2),
 	},
 	// Urządzenia
 	battery: {

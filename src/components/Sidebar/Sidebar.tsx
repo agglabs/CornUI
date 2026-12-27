@@ -4,6 +4,7 @@ import {
 	useId,
 	useState,
 	type ElementType,
+	type MouseEvent,
 	type ReactNode,
 } from "react";
 import { cn } from "../../lib/cn";
@@ -30,7 +31,7 @@ export interface SidebarItem {
 	label: string;
 	/** Ikona SVG. Po zwinięciu widać tylko ją. */
 	icon: ReactNode;
-	/** Adres. Zbędny, gdy podajesz `items`. */
+	/** Adres. Razem z `items` kliknięcie otwiera stronę i rozwija listę. */
 	href?: string;
 	/** Bieżąca strona. */
 	active?: boolean;
@@ -131,7 +132,7 @@ function Row({
 	const hasActive = item.items?.some((sub) => sub.active) ?? false;
 	// Dopóki użytkownik nie kliknie, otwarta jest grupa z bieżącą stroną.
 	const [toggled, setToggled] = useState<boolean>();
-	const open = !collapsed && (toggled ?? hasActive);
+	const open = !collapsed && (toggled ?? (hasActive || Boolean(item.active)));
 	const highlighted = item.active || (hasActive && !open);
 
 	const content = (
@@ -178,47 +179,66 @@ function Row({
 		open && "text-foreground",
 	);
 
-	const control = item.items ? (
-		<button
-			type="button"
-			aria-expanded={open}
-			aria-controls={id}
-			className={className}
-			onClick={() => {
-				setToggled(collapsed || !open);
-				if (collapsed) expand?.();
-			}}
-		>
-			{content}
-			{!collapsed && (
-				<Icon
-					strokeWidth={2}
-					name="chevron-right"
-					className={cn(
-						"size-3.5 shrink-0 transition-transform motion-reduce:transition-none",
-						open && "rotate-90",
-					)}
-				/>
+	const chevron = !collapsed && (
+		<Icon
+			strokeWidth={2}
+			name="chevron-right"
+			className={cn(
+				"size-3.5 shrink-0 transition-transform motion-reduce:transition-none",
+				open && "rotate-90",
 			)}
-		</button>
-	) : (
-		<Link
-			href={item.href}
-			aria-current={item.active ? "page" : undefined}
-			{...(item.external && { target: "_blank", rel: "noreferrer" })}
-			onClick={onNavigate}
-			className={className}
-		>
-			{content}
-			{!collapsed && item.external && (
-				<Icon
-					strokeWidth={2}
-					name="arrow-up-right"
-					className="size-3.5 shrink-0"
-				/>
-			)}
-		</Link>
+		/>
 	);
+
+	const control =
+		item.items && item.href ? (
+			<Link
+				href={item.href}
+				aria-current={item.active ? "page" : undefined}
+				aria-expanded={open}
+				aria-controls={id}
+				onClick={(event: MouseEvent) => {
+					// Na otwartej stronie kliknięcie tylko zwija i rozwija listę.
+					if (item.active && !collapsed) event.preventDefault();
+					setToggled(collapsed || !item.active || !open);
+				}}
+				className={className}
+			>
+				{content}
+				{chevron}
+			</Link>
+		) : item.items ? (
+			<button
+				type="button"
+				aria-expanded={open}
+				aria-controls={id}
+				className={className}
+				onClick={() => {
+					setToggled(collapsed || !open);
+					if (collapsed) expand?.();
+				}}
+			>
+				{content}
+				{chevron}
+			</button>
+		) : (
+			<Link
+				href={item.href}
+				aria-current={item.active ? "page" : undefined}
+				{...(item.external && { target: "_blank", rel: "noreferrer" })}
+				onClick={onNavigate}
+				className={className}
+			>
+				{content}
+				{!collapsed && item.external && (
+					<Icon
+						strokeWidth={2}
+						name="arrow-up-right"
+						className="size-3.5 shrink-0"
+					/>
+				)}
+			</Link>
+		);
 
 	return (
 		<li>
