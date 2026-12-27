@@ -1,3 +1,4 @@
+import { LogoSketch, logoSketchNames } from "../components/LogoSketch";
 import { Sketch, sketchNames } from "../components/Sketch";
 import { toast } from "../components/Toast";
 import { Example } from "./Example";
@@ -39,6 +40,18 @@ export function SketchDemo() {
 						</li>
 					))}
 				</ul>
+			</Example>
+			<Example title="Product logos">
+				<div className="space-y-10">
+					{logoSketchNames.map((name) => (
+						<LogoSketch key={name} name={name} />
+					))}
+					<div className="flex flex-wrap gap-6">
+						{logoSketchNames.map((name) => (
+							<LogoSketch key={name} name={name} tile />
+						))}
+					</div>
+				</div>
 			</Example>
 			<Example title="Sizes, and without guide lines">
 				<div className="flex flex-wrap items-center gap-8">

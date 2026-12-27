@@ -252,6 +252,12 @@ export {
 	type SketchProps,
 } from "./components/Sketch";
 export {
+	LogoSketch,
+	logoSketchNames,
+	type LogoSketchName,
+	type LogoSketchProps,
+} from "./components/LogoSketch";
+export {
 	OfflineNotice,
 	type OfflineNoticeProps,
 } from "./components/OfflineNotice";
