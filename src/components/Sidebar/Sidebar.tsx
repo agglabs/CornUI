@@ -1,4 +1,11 @@
-import { useId, useState, type ElementType, type ReactNode } from "react";
+import {
+	cloneElement,
+	isValidElement,
+	useId,
+	useState,
+	type ElementType,
+	type ReactNode,
+} from "react";
 import { cn } from "../../lib/cn";
 import { useAppShell } from "../AppShell/context";
 import { Avatar } from "../Avatar";
@@ -6,7 +13,7 @@ import { Button } from "../Button";
 import { DropdownMenu, type DropdownMenuItem } from "../DropdownMenu";
 import { Sheet, SheetTitle } from "../Sheet";
 import { Tooltip } from "../Tooltip";
-import { Icon } from "../Icon";
+import { Icon, type IconProps } from "../Icon";
 
 export interface SidebarSubItem {
 	label: string;
@@ -93,6 +100,12 @@ function RowBadge({ children }: { children: ReactNode }) {
 const hasBadge = (badge: ReactNode) =>
 	badge !== undefined && badge !== null && badge !== false && badge !== "";
 
+/** Bieżąca strona ma pełną ikonę. Działa z ikonami z `Icon`, inne zostają bez zmian. */
+const iconFor = (icon: ReactNode, active?: boolean) =>
+	active && isValidElement<IconProps>(icon) && icon.type === Icon
+		? cloneElement(icon, { variant: "fill" })
+		: icon;
+
 interface RowContext {
 	collapsed: boolean;
 	linkComponent: ElementType;
@@ -119,7 +132,7 @@ function Row({
 	const content = (
 		<>
 			<span className="relative flex shrink-0 [&_svg]:size-4">
-				{item.icon}
+				{iconFor(item.icon, highlighted)}
 				{collapsed && (Boolean(item.count) || hasBadge(item.badge)) && (
 					<span
 						aria-hidden="true"
@@ -225,7 +238,7 @@ function Row({
 									>
 										{sub.icon && (
 											<span className="flex shrink-0 [&_svg]:size-4">
-												{sub.icon}
+												{iconFor(sub.icon, sub.active)}
 											</span>
 										)}
 										<span className="min-w-0 flex-1 truncate">

@@ -373,9 +373,12 @@ Without Tailwind, use `:root` instead of `@theme`. All variables are in [`src/th
 
 ```tsx
 <Icon name="camera" className="size-5" />
+<Icon name="camera" variant="fill" className="size-5" />
 ```
 
-The size comes from `className` and the color from the text color. All icons are in one file, [`src/components/Icon/icons.ts`](src/components/Icon/icons.ts), one line each. Change a line there and the icon changes everywhere.
+`variant="fill"` draws the solid version, for example for the selected item in a menu.
+
+The size comes from `className` and the color from the text color. All icons are drawn for cornUI and live in one file, [`src/components/Icon/icons.ts`](src/components/Icon/icons.ts). Change a drawing there and the icon changes everywhere.
 
 ## Sketches
 
@@ -417,4 +420,4 @@ Shows itself when the browser loses its connection and hides when it is back:
 
 ## License
 
-[MIT](LICENSE). Some icons come from [Lucide](https://lucide.dev), see [NOTICE](NOTICE).
+[MIT](LICENSE).

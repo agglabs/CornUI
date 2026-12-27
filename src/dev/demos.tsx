@@ -3394,7 +3394,10 @@ function IconDemo() {
 					key={name}
 					className="flex flex-col items-center gap-3 text-center text-xs text-muted-foreground"
 				>
-					<Icon name={name} className="size-6 text-foreground" />
+					<span className="flex gap-4 text-foreground">
+						<Icon name={name} className="size-6" />
+						<Icon name={name} variant="fill" className="size-6" />
+					</span>
 					{name}
 				</div>
 			))}
@@ -3424,7 +3427,7 @@ export const components: ComponentEntry[] = [
 		id: "icon",
 		name: "Icon",
 		description:
-			"Every icon by its name. They are all in one file, one line each.",
+			"Every icon by its name, as an outline and filled. All drawn for cornUI.",
 		render: () => <IconDemo />,
 	},
 	{
