@@ -198,7 +198,7 @@ export function Sheet({
 				<div
 					aria-hidden="true"
 					className={cn(
-						"absolute inset-0 bg-black/70 backdrop-blur-sm motion-reduce:animate-none",
+						"absolute inset-0 bg-overlay backdrop-blur-sm motion-reduce:animate-none",
 						open ? "animate-overlay-in" : "animate-overlay-out",
 					)}
 					onClick={closeOnOverlayClick ? onClose : undefined}
@@ -218,7 +218,7 @@ export function Sheet({
 					onPointerCancel={(event) => endDrag(event, false)}
 					className={cn(
 						"group/sheet absolute flex flex-col border-border-control bg-surface text-foreground outline-none",
-						"shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_32px_80px_-16px_rgb(0_0_0/0.9)]",
+						"shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_32px_80px_-16px_var(--color-shadow)]",
 						"transition-[translate] duration-300 ease-out motion-reduce:animate-none motion-reduce:transition-none",
 						alwaysSide ? fromSideAlways[side] : sheetSides[side],
 						!vertical && sheetSizes[size],

@@ -30,7 +30,7 @@ export function LogoRow({ title, items, className }: LogoRowProps) {
 							<span
 								aria-hidden="true"
 								// Kolorowe logo w pliku też robi się białe.
-								className="flex items-center gap-2.5 text-lg font-medium tracking-tight [&>:is(img,svg)]:h-7 [&>:is(img,svg)]:w-auto [&>img]:brightness-0 [&>img]:invert"
+								className="flex items-center gap-2.5 text-lg font-medium tracking-tight [&>:is(img,svg)]:h-7 [&>:is(img,svg)]:w-auto [&>img]:brightness-0 [&>img]:invert [[data-theme=light]_&>img]:invert-0"
 							>
 								{logo}
 							</span>

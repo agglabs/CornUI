@@ -6,16 +6,27 @@
 		<title>cornUI</title>
 		<meta
 			name="description"
-			content="React components for admin panels. Dark, monochrome and free for anyone to use."
+			content="React components for admin panels. Dark or light, monochrome and free for anyone to use."
 		/>
 		<meta name="theme-color" content="#131211" />
 		<meta property="og:title" content="cornUI" />
 		<meta
 			property="og:description"
-			content="React components for admin panels. Dark, monochrome and free for anyone to use."
+			content="React components for admin panels. Dark or light, monochrome and free for anyone to use."
 		/>
 		<meta property="og:url" content="https://cornui.dev" />
 		<meta property="og:type" content="website" />
+		<script>
+			// Ustawia zapisany motyw, zanim strona się pokaże.
+			try {
+				var theme = localStorage.getItem("theme");
+				if (theme === "system")
+					theme = matchMedia("(prefers-color-scheme: light)").matches
+						? "light"
+						: "dark";
+				document.documentElement.dataset.theme = theme || "dark";
+			} catch {}
+		</script>
 		<link rel="icon" type="image/svg+xml" href="/src/dev/favicon.svg" />
 	</head>
 	<body>

@@ -447,3 +447,4 @@ export {
 	type Testimonial,
 	type TestimonialsProps,
 } from "./components/Testimonials";
+export { useTheme, type Theme, type ThemeChoice } from "./lib/useTheme";

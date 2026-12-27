@@ -172,7 +172,7 @@ export const agglabsLogo = (
 		alt=""
 		width={1549}
 		height={340}
-		className="h-6 w-auto"
+		className="h-6 w-auto [[data-theme=light]_&]:invert"
 	/>
 );
 

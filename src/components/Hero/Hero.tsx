@@ -101,6 +101,7 @@ export function Hero({
 		return (
 			// Zdjęcie jest zawsze przyciemnione, więc tekst zostaje biały.
 			<section
+				data-theme="dark"
 				className={cn(
 					"@container relative w-full overflow-hidden bg-black text-white",
 					className,

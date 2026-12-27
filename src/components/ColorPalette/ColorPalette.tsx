@@ -74,7 +74,7 @@ const styleOf = (color: PaletteColor) =>
 		"--ink": readableOn(color.value),
 	}) as CSSProperties;
 
-const inset = "shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)]";
+const inset = "shadow-[inset_0_0_0_1px_var(--color-border)]";
 
 /**
  * Kolory marki do pokazania, np. w brand guidelines. Kliknięcie kopiuje kod koloru.

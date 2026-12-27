@@ -67,6 +67,7 @@ export function FeatureGrid({
 		return (
 			<li
 				key={title}
+				data-theme={image ? "dark" : undefined}
 				className={cn(
 					"group/feature relative flex min-w-0 flex-col overflow-hidden rounded-panel border border-border bg-surface",
 					sizeClass[size ?? "small"],

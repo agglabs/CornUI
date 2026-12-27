@@ -283,7 +283,7 @@ export function Header({
 			id={`${id}-panel-${index}`}
 			className={cn(
 				// Cień o ogromnym zasięgu przyciemnia stronę pod menu.
-				"absolute inset-x-0 top-full -z-1 cursor-default border-b border-border bg-background shadow-[0_0_0_100vmax_rgb(0_0_0/0.6)]",
+				"absolute inset-x-0 top-full -z-1 cursor-default border-b border-border bg-background shadow-[0_0_0_100vmax_var(--color-overlay)]",
 				"max-h-[calc(var(--viewport-height,100dvh)-4rem-var(--banner-height,0px))] overflow-y-auto",
 				entering && "animate-overlay-in motion-reduce:animate-none",
 			)}

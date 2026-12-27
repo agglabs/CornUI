@@ -61,7 +61,7 @@ export function Home() {
 					</h1>
 					<p className="mt-5 max-w-lg text-pretty text-lg text-muted-foreground">
 						React components for admin panels, websites and shops.
-						Dark, monochrome and free for anyone to use.
+						Dark or light, monochrome and free for anyone to use.
 					</p>
 					<div className="mt-8 flex flex-wrap items-center gap-3">
 						<a

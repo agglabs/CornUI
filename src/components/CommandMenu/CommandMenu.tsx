@@ -188,7 +188,7 @@ function CommandPanel({
 		<div className="fixed inset-0 z-50 flex items-start justify-center p-4 sm:pt-[14vh]">
 			<div
 				aria-hidden="true"
-				className="absolute inset-0 animate-overlay-in bg-black/70 backdrop-blur-sm motion-reduce:animate-none"
+				className="absolute inset-0 animate-overlay-in bg-overlay backdrop-blur-sm motion-reduce:animate-none"
 				onClick={onClose}
 			/>
 			<div
@@ -199,7 +199,7 @@ function CommandPanel({
 				tabIndex={-1}
 				className={cn(
 					"relative z-10 flex max-h-[min(28rem,60dvh)] w-full max-w-xl flex-col overflow-hidden rounded-panel border border-border-control bg-surface text-foreground outline-4 outline-foreground/5",
-					"animate-dialog-in shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_32px_80px_-16px_rgb(0_0_0/0.9)] motion-reduce:animate-none",
+					"animate-dialog-in shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_32px_80px_-16px_var(--color-shadow)] motion-reduce:animate-none",
 				)}
 			>
 				<div className="flex shrink-0 items-center gap-3 border-b border-border px-5">

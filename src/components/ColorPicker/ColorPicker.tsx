@@ -93,7 +93,7 @@ export const ColorPicker = forwardRef<HTMLInputElement, ColorPickerProps>(
 		const chip = (
 			<span className={cn("block size-full rounded-full", checkerboard)}>
 				<span
-					className="block size-full rounded-full shadow-[inset_0_0_0_1px_rgb(255_255_255/0.2)]"
+					className="block size-full rounded-full shadow-[inset_0_0_0_1px_var(--color-border-control)]"
 					style={{ background: current }}
 				/>
 			</span>

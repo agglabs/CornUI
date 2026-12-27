@@ -37,6 +37,9 @@
 	--color-border: rgb(255 255 255 / 0.12);
 	--color-border-control: rgb(255 255 255 / 0.24);
 	--color-field: rgb(255 255 255 / 0.04);
+	/* Przyciemnienie strony pod oknem i cień okna. */
+	--color-overlay: rgb(0 0 0 / 0.7);
+	--color-shadow: rgb(0 0 0 / 0.9);
 
 	/* Dwa promienie na całą bibliotekę: `control` to wszystko, co się klika, `panel` to karty i okna. */
 	--radius-control: 9999px;
@@ -141,6 +144,63 @@
 @layer base {
 	:root {
 		color-scheme: dark;
+	}
+	/*
+	 * `data-theme` na <html> zmienia całą stronę, a na innym elemencie tylko jego wnętrze,
+	 * np. przyciski na ciemnym zdjęciu. Bez niego jest ciemno. Przełącza to `useTheme`.
+	 */
+	[data-theme] {
+		color: var(--color-foreground);
+	}
+	[data-theme="light"] {
+		color-scheme: light;
+		--color-background: #ffffff;
+		--color-surface: #faf9f8;
+		--color-popover: #ffffff;
+		--color-foreground: #1c1917;
+		--color-muted-foreground: #57534e;
+		--color-primary: #1c1917;
+		--color-primary-foreground: #fafaf9;
+		--color-secondary: #efeeec;
+		--color-secondary-foreground: #1c1917;
+		--color-accent: #e7e5e2;
+		--color-accent-foreground: #1c1917;
+		--color-destructive: oklch(0.55 0.2 26);
+		--color-destructive-foreground: #fafafa;
+		--color-destructive-text: oklch(0.5 0.19 26);
+		--color-chart-1: #1c1917;
+		--color-chart-2: #78716c;
+		--color-chart-3: #948e88;
+		--color-border: rgb(28 25 23 / 0.12);
+		--color-border-control: rgb(28 25 23 / 0.26);
+		--color-field: rgb(28 25 23 / 0.03);
+		--color-overlay: rgb(28 25 23 / 0.35);
+		--color-shadow: rgb(28 25 23 / 0.22);
+	}
+	[data-theme="dark"] {
+		color-scheme: dark;
+		--color-background: #131211;
+		--color-surface: #1a1918;
+		--color-popover: #201f1e;
+		--color-foreground: #fafafa;
+		--color-muted-foreground: #a1a1a1;
+		--color-primary: #fafafa;
+		--color-primary-foreground: #0a0a0a;
+		--color-secondary: #292827;
+		--color-secondary-foreground: #fafafa;
+		--color-accent: #333130;
+		--color-accent-foreground: #fafafa;
+		--color-destructive: oklch(0.55 0.2 26);
+		--color-destructive-foreground: #fafafa;
+		--color-destructive-text: oklch(0.74 0.15 22);
+		--color-chart-1: #fafafa;
+		--color-chart-2: #9a9a9a;
+		--color-chart-3: #6e6e6e;
+		--color-border: rgb(255 255 255 / 0.12);
+		--color-border-control: rgb(255 255 255 / 0.24);
+		--color-field: rgb(255 255 255 / 0.04);
+		--color-overlay: rgb(0 0 0 / 0.7);
+		--color-shadow: rgb(0 0 0 / 0.9);
 	}
 	body {
 		background-color: var(--color-background);

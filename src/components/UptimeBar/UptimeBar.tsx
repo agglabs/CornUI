@@ -73,7 +73,7 @@ function DayTooltip({ day, anchor }: { day: UptimeDay; anchor: HTMLElement }) {
 			ref={ref}
 			popover="manual"
 			aria-hidden="true"
-			className="pointer-events-none fixed w-max max-w-64 overflow-hidden rounded-panel border border-border bg-popover px-4 py-3 text-xs text-foreground shadow-[0_16px_40px_-12px_rgb(0_0_0/0.8)]"
+			className="pointer-events-none fixed w-max max-w-64 overflow-hidden rounded-panel border border-border bg-popover px-4 py-3 text-xs text-foreground shadow-[0_16px_40px_-12px_var(--color-shadow)]"
 		>
 			<div className="text-muted-foreground">{formatDate(day.date)}</div>
 			<div className="mt-1.5 font-medium">

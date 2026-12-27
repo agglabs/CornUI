@@ -87,7 +87,7 @@ export function ColorSwatches({
 	const styleOf = (hex: string) =>
 		({ "--swatch": hex, "--ink": readableOn(hex) }) as CSSProperties;
 	const dotClass = cn(
-		"relative flex cursor-pointer items-center justify-center rounded-full bg-(--swatch) text-(--ink) shadow-[inset_0_0_0_1px_rgb(255_255_255/0.2)] outline-offset-2 transition-transform hover:scale-110",
+		"relative flex cursor-pointer items-center justify-center rounded-full bg-(--swatch) text-(--ink) shadow-[inset_0_0_0_1px_var(--color-border-control)] outline-offset-2 transition-transform hover:scale-110",
 		dotSizes[size],
 	);
 

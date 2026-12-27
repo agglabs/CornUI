@@ -110,7 +110,7 @@ export function Popover({
 					popover="manual"
 					className={cn(
 						"fixed z-50 w-80 max-w-[calc(100vw-1rem)] overflow-y-auto rounded-panel border border-border bg-popover p-4 text-left text-sm text-foreground outline-none",
-						"animate-overlay-in shadow-[0_24px_60px_-12px_rgb(0_0_0/0.8)] motion-reduce:animate-none",
+						"animate-overlay-in shadow-[0_24px_60px_-12px_var(--color-shadow)] motion-reduce:animate-none",
 						className,
 					)}
 				>

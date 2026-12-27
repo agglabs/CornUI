@@ -171,7 +171,7 @@ export function CookieConsent({
 				layoutClass[layout],
 				layout === "bar"
 					? "border-t pb-[env(safe-area-inset-bottom)]"
-					: "rounded-panel border shadow-[0_24px_60px_-12px_rgb(0_0_0/0.9)]",
+					: "rounded-panel border shadow-[0_24px_60px_-12px_var(--color-shadow)]",
 				layout === "pill" && custom && "@3xl:w-md",
 				className,
 			)}
@@ -298,7 +298,7 @@ export function CookieConsent({
 		<div className="fixed inset-0 z-50 flex items-center justify-center p-4">
 			<div
 				aria-hidden="true"
-				className="absolute inset-0 animate-overlay-in bg-black/70 backdrop-blur-sm motion-reduce:animate-none"
+				className="absolute inset-0 animate-overlay-in bg-overlay backdrop-blur-sm motion-reduce:animate-none"
 			/>
 			{panel}
 		</div>

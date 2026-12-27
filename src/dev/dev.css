@@ -8,8 +8,16 @@
 	background:
 		radial-gradient(
 			60% 90% at 85% 115%,
-			rgb(255 255 255 / 0.2),
+			color-mix(
+				in srgb,
+				var(--color-foreground) var(--glow, 20%),
+				transparent
+			),
 			transparent 70%
 		),
 		var(--color-background);
+}
+
+[data-theme="light"] {
+	--glow: 8%;
 }

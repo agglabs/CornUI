@@ -126,7 +126,7 @@ export function SiteFooter({
 				className={cn(
 					"relative z-10 bg-background",
 					wordmark &&
-						"border-b border-border shadow-[0_24px_48px_rgb(0_0_0/0.5)]",
+						"border-b border-border shadow-[0_24px_48px_var(--color-shadow)]",
 				)}
 			>
 				<div className="mx-auto max-w-page px-4 @4xl:px-6">

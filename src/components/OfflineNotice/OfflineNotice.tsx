@@ -90,7 +90,7 @@ export function OfflineNotice({
 			{!online && (
 				<Card
 					className={cn(
-						"pointer-events-auto max-w-full animate-toast-in flex-row items-center overflow-hidden border-border-control text-sm shadow-[0_24px_60px_-12px_rgb(0_0_0/0.9)] motion-reduce:animate-none",
+						"pointer-events-auto max-w-full animate-toast-in flex-row items-center overflow-hidden border-border-control text-sm shadow-[0_24px_60px_-12px_var(--color-shadow)] motion-reduce:animate-none",
 						className,
 					)}
 				>

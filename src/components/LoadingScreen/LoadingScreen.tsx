@@ -113,7 +113,7 @@ function Orbit({ logo }: { logo: ReactNode }) {
 			<span className="absolute inset-0 animate-spin [animation-duration:2.4s] motion-reduce:animate-none">
 				{/* Ogon światła: stożek przycięty do cienkiego pierścienia. */}
 				<span className="absolute inset-0 rounded-full bg-[conic-gradient(transparent_50%,var(--color-foreground))] [mask:radial-gradient(farthest-side,transparent_calc(100%-1.5px),#000_calc(100%-1px))]" />
-				<span className="absolute left-1/2 top-0 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground shadow-[0_0_12px_rgb(255_255_255/0.8)]" />
+				<span className="absolute left-1/2 top-0 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground shadow-[0_0_12px_var(--color-foreground)]" />
 			</span>
 			{logo}
 		</div>

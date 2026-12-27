@@ -101,7 +101,7 @@ export function ProductCard({
 						{colors.slice(0, MAX_COLORS).map((color) => (
 							<li
 								key={color.name}
-								className="size-3.5 rounded-full shadow-[inset_0_0_0_1px_rgb(255_255_255/0.25)]"
+								className="size-3.5 rounded-full shadow-[inset_0_0_0_1px_var(--color-border-control)]"
 								style={{ background: color.value }}
 							>
 								<span className="sr-only">{color.name}</span>

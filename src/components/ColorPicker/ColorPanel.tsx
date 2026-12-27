@@ -232,4 +232,4 @@ export function ColorPanel({
 }
 
 const swatchClass =
-	"size-6 cursor-pointer rounded-full bg-(--swatch) shadow-[inset_0_0_0_1px_rgb(255_255_255/0.2)] outline-offset-2 transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-primary aria-pressed:outline-2 aria-pressed:outline-foreground";
+	"size-6 cursor-pointer rounded-full bg-(--swatch) shadow-[inset_0_0_0_1px_var(--color-border-control)] outline-offset-2 transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-primary aria-pressed:outline-2 aria-pressed:outline-foreground";

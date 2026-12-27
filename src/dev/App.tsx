@@ -13,6 +13,7 @@ import { Toaster } from "../components/Toast";
 import { GitHubButton, REPO_URL } from "./github";
 import { CodeLine, Home } from "./Home";
 import { SourceCode, ViewSwitch, type View } from "./SourceCode";
+import { ThemeButton } from "./ThemeButton";
 import { areas, basics, pages, type Page } from "./pages";
 
 const HOME = "home";
@@ -265,6 +266,7 @@ export function App() {
 										className="-mr-1 hidden @3xl:inline-flex pointer-coarse:hidden"
 									/>
 								</Button>
+								<ThemeButton />
 								<GitHubButton />
 							</>
 						}

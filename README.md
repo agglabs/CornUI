@@ -1,6 +1,6 @@
 # cornUI
 
-React components for admin panels, websites and shops. Dark, monochrome, built with Tailwind CSS 4.
+React components for admin panels, websites and shops. Dark or light, monochrome, built with Tailwind CSS 4.
 
 See every component at [cornui.dev](https://cornui.dev).
 
@@ -351,6 +351,25 @@ const { tableProps, reload } = useServerTable({
 ```
 
 Call `reload()` after you add, change or delete something.
+
+## Light and dark
+
+The page is dark until you set `data-theme` on `<html>`. `useTheme` does it for you and remembers the choice in the browser.
+
+```tsx
+import { Button, useTheme } from "cornui";
+
+function ThemeButton() {
+	const { theme, setChoice } = useTheme();
+	return (
+		<Button onClick={() => setChoice(theme === "dark" ? "light" : "dark")}>
+			{theme}
+		</Button>
+	);
+}
+```
+
+`setChoice("system")` follows the system setting. To keep one part dark on a light page, for example buttons on a photo, add `data-theme="dark"` to it.
 
 ## Change the look
 

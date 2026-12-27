@@ -17,6 +17,8 @@ export interface RailItem {
 	/** Adres. Bez niego pozycja jest przyciskiem z `onSelect`. */
 	href?: string;
 	onSelect?: () => void;
+	/** Nie zamyka menu na telefonie, np. przy zmianie motywu. */
+	keepOpen?: boolean;
 	/** Otwarta część panelu. */
 	active?: boolean;
 	/** Kropka, np. przy nowych powiadomieniach. */
@@ -96,7 +98,7 @@ function RailButton({
 						aria-label={label}
 						aria-current={item.active ? "true" : undefined}
 						onClick={() => {
-							onNavigate?.();
+							if (!item.keepOpen) onNavigate?.();
 							item.onSelect?.();
 						}}
 						className={className}

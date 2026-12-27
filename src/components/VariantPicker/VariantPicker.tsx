@@ -86,7 +86,7 @@ export function VariantPicker({
 						className={cn(
 							"relative cursor-pointer select-none text-sm font-medium outline-offset-2 transition-colors has-disabled:cursor-not-allowed has-focus-visible:outline-2 has-focus-visible:outline-primary",
 							option.color && !cards
-								? "size-9 rounded-full shadow-[inset_0_0_0_1px_rgb(255_255_255/0.25)] has-checked:outline-2 has-checked:outline-foreground/60 has-focus-visible:outline-3"
+								? "size-9 rounded-full shadow-[inset_0_0_0_1px_var(--color-border-control)] has-checked:outline-2 has-checked:outline-foreground/60 has-focus-visible:outline-3"
 								: [
 										"border border-border has-checked:border-foreground has-checked:bg-secondary not-has-disabled:not-has-checked:hover:border-border-control",
 										cards
