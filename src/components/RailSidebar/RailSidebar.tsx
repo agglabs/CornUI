@@ -140,7 +140,7 @@ export function RailSidebar({
 			aria-label={collapsed ? "Expand menu" : "Collapse menu"}
 			aria-expanded={!collapsed}
 			onClick={() => setCollapsed(!collapsed)}
-			className="size-8 shrink-0 text-muted-foreground [&_svg]:size-4"
+			className="size-9 shrink-0 text-muted-foreground [&_svg]:size-5"
 		>
 			<Icon strokeWidth={2} name="sidebar" />
 		</Button>
@@ -225,6 +225,7 @@ export function RailSidebar({
 			<Sections
 				sections={sections}
 				collapsed={!phone && collapsed}
+				large
 				expand={() => setCollapsed(false)}
 				linkComponent={linkComponent}
 				onNavigate={phone ? closeMenu : undefined}
@@ -261,7 +262,7 @@ export function RailSidebar({
 				<div
 					className={cn(
 						"flex h-full shrink-0 flex-col overflow-hidden border-r border-border transition-[width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
-						collapsed ? "w-[calc(3.25rem+1px)]" : "w-60",
+						collapsed ? "w-[calc(3.5rem+1px)]" : "w-60",
 					)}
 				>
 					{(hasToggle || !collapsed) && (

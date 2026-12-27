@@ -110,6 +110,8 @@ export const iconFor = (icon: ReactNode, active?: boolean) =>
 
 interface RowContext {
 	collapsed: boolean;
+	/** Ikony 20 px i wyższe wiersze, takie jak w wąskim pasku RailSidebar. */
+	large?: boolean;
 	linkComponent: ElementType;
 	/** Po kliknięciu linku, np. zamknięcie menu na telefonie. */
 	onNavigate?: () => void;
@@ -120,6 +122,7 @@ interface RowContext {
 function Row({
 	item,
 	collapsed,
+	large,
 	linkComponent: Link,
 	onNavigate,
 	expand,
@@ -133,7 +136,12 @@ function Row({
 
 	const content = (
 		<>
-			<span className="relative flex shrink-0 [&_svg]:size-4">
+			<span
+				className={cn(
+					"relative flex shrink-0",
+					large ? "[&_svg]:size-5" : "[&_svg]:size-4",
+				)}
+			>
 				{iconFor(item.icon, item.active || hasActive)}
 				{collapsed && (Boolean(item.count) || hasBadge(item.badge)) && (
 					<span
@@ -162,7 +170,8 @@ function Row({
 	);
 	const className = cn(
 		rowClass,
-		collapsed ? "w-8" : "w-full",
+		large && "h-9",
+		collapsed ? (large ? "w-9 pointer-coarse:h-9" : "w-8") : "w-full",
 		highlighted
 			? "bg-foreground/8 font-medium text-foreground hover:bg-foreground/8"
 			: "text-muted-foreground",
@@ -230,7 +239,12 @@ function Row({
 					)}
 				>
 					<div className="min-h-0 overflow-hidden">
-						<ul className="ml-4 mt-0.5 grid grid-cols-1 gap-0.5 border-l border-border pl-2.5">
+						<ul
+							className={cn(
+								"mt-0.5 grid grid-cols-1 gap-0.5 border-l border-border pl-2.5",
+								large ? "ml-4.5" : "ml-4",
+							)}
+						>
 							{item.items.map((sub) => (
 								<li key={sub.href}>
 									<Link
@@ -241,13 +255,21 @@ function Row({
 										onClick={onNavigate}
 										className={cn(
 											rowClass,
+											large && "h-9",
 											sub.active
 												? "bg-foreground/8 font-medium text-foreground hover:bg-foreground/8"
 												: "text-muted-foreground",
 										)}
 									>
 										{sub.icon && (
-											<span className="flex shrink-0 [&_svg]:size-4">
+											<span
+												className={cn(
+													"flex shrink-0",
+													large
+														? "[&_svg]:size-5"
+														: "[&_svg]:size-4",
+												)}
+											>
 												{iconFor(sub.icon, sub.active)}
 											</span>
 										)}
