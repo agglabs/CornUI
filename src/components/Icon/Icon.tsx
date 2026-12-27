@@ -39,17 +39,32 @@ function Outline({
 	lines,
 	cut,
 	sign,
+	solid,
 	hole,
 }: IconDrawing) {
 	return (
 		<>
 			<path d={[outline, lines, cut, hole].filter(Boolean).join("")} />
-			{sign && <path d={sign} fill="currentColor" stroke="none" />}
+			{(sign || solid) && (
+				<path
+					d={`${sign ?? ""}${solid ?? ""}`}
+					fill="currentColor"
+					stroke="none"
+				/>
+			)}
 		</>
 	);
 }
 
-function Filled({ body, lines, cut, fillCut = cut, sign, hole }: IconDrawing) {
+function Filled({
+	body,
+	lines,
+	cut,
+	fillCut = cut,
+	sign,
+	solid,
+	hole,
+}: IconDrawing) {
 	const id = useId();
 	const cutsOut = Boolean(fillCut || sign || hole);
 	return (
@@ -81,6 +96,7 @@ function Filled({ body, lines, cut, fillCut = cut, sign, hole }: IconDrawing) {
 				/>
 			)}
 			{lines && <path d={lines} />}
+			{solid && <path d={solid} fill="currentColor" stroke="none" />}
 		</>
 	);
 }
