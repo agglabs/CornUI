@@ -579,6 +579,12 @@ function TooltipDemo() {
 						<Button variant="outline">Tab and Enter</Button>
 					</Tooltip>
 					<Tooltip
+						content="Assistant"
+						description="Ask questions about your servers and logs"
+					>
+						<Button variant="outline">With a description</Button>
+					</Tooltip>
+					<Tooltip
 						content="This action cannot be undone"
 						side="bottom"
 					>
@@ -3186,10 +3192,47 @@ function AppShellDemo() {
 /** Menu każdej części panelu. Pierwsza pozycja otwiera się po wybraniu części. */
 const railAreas: Record<
 	string,
-	{ icon: IconName; sections: SidebarSection[] }
+	{ icon: IconName; description: string; sections: SidebarSection[] }
 > = {
+	Devices: {
+		icon: "devices",
+		description: "Cameras, drones and other hardware",
+		sections: [
+			{
+				items: [
+					{
+						label: "Overview",
+						href: "#overview",
+						icon: <Icon name="dashboard" />,
+					},
+					{
+						label: "Recordings",
+						href: "#recordings",
+						icon: <Icon name="recordings" />,
+					},
+				],
+			},
+			{
+				label: "Devices",
+				items: [
+					{
+						label: "Sky Camera",
+						href: "#camera",
+						icon: <Icon name="camera" />,
+						badge: "Live",
+					},
+					{
+						label: "XR-1 Defense",
+						href: "#drone",
+						icon: <Icon name="drone" />,
+					},
+				],
+			},
+		],
+	},
 	Assistant: {
 		icon: "sparkle",
+		description: "Ask questions about your servers and logs",
 		sections: [
 			{
 				items: [
@@ -3201,6 +3244,7 @@ const railAreas: Record<
 	},
 	Cloud: {
 		icon: "cloud",
+		description: "Servers, storage and networks",
 		sections: [
 			{
 				items: [
@@ -3267,6 +3311,7 @@ const railAreas: Record<
 	},
 	Monitoring: {
 		icon: "activity",
+		description: "Uptime and response times",
 		sections: [
 			{
 				items: [
@@ -3286,6 +3331,7 @@ const railAreas: Record<
 	},
 	Logs: {
 		icon: "logs",
+		description: "Everything your apps write, in one place",
 		sections: [
 			{
 				items: [
@@ -3297,6 +3343,7 @@ const railAreas: Record<
 	},
 	Incidents: {
 		icon: "alert",
+		description: "Open problems and who is on call",
 		sections: [
 			{
 				items: [
@@ -3343,8 +3390,9 @@ function RailSidebarExample({ className }: { className?: string }) {
 					<RailSidebar
 						logo={panelLogo}
 						title={area}
-						rail={Object.entries(railAreas).map(([label, { icon }]) => ({
+						rail={Object.entries(railAreas).map(([label, { icon, description }]) => ({
 							label,
+							description,
 							icon: <Icon name={icon} />,
 							active: label === area,
 							onSelect: () => {
@@ -3791,7 +3839,7 @@ export const components: ComponentEntry[] = [
 		id: "rail-sidebar",
 		name: "RailSidebar",
 		description:
-			"Side menu in two columns, for bigger panels: a narrow strip with the main areas and the menu of the open one next to it. The menu can be hidden.",
+			"Side menu in two columns, for bigger panels: a narrow strip with the main areas and the menu of the open one next to it. The menu collapses to icons with tooltips.",
 		render: () => <RailSidebarDemo />,
 	},
 	{

@@ -22,6 +22,8 @@ export interface TooltipProps {
 	side?: "top" | "bottom" | "left" | "right";
 	/** Treść podpowiedzi. */
 	content: ReactNode;
+	/** Mniejszy podpis pod treścią, np. krótkie wyjaśnienie. */
+	description?: ReactNode;
 	/** Element wyzwalający: jeden element, który może dostać fokus (przycisk, link, input). */
 	children: ReactElement<{ "aria-describedby"?: string }>;
 }
@@ -30,7 +32,12 @@ export interface TooltipProps {
  * Podpowiedź pokazywana po najechaniu myszą albo po przejściu fokusem klawiatury.
  * Escape ją zamyka. Wyzwalacz dostaje `aria-describedby`, więc czytnik ekranu odczyta treść.
  */
-export function Tooltip({ content, side = "top", children }: TooltipProps) {
+export function Tooltip({
+	content,
+	description,
+	side = "top",
+	children,
+}: TooltipProps) {
 	const id = useId();
 	const [open, setOpen] = useState(false);
 	const rootRef = useRef<HTMLSpanElement>(null);
@@ -60,9 +67,20 @@ export function Tooltip({ content, side = "top", children }: TooltipProps) {
 				role="tooltip"
 				popover="manual"
 				id={id}
-				className={cn(tooltipVariants(), !open && "hidden")}
+				className={cn(
+					tooltipVariants(),
+					// Pełne zaokrąglenie nie pasuje do kilku wierszy.
+					Boolean(description) &&
+						"max-w-60 whitespace-normal rounded-xl py-2",
+					!open && "hidden",
+				)}
 			>
 				{content}
+				{description && (
+					<span className="mt-0.5 block text-[0.6875rem] font-normal leading-snug text-primary-foreground/65">
+						{description}
+					</span>
+				)}
 			</span>
 		</span>
 	);

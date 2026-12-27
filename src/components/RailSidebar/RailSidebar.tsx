@@ -11,6 +11,8 @@ import { Tooltip } from "../Tooltip";
 export interface RailItem {
 	/** Nazwa w podpowiedzi i dla czytnika ekranu. */
 	label: string;
+	/** Mniejszy podpis w podpowiedzi, np. co jest w tej części. */
+	description?: string;
 	icon: ReactNode;
 	/** Adres. Bez niego pozycja jest przyciskiem z `onSelect`. */
 	href?: string;
@@ -22,7 +24,7 @@ export interface RailItem {
 }
 
 export interface RailSidebarProps {
-	/** Znak na górze paska, najlepiej 22 px. */
+	/** Znak na górze paska, najlepiej 22 px. Na telefonie jest tam przycisk menu. */
 	logo?: ReactNode;
 	/** Główne części panelu, na górze paska. */
 	rail: RailItem[];
@@ -70,7 +72,11 @@ function RailButton({
 	const label = item.dot ? `${item.label}, new` : item.label;
 	return (
 		<li>
-			<Tooltip content={item.label} side="right">
+			<Tooltip
+				content={item.label}
+				description={item.description}
+				side="right"
+			>
 				{item.href ? (
 					<Link
 						href={item.href}
@@ -105,8 +111,8 @@ function RailButton({
 
 /**
  * Menu w dwóch kolumnach: wąski pasek z częściami panelu i obok menu otwartej części.
- * Menu można schować, a pasek zostaje. W AppShell na wąskim ekranie obie kolumny
- * wysuwają się z lewej jako Sheet.
+ * Menu zwija się do samych ikon z podpowiedziami. W AppShell na wąskim ekranie obie
+ * kolumny wysuwają się z lewej jako Sheet, a zamiast logo jest przycisk menu.
  */
 export function RailSidebar({
 	logo,
@@ -131,7 +137,7 @@ export function RailSidebar({
 		<Button
 			variant="ghost"
 			size="icon"
-			aria-label={collapsed ? "Show menu" : "Hide menu"}
+			aria-label={collapsed ? "Expand menu" : "Collapse menu"}
 			aria-expanded={!collapsed}
 			onClick={() => setCollapsed(!collapsed)}
 			className="size-8 shrink-0 text-muted-foreground [&_svg]:size-4"
@@ -147,23 +153,32 @@ export function RailSidebar({
 				aria-label={ariaLabel}
 				className="flex h-full w-14 shrink-0 flex-col items-center border-r border-border"
 			>
-				{logo && (
+				{phone ? (
 					<span className="flex h-14 shrink-0 items-center">
-						{logo}
+						<Button
+							variant="ghost"
+							size="icon"
+							aria-label="Close menu"
+							onClick={closeMenu}
+							className="size-8 text-muted-foreground [&_svg]:size-4"
+						>
+							<Icon strokeWidth={2} name="menu" />
+						</Button>
 					</span>
+				) : (
+					logo && (
+						<span className="flex h-14 shrink-0 items-center">
+							{logo}
+						</span>
+					)
 				)}
 				<div
 					className={cn(
 						"flex min-h-0 flex-1 flex-col justify-between gap-6 overflow-y-auto pb-2.5 [scrollbar-width:none]",
-						!logo && "pt-2.5",
+						!logo && !phone && "pt-2.5",
 					)}
 				>
 					<ul className="grid gap-1">
-						{!phone && hasToggle && collapsed && (
-							<li className="flex justify-center pb-1">
-								{toggle}
-							</li>
-						)}
 						{/* Na telefonie zmiana części zostawia menu otwarte. */}
 						{rail.map((item) => (
 							<RailButton
@@ -202,11 +217,15 @@ export function RailSidebar({
 	const menu = (phone: boolean) => (
 		<nav
 			aria-label={title}
-			className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2.5 pb-2.5 [scrollbar-width:none]"
+			className={cn(
+				"min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-2.5 pb-2.5 [scrollbar-width:none]",
+				!phone && collapsed && !hasToggle && "pt-2.5",
+			)}
 		>
 			<Sections
 				sections={sections}
-				collapsed={false}
+				collapsed={!phone && collapsed}
+				expand={() => setCollapsed(false)}
 				linkComponent={linkComponent}
 				onNavigate={phone ? closeMenu : undefined}
 			/>
@@ -216,7 +235,7 @@ export function RailSidebar({
 	return (
 		<>
 			{shell && hasToggle && (
-				<div className="flex h-14 shrink-0 items-center gap-2 border-b border-border px-2.5 @3xl:hidden">
+				<div className="flex h-14 shrink-0 items-center gap-2 border-b border-border px-3 @3xl:hidden">
 					<Button
 						variant="ghost"
 						size="icon"
@@ -224,9 +243,9 @@ export function RailSidebar({
 						aria-haspopup="dialog"
 						aria-expanded={shell.menuOpen}
 						onClick={() => shell.setMenuOpen(true)}
-						className="size-8 text-muted-foreground"
+						className="size-8 text-muted-foreground [&_svg]:size-4"
 					>
-						<Icon strokeWidth={2} name="sidebar" />
+						<Icon strokeWidth={2} name="menu" />
 					</Button>
 					<span className="truncate text-sm font-medium">{title}</span>
 				</div>
@@ -241,20 +260,21 @@ export function RailSidebar({
 				{column(false)}
 				<div
 					className={cn(
-						"overflow-hidden transition-[width,visibility] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
-						// `invisible` wyłącza schowane linki z klawiatury.
-						collapsed ? "invisible w-0" : "w-60",
+						"flex h-full shrink-0 flex-col overflow-hidden border-r border-border transition-[width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
+						collapsed ? "w-[calc(3.25rem+1px)]" : "w-60",
 					)}
 				>
-					<div className="flex h-full w-60 flex-col border-r border-border">
-						<div className="flex h-14 shrink-0 items-center justify-between gap-2 pl-4.5 pr-2.5">
-							<span className="truncate font-medium tracking-tight">
-								{title}
-							</span>
+					{(hasToggle || !collapsed) && (
+						<div className="flex h-14 shrink-0 items-center justify-between gap-2 px-2.5">
+							{!collapsed && (
+								<span className="truncate pl-2 font-medium tracking-tight">
+									{title}
+								</span>
+							)}
 							{hasToggle && toggle}
 						</div>
-						{menu(false)}
-					</div>
+					)}
+					{menu(false)}
 				</div>
 			</aside>
 			{shell && (
@@ -269,20 +289,9 @@ export function RailSidebar({
 					<div className="flex min-h-0 flex-1">
 						{column(true)}
 						<div className="flex min-w-0 flex-1 flex-col">
-							<div className="flex h-14 shrink-0 items-center justify-between gap-2 pl-4.5 pr-2.5">
-								<SheetTitle className="truncate text-base font-medium tracking-tight">
-									{title}
-								</SheetTitle>
-								<Button
-									variant="ghost"
-									size="icon"
-									aria-label="Close"
-									onClick={closeMenu}
-									className="size-8 text-muted-foreground"
-								>
-									<Icon strokeWidth={2} name="x" />
-								</Button>
-							</div>
+							<SheetTitle className="flex h-14 shrink-0 items-center px-4.5 text-base font-medium tracking-tight">
+								<span className="truncate">{title}</span>
+							</SheetTitle>
 							{menu(true)}
 						</div>
 					</div>
