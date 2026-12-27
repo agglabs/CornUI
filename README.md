@@ -82,7 +82,7 @@ In the Next.js app router, a file that passes functions such as `onClick` needs 
 
 **Admin panels**
 
-- **Layout:** AppShell, Footer, Navbar, PageHeader, Sidebar
+- **Layout:** AppShell, Footer, Navbar, PageHeader, RailSidebar, Sidebar
 - **Data:** Chart, CodeBlock, ColorPalette, Stat, StatusLabel, StatusSummary, Table, Timeline, UptimeBar
 
 **Websites**

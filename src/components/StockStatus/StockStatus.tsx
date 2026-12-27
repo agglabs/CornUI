@@ -40,7 +40,7 @@ const marks: Record<StockState, ReactNode> = {
 	"sold-out": (
 		<>
 			<circle cx="6" cy="6" r="4.5" stroke="currentColor" />
-			<path d="m3 9 6-6" stroke="currentColor" />
+			<path d="M3.2 8.8l5.6-5.6" stroke="currentColor" />
 		</>
 	),
 };

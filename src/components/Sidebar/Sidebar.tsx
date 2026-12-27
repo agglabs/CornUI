@@ -38,6 +38,8 @@ export interface SidebarItem {
 	count?: number;
 	/** Mała etykieta po prawej, np. „New”. Po zwinięciu zostaje kropka. */
 	badge?: ReactNode;
+	/** Link do innej strony. Otwiera się w nowej karcie i ma strzałkę po prawej. */
+	external?: boolean;
 	/** Podstrony rozwijane pod pozycją. */
 	items?: SidebarSubItem[];
 }
@@ -101,7 +103,7 @@ const hasBadge = (badge: ReactNode) =>
 	badge !== undefined && badge !== null && badge !== false && badge !== "";
 
 /** Bieżąca strona ma pełną ikonę. Działa z ikonami z `Icon`, inne zostają bez zmian. */
-const iconFor = (icon: ReactNode, active?: boolean) =>
+export const iconFor = (icon: ReactNode, active?: boolean) =>
 	active && isValidElement<IconProps>(icon) && icon.type === Icon
 		? cloneElement(icon, { variant: "fill" })
 		: icon;
@@ -132,7 +134,7 @@ function Row({
 	const content = (
 		<>
 			<span className="relative flex shrink-0 [&_svg]:size-4">
-				{iconFor(item.icon, highlighted)}
+				{iconFor(item.icon, item.active || hasActive)}
 				{collapsed && (Boolean(item.count) || hasBadge(item.badge)) && (
 					<span
 						aria-hidden="true"
@@ -194,10 +196,18 @@ function Row({
 		<Link
 			href={item.href}
 			aria-current={item.active ? "page" : undefined}
+			{...(item.external && { target: "_blank", rel: "noreferrer" })}
 			onClick={onNavigate}
 			className={className}
 		>
 			{content}
+			{!collapsed && item.external && (
+				<Icon
+					strokeWidth={2}
+					name="arrow-up-right"
+					className="size-3.5 shrink-0"
+				/>
+			)}
 		</Link>
 	);
 
@@ -258,7 +268,7 @@ function Row({
 	);
 }
 
-function Sections({
+export function Sections({
 	sections,
 	...row
 }: RowContext & { sections: SidebarSection[] }) {
@@ -302,7 +312,7 @@ function Sections({
 	));
 }
 
-function AccountMenu({
+export function AccountMenu({
 	account,
 	variant,
 	onNavigate,

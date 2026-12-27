@@ -197,6 +197,11 @@ export {
 	type SidebarSubItem,
 	type SidebarSection,
 } from "./components/Sidebar";
+export {
+	RailSidebar,
+	type RailSidebarProps,
+	type RailItem,
+} from "./components/RailSidebar";
 export { Footer, type FooterProps, type FooterLink } from "./components/Footer";
 export {
 	SiteFooter,

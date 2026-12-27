@@ -20,6 +20,7 @@ import {
 	type SidebarAccount,
 	type SidebarSection,
 } from "../components/Sidebar";
+import { RailSidebar } from "../components/RailSidebar";
 import { Footer } from "../components/Footer";
 import { ConfirmDialogDemo, ServerTableDemo } from "./tableDemos";
 import { CodeInputDemo, PasswordInputDemo, SsoButtonDemo } from "./authDemos";
@@ -177,31 +178,13 @@ function ButtonMatrix() {
 
 function PlusIcon() {
 	return (
-		<svg
-			viewBox="0 0 24 24"
-			fill="none"
-			stroke="currentColor"
-			strokeWidth="2"
-			strokeLinecap="round"
-			strokeLinejoin="round"
-		>
-			<path d="M12 5v14M5 12h14" />
-		</svg>
+		<Icon name="plus" strokeWidth={2} />
 	);
 }
 
 function ArrowRightIcon() {
 	return (
-		<svg
-			viewBox="0 0 24 24"
-			fill="none"
-			stroke="currentColor"
-			strokeWidth="2"
-			strokeLinecap="round"
-			strokeLinejoin="round"
-		>
-			<path d="M5 12h14M13 6l6 6-6 6" />
-		</svg>
+		<Icon name="arrow-right" strokeWidth={2} />
 	);
 }
 
@@ -779,42 +762,10 @@ function SeparatorDemo() {
 	);
 }
 
-const iconProps = {
-	viewBox: "0 0 24 24",
-	fill: "none",
-	stroke: "currentColor",
-	strokeWidth: 2,
-	strokeLinecap: "round" as const,
-	strokeLinejoin: "round" as const,
-	"aria-hidden": true,
-};
-
-const EditIcon = () => (
-	<svg {...iconProps}>
-		<path d="M12 20h9" />
-		<path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
-	</svg>
-);
-const CopyIcon = () => (
-	<svg {...iconProps}>
-		<rect x="9" y="9" width="13" height="13" rx="2" />
-		<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-	</svg>
-);
-const ArchiveIcon = () => (
-	<svg {...iconProps}>
-		<rect x="2" y="3" width="20" height="5" rx="1" />
-		<path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" />
-		<path d="M10 12h4" />
-	</svg>
-);
-const TrashIcon = () => (
-	<svg {...iconProps}>
-		<path d="M3 6h18" />
-		<path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-		<path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
-	</svg>
-);
+const EditIcon = () => <Icon name="edit" />;
+const CopyIcon = () => <Icon name="copy" />;
+const ArchiveIcon = () => <Icon name="folder" />;
+const TrashIcon = () => <Icon name="trash" />;
 
 function DropdownDemo() {
 	const [last, setLast] = useState<string>("—");
@@ -1487,44 +1438,13 @@ const languageNames = [
 ];
 
 const planIcon = (
-	<svg
-		viewBox="0 0 24 24"
-		fill="none"
-		stroke="currentColor"
-		strokeWidth={2}
-		strokeLinecap="round"
-		strokeLinejoin="round"
-		aria-hidden="true"
-	>
-		<path d="M12 2 2 7l10 5 10-5-10-5Z" />
-		<path d="m2 17 10 5 10-5M2 12l10 5 10-5" />
-	</svg>
+	<Icon name="layers" />
 );
 const boltIcon = (
-	<svg
-		viewBox="0 0 24 24"
-		fill="none"
-		stroke="currentColor"
-		strokeWidth={2}
-		strokeLinecap="round"
-		strokeLinejoin="round"
-		aria-hidden="true"
-	>
-		<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" />
-	</svg>
+	<Icon name="zap" />
 );
 const starIcon = (
-	<svg
-		viewBox="0 0 24 24"
-		fill="none"
-		stroke="currentColor"
-		strokeWidth={2}
-		strokeLinecap="round"
-		strokeLinejoin="round"
-		aria-hidden="true"
-	>
-		<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z" />
-	</svg>
+	<Icon name="star" />
 );
 
 function SelectDemo() {
@@ -1691,17 +1611,7 @@ function SelectDemo() {
 }
 
 const searchIcon = (
-	<svg
-		viewBox="0 0 24 24"
-		fill="none"
-		stroke="currentColor"
-		strokeWidth={2}
-		strokeLinecap="round"
-		aria-hidden="true"
-	>
-		<circle cx="11" cy="11" r="7" />
-		<path d="m20 20-4-4" />
-	</svg>
+	<Icon name="search" />
 );
 
 function InputDemo() {
@@ -2978,20 +2888,6 @@ function SheetDemo() {
 	);
 }
 
-const navIcon = (d: string) => (
-	<svg
-		viewBox="0 0 24 24"
-		fill="none"
-		stroke="currentColor"
-		strokeWidth={1.75}
-		strokeLinecap="round"
-		strokeLinejoin="round"
-		aria-hidden="true"
-	>
-		<path d={d} />
-	</svg>
-);
-
 /** Znak One, ten sam co w SsoButton. */
 const panelLogo = (
 	<svg
@@ -3032,23 +2928,17 @@ const panelAccount: SidebarAccount = {
 	items: [
 		{
 			label: "Profile",
-			icon: navIcon(
-				"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.5 20.5c0-3.5 3.3-5.5 7.5-5.5s7.5 2 7.5 5.5",
-			),
+			icon: <Icon name="user" />,
 			onSelect: () => {},
 		},
 		{
 			label: "Billing",
-			icon: navIcon(
-				"M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3 10h18M7 15h3",
-			),
+			icon: <Icon name="file" />,
 			onSelect: () => {},
 		},
 		{
 			label: "Sign out",
-			icon: navIcon(
-				"M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9",
-			),
+			icon: <Icon name="log-out" />,
 			variant: "destructive",
 			onSelect: () => {},
 		},
@@ -3061,22 +2951,18 @@ const panelSections: SidebarSection[] = [
 			{
 				label: "Dashboard",
 				href: "#dashboard",
-				icon: navIcon(
-					"M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z",
-				),
+				icon: <Icon name="dashboard" />,
 			},
 			{
 				label: "Orders",
 				href: "#orders",
 				count: 12,
-				icon: navIcon("M6 8h12l1 12H5L6 8ZM9 8a3 3 0 0 1 6 0"),
+				icon: <Icon name="cart" />,
 			},
 			{
 				label: "Customers",
 				href: "#customers",
-				icon: navIcon(
-					"M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM3 20c0-3.5 2.5-6 6-6s6 2.5 6 6M16 4.5a3.5 3.5 0 0 1 0 6M18 14.5c2 .8 3 2.800 3 5.500",
-				),
+				icon: <Icon name="users" />,
 			},
 		],
 	},
@@ -3085,26 +2971,22 @@ const panelSections: SidebarSection[] = [
 		items: [
 			{
 				label: "Products",
-				icon: navIcon(
-					"m12 3 8 4.500v9L12 21l-8-4.500v-9L12 3ZM4 7.500l8 4.500 8-4.500M12 12v9",
-				),
+				icon: <Icon name="cluster" />,
 				items: [
 					{
 						label: "All products",
 						href: "#products",
-						icon: navIcon("M4 6h16M4 12h16M4 18h16"),
+						icon: <Icon name="menu" />,
 					},
 					{
 						label: "Categories",
 						href: "#categories",
-						icon: navIcon(
-							"M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
-						),
+						icon: <Icon name="integrations" />,
 					},
 					{
 						label: "Inventory",
 						href: "#inventory",
-						icon: navIcon("M4 9h16v11H4zM3 4h18v5H3zM10 13h4"),
+						icon: <Icon name="folder" />,
 						badge: "Low",
 					},
 				],
@@ -3113,7 +2995,7 @@ const panelSections: SidebarSection[] = [
 				label: "Reports",
 				href: "#reports",
 				badge: "New",
-				icon: navIcon("M4 20h16M7 16v-5M12 16V5M17 16V9"),
+				icon: <Icon name="activity" />,
 			},
 		],
 	},
@@ -3123,9 +3005,7 @@ const panelFooterItems: SidebarItem[] = [
 	{
 		label: "Settings",
 		href: "#settings",
-		icon: navIcon(
-			"M4 8h9M17 8h3M4 16h3M11 16h9M15 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM9 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z",
-		),
+		icon: <Icon name="settings" />,
 	},
 ];
 
@@ -3299,6 +3179,211 @@ function AppShellDemo() {
 			<PanelExample title="Sidebar only" />
 			<PanelExample title="With the top bar" navbar />
 			<PanelExample title="Phone" className="w-full max-w-sm" />
+		</div>
+	);
+}
+
+/** Menu każdej części panelu. Pierwsza pozycja otwiera się po wybraniu części. */
+const railAreas: Record<
+	string,
+	{ icon: IconName; sections: SidebarSection[] }
+> = {
+	Assistant: {
+		icon: "sparkle",
+		sections: [
+			{
+				items: [
+					{ label: "Chats", href: "#chats", icon: <Icon name="chat" /> },
+					{ label: "Files", href: "#files", icon: <Icon name="folder" /> },
+				],
+			},
+		],
+	},
+	Cloud: {
+		icon: "cloud",
+		sections: [
+			{
+				items: [
+					{
+						label: "Servers",
+						icon: <Icon name="server" />,
+						items: [
+							{ label: "All servers", href: "#servers" },
+							{ label: "Snapshots", href: "#snapshots" },
+							{ label: "Placement groups", href: "#groups" },
+						],
+					},
+					{
+						label: "Volumes",
+						icon: <Icon name="drive" />,
+						items: [
+							{ label: "All volumes", href: "#volumes" },
+							{ label: "Backups", href: "#backups" },
+						],
+					},
+					{
+						label: "Networks",
+						icon: <Icon name="network" />,
+						items: [
+							{ label: "Private networks", href: "#networks" },
+							{ label: "Floating IPs", href: "#ips" },
+						],
+					},
+					{
+						label: "Databases",
+						href: "#databases",
+						icon: <Icon name="database" />,
+					},
+					{
+						label: "Load balancers",
+						href: "#balancers",
+						icon: <Icon name="load-balancer" />,
+					},
+					{
+						label: "Clusters",
+						href: "#clusters",
+						icon: <Icon name="cluster" />,
+					},
+					{ label: "Map", href: "#map", icon: <Icon name="map" /> },
+					{
+						label: "Security",
+						href: "#security",
+						icon: <Icon name="shield" />,
+					},
+					{
+						label: "Integrations",
+						href: "#integrations",
+						icon: <Icon name="integrations" />,
+					},
+					{
+						label: "Documentation",
+						href: "https://cornui.dev",
+						external: true,
+						icon: <Icon name="file" />,
+					},
+				],
+			},
+		],
+	},
+	Monitoring: {
+		icon: "activity",
+		sections: [
+			{
+				items: [
+					{
+						label: "Uptime",
+						href: "#uptime",
+						icon: <Icon name="check-circle" />,
+					},
+					{
+						label: "Response times",
+						href: "#times",
+						icon: <Icon name="clock" />,
+					},
+				],
+			},
+		],
+	},
+	Logs: {
+		icon: "logs",
+		sections: [
+			{
+				items: [
+					{ label: "Live", href: "#live", icon: <Icon name="play" /> },
+					{ label: "Search", href: "#search", icon: <Icon name="search" /> },
+				],
+			},
+		],
+	},
+	Incidents: {
+		icon: "alert",
+		sections: [
+			{
+				items: [
+					{
+						label: "Open",
+						href: "#open",
+						icon: <Icon name="warning" />,
+						badge: 2,
+					},
+					{
+						label: "On call",
+						href: "#on-call",
+						icon: <Icon name="users" />,
+					},
+				],
+			},
+		],
+	},
+};
+
+const firstPage = (area: string) => {
+	const [item] = railAreas[area].sections[0].items;
+	return item.items?.[0].href ?? item.href ?? "";
+};
+
+function RailSidebarExample({ className }: { className?: string }) {
+	const [area, setArea] = useState("Cloud");
+	const [current, setCurrent] = useState("#servers");
+	const { sections } = railAreas[area];
+	const page = sections
+		.flatMap((section) => section.items)
+		.flatMap((item) =>
+			(item.items ?? [item]).map(({ label, href }) => ({ label, href })),
+		)
+		.find((item) => item.href === current);
+	return (
+		<div
+			className={className}
+			onClick={demoLinks((href) => href.startsWith("#") && setCurrent(href))}
+		>
+			<AppShell
+				className="h-180 rounded-panel border border-border"
+				sidebar={
+					<RailSidebar
+						logo={panelLogo}
+						title={area}
+						rail={Object.entries(railAreas).map(([label, { icon }]) => ({
+							label,
+							icon: <Icon name={icon} />,
+							active: label === area,
+							onSelect: () => {
+								setArea(label);
+								setCurrent(firstPage(label));
+							},
+						}))}
+						railFooter={[
+							{
+								label: "Notifications",
+								icon: <Icon name="bell" />,
+								dot: true,
+							},
+							{ label: "Messages", icon: <Icon name="chat" /> },
+							{ label: "Calendar", icon: <Icon name="calendar" /> },
+							{ label: "Shortcuts", icon: <Icon name="command" /> },
+							{ label: "Settings", icon: <Icon name="settings" /> },
+						]}
+						account={panelAccount}
+						sections={sections.map((section) => ({
+							...section,
+							items: withActive(section.items, current),
+						}))}
+					/>
+				}
+			>
+				<div className="text-2xl font-medium tracking-tight">
+					{page?.label}
+				</div>
+			</AppShell>
+		</div>
+	);
+}
+
+function RailSidebarDemo() {
+	return (
+		<div className="grid grid-cols-1 gap-10">
+			<RailSidebarExample />
+			<RailSidebarExample className="w-full max-w-sm" />
 		</div>
 	);
 }
@@ -3701,6 +3786,13 @@ export const components: ComponentEntry[] = [
 		description:
 			"Side menu with sections, counters, nested pages and the account at the bottom. It collapses to icons with tooltips.",
 		render: () => <SidebarDemo />,
+	},
+	{
+		id: "rail-sidebar",
+		name: "RailSidebar",
+		description:
+			"Side menu in two columns, for bigger panels: a narrow strip with the main areas and the menu of the open one next to it. The menu can be hidden.",
+		render: () => <RailSidebarDemo />,
 	},
 	{
 		id: "navbar",

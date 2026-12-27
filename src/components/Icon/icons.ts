@@ -33,6 +33,7 @@ const tray = "M4 15v1.5A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5V15";
 
 export const icons = {
 	// Strzałki i znaki
+	"arrow-right": { lines: "M5 12h13.5M13 6.5l5.5 5.5-5.5 5.5" },
 	"arrow-up-right": { lines: "M7.5 16.5l9-9M9 7.5h7.5V15" },
 	check: { lines: "M5 12.8l4.4 4.4L19 7.5" },
 	"chevron-down": { lines: "M6.5 9.25l5.5 5.5 5.5-5.5" },
@@ -74,6 +75,11 @@ export const icons = {
 		lines: "M8 3v3.5M16 3v3.5",
 		cut: "M8 10.5h8",
 	},
+	card: {
+		body: box(3, 5, 18, 14, 3.5),
+		cut: "M3 10h18M7 15h3",
+		fillCut: "M1 10h22M7 15h3",
+	},
 	cart: {
 		body: "M6.4 7.4H19a1.5 1.5 0 0 1 1.4 1.9l-1.5 5a2 2 0 0 1-1.9 1.4H9.7a2 2 0 0 1-2-1.6Z",
 		lines: "M3 4h1.4a1.5 1.5 0 0 1 1.5 1.2l.5 2.2M10 19.75h.01M17 19.75h.01",
@@ -84,7 +90,7 @@ export const icons = {
 	clock: { body: disc, cut: "M12 7.2V12l-3.4-1.9" },
 	command: {
 		body: "M9 9V6.25A2.75 2.75 0 1 0 6.25 9h11.5A2.75 2.75 0 1 0 15 6.25v11.5A2.75 2.75 0 1 0 17.75 15H6.25A2.75 2.75 0 1 0 9 17.75Z",
-		fillCut: "M12 12h.01",
+		fillCut: "M11.99 12h.02",
 	},
 	copy: {
 		body: box(8.5, 8.5, 12, 12, 3.5),
@@ -96,6 +102,9 @@ export const icons = {
 			box(13.5, 3.5, 7, 5, 2) +
 			box(13.5, 11.5, 7, 9, 2) +
 			box(3.5, 15, 7, 5.5, 2),
+	},
+	dollar: {
+		lines: "M12 3.5v17M16.5 8c-.4-1.7-2-2.5-4.5-2.5S7.5 6.7 7.5 8.7c0 4.6 9 2 9 6.6 0 2-1.9 3.2-4.5 3.2S7.7 17.6 7.2 15.9",
 	},
 	download: { lines: `M12 4v11M7.5 10.5L12 15l4.5-4.5${tray}` },
 	edit: {
@@ -203,6 +212,7 @@ export const icons = {
 		lines: circle(7.25, 17.5, 1.75) + circle(17.5, 17.5, 1.75),
 		fillCut: circle(7.25, 17.5, 2.75) + circle(17.5, 17.5, 2.75),
 	},
+	undo: { lines: "M9 5.5L4.5 10 9 14.5M4.5 10H14a5 5 0 0 1 0 10h-3" },
 	upload: { lines: `M12 15.5v-11M7.5 9L12 4.5 16.5 9${tray}` },
 	user: {
 		body: `${circle(12, 7.75, 4)}M4.75 20.25c.6-3.5 3.5-5.25 7.25-5.25s6.65 1.75 7.25 5.25Z`,
@@ -278,7 +288,7 @@ export const icons = {
 			circle(18.5, 18.5, 2.75) +
 			box(9, 9, 6, 6, 2),
 		lines: "M7.5 7.5l2 2M16.5 7.5l-2 2M7.5 16.5l2-2M16.5 16.5l-2-2",
-		fillCut: "M12 12h.01",
+		fillCut: "M11.99 12h.02",
 	},
 	infrared: {
 		body: box(3.5, 8, 5, 8, 2),

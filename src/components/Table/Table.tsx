@@ -107,11 +107,11 @@ function SortIcon({ direction }: { direction?: "asc" | "desc" }) {
 			className="size-3.5 shrink-0"
 		>
 			<path
-				d="m7 9 5-5 5 5"
+				d="M7.5 9.5L12 5l4.5 4.5"
 				opacity={direction === "asc" ? 1 : direction ? 0.25 : 0.5}
 			/>
 			<path
-				d="m7 15 5 5 5-5"
+				d="M7.5 14.5L12 19l4.5-4.5"
 				opacity={direction === "desc" ? 1 : direction ? 0.25 : 0.5}
 			/>
 		</svg>

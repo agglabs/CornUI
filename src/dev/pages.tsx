@@ -82,7 +82,7 @@ const groups: {
 		name: "Layout",
 		description: "The frame of an admin panel.",
 		icon: "dashboard",
-		ids: ["app-shell", "footer", "navbar", "sidebar"],
+		ids: ["app-shell", "footer", "navbar", "rail-sidebar", "sidebar"],
 	},
 	{
 		area: "Everywhere",
