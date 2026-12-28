@@ -250,7 +250,9 @@ export function RailSidebar({
 					>
 						<Icon strokeWidth={2} name="menu" />
 					</Button>
-					<span className="truncate text-sm font-medium">{title}</span>
+					<span className="truncate text-sm font-medium">
+						{title}
+					</span>
 				</div>
 			)}
 			<aside

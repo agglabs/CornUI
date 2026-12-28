@@ -1,6 +1,7 @@
 import { useId, useState, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { Icon } from "../Icon";
+import { withLoading } from "../Loading";
 
 export interface AccordionItem {
 	/** Stałe id sekcji. */
@@ -36,8 +37,7 @@ const sizes = {
 	lg: { trigger: "py-5 text-lg", content: "pb-6 text-base" },
 } as const;
 
-/** Rozwijane sekcje, np. ustawienia albo pytania i odpowiedzi. */
-export function Accordion({
+function AccordionView({
 	items,
 	multiple = false,
 	value,
@@ -159,3 +159,16 @@ export function Accordion({
 		</div>
 	);
 }
+
+/** Rozwijane sekcje, np. ustawienia albo pytania i odpowiedzi. */
+export const Accordion = withLoading<AccordionProps>(
+	"Accordion",
+	AccordionView,
+	{
+		items: Array.from({ length: 4 }, (_, index) => ({
+			value: `${index}`,
+			title: "Section title goes here",
+			content: "",
+		})),
+	},
+);

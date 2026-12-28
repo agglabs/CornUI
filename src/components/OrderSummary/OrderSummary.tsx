@@ -5,6 +5,7 @@ import { getSubtotal } from "../../lib/useCart";
 import { Button } from "../Button";
 import { CartList, type CartItem } from "../CartList";
 import { Input } from "../Input";
+import { withLoading } from "../Loading";
 
 export interface OrderSummaryProps extends MoneyFormat {
 	items: CartItem[];
@@ -29,8 +30,7 @@ export interface OrderSummaryProps extends MoneyFormat {
 	className?: string;
 }
 
-/** Podsumowanie zamówienia. Kwoty są do pokazania: do zapłaty liczy je serwer. */
-export function OrderSummary({
+function OrderSummaryView({
 	items,
 	showItems = false,
 	delivery,
@@ -172,3 +172,17 @@ export function OrderSummary({
 		</section>
 	);
 }
+
+/** Podsumowanie zamówienia. Kwoty są do pokazania: do zapłaty liczy je serwer. */
+export const OrderSummary = withLoading<OrderSummaryProps>(
+	"OrderSummary",
+	OrderSummaryView,
+	{
+		items: Array.from({ length: 2 }, (_, index) => ({
+			id: `${index}`,
+			name: "Product name",
+			price: 100,
+			quantity: 1,
+		})),
+	},
+);

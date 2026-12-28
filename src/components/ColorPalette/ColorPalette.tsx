@@ -13,6 +13,7 @@ import {
 	type ColorFormat,
 } from "../../lib/color";
 import { Icon } from "../Icon";
+import { withLoading } from "../Loading";
 
 export interface PaletteColor {
 	/** Kolor `#rrggbb`. */
@@ -76,10 +77,7 @@ const styleOf = (color: PaletteColor) =>
 
 const inset = "shadow-[inset_0_0_0_1px_var(--color-border)]";
 
-/**
- * Kolory marki do pokazania, np. w brand guidelines. Kliknięcie kopiuje kod koloru.
- */
-export function ColorPalette({
+function ColorPaletteView({
 	colors,
 	layout = "cards",
 	formats = ["hex", "rgb"],
@@ -306,3 +304,17 @@ export function ColorPalette({
 		</div>
 	);
 }
+
+/**
+ * Kolory marki do pokazania, np. w brand guidelines. Kliknięcie kopiuje kod koloru.
+ */
+export const ColorPalette = withLoading<ColorPaletteProps>(
+	"ColorPalette",
+	ColorPaletteView,
+	{
+		colors: Array.from({ length: 4 }, (_, index) => ({
+			value: "#808080",
+			name: `Color ${index}`,
+		})),
+	},
+);

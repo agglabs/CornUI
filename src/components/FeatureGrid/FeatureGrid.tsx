@@ -2,6 +2,8 @@ import { type ElementType, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { Icon } from "../Icon";
 import { Sketch, type SketchName } from "../Sketch";
+import { withLoading } from "../Loading";
+import { Skeleton } from "../Skeleton";
 
 export interface Feature {
 	title: string;
@@ -43,8 +45,7 @@ const sizeClass = {
 	large: "@2xl:col-span-2 @2xl:row-span-2",
 };
 
-/** Kafelki różnej wielkości: funkcje produktu albo same produkty. */
-export function FeatureGrid({
+function FeatureGridView({
 	items,
 	columns = 3,
 	headingLevel = 3,
@@ -160,3 +161,16 @@ export function FeatureGrid({
 		</div>
 	);
 }
+
+/** Kafelki różnej wielkości: funkcje produktu albo same produkty. */
+export const FeatureGrid = withLoading<FeatureGridProps>(
+	"FeatureGrid",
+	FeatureGridView,
+	{
+		items: Array.from({ length: 3 }, (_, index) => ({
+			title: `Feature title ${index + 1}`,
+			description: "A short sentence that describes this feature.",
+			icon: <Skeleton className="size-5" />,
+		})),
+	},
+);

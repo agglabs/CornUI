@@ -15,6 +15,8 @@ import {
 	SheetHeader,
 	SheetTitle,
 } from "../Sheet";
+import { withLoading } from "../Loading";
+import { Skeleton } from "../Skeleton";
 
 export interface ProductGridItem extends Omit<
 	ProductCardProps,
@@ -82,11 +84,7 @@ const matches = (
 			tagsOf(product, id).some((tag) => values.includes(tag)),
 	);
 
-/**
- * Lista produktów z filtrami i kolejnością. Filtry stoją z boku, a w wąskim miejscu otwierają
- * się w panelu.
- */
-export function ProductGrid({
+function ProductGridView({
 	products,
 	filters = [],
 	sortable = true,
@@ -279,3 +277,22 @@ export function ProductGrid({
 		</div>
 	);
 }
+
+/**
+ * Lista produktów z filtrami i kolejnością. Filtry stoją z boku, a w wąskim miejscu otwierają
+ * się w panelu.
+ */
+export const ProductGrid = withLoading<ProductGridProps>(
+	"ProductGrid",
+	ProductGridView,
+	{
+		products: Array.from({ length: 6 }, (_, index) => ({
+			id: `${index}`,
+			name: "Product name",
+			href: "#",
+			description: "Short description",
+			price: 100,
+			image: <Skeleton className="size-full rounded-none" />,
+		})),
+	},
+);

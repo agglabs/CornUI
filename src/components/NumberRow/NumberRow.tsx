@@ -1,5 +1,6 @@
 import { type ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import { withLoading } from "../Loading";
 
 export interface NumberItem {
 	/** Gotowy zapis, np. „24 h” albo „99.9%”. */
@@ -15,8 +16,7 @@ export interface NumberRowProps {
 	className?: string;
 }
 
-/** Kilka dużych liczb w rzędzie, na stronę internetową. W panelu lepszy jest Stat. */
-export function NumberRow({ items, className }: NumberRowProps) {
+function NumberRowView({ items, className }: NumberRowProps) {
 	return (
 		<div className={cn("@container w-full text-foreground", className)}>
 			<dl
@@ -53,3 +53,16 @@ export function NumberRow({ items, className }: NumberRowProps) {
 		</div>
 	);
 }
+
+/** Kilka dużych liczb w rzędzie, na stronę internetową. W panelu lepszy jest Stat. */
+export const NumberRow = withLoading<NumberRowProps>(
+	"NumberRow",
+	NumberRowView,
+	{
+		items: Array.from({ length: 4 }, (_, index) => ({
+			value: "1,000",
+			label: `Label ${index}`,
+			description: "Short description",
+		})),
+	},
+);

@@ -1,5 +1,6 @@
 import { useId, useState, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import { withLoading } from "../Loading";
 
 export interface VariantOption {
 	value: string;
@@ -33,8 +34,7 @@ export interface VariantPickerProps {
 	className?: string;
 }
 
-/** Wybór wersji produktu. To zwykłe pola radio, więc strzałki zmieniają wybór. */
-export function VariantPicker({
+function VariantPickerView({
 	label,
 	options,
 	value,
@@ -166,3 +166,15 @@ export function VariantPicker({
 		</fieldset>
 	);
 }
+
+/** Wybór wersji produktu. To zwykłe pola radio, więc strzałki zmieniają wybór. */
+export const VariantPicker = withLoading<VariantPickerProps>(
+	"VariantPicker",
+	VariantPickerView,
+	{
+		options: Array.from({ length: 3 }, (_, index) => ({
+			value: `${index}`,
+			label: `Option ${index}`,
+		})),
+	},
+);

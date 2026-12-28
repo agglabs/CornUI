@@ -85,7 +85,7 @@ export function Stat({
 			{loading ? (
 				<>
 					<Skeleton className="mt-3 h-7 w-28" />
-					<Skeleton className="mt-3 h-4 w-36 max-w-full" />
+					<Skeleton className="mt-2.5 h-3 w-36 max-w-full" />
 				</>
 			) : (
 				<>

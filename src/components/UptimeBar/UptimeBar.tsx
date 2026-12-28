@@ -9,6 +9,7 @@ import { cn } from "../../lib/cn";
 import { serviceStates, type ServiceState } from "../../lib/serviceStates";
 import { useAnchoredPopover } from "../../lib/useAnchoredPopover";
 import { StatusLabel } from "../StatusLabel";
+import { withLoading } from "../Loading";
 
 export interface UptimeDay {
 	/** Dzień jako `YYYY-MM-DD`. */
@@ -93,11 +94,7 @@ function DayTooltip({ day, anchor }: { day: UptimeDay; anchor: HTMLElement }) {
 	);
 }
 
-/**
- * Dostępność usługi z ostatnich 90 dni, jeden słupek na dzień. Wskazanie myszą, palcem albo
- * strzałkami pokazuje dymek z opisem dnia.
- */
-export function UptimeBar({
+function UptimeBarView({
 	days: allDays,
 	"aria-label": ariaLabel,
 	limit = 90,
@@ -248,3 +245,20 @@ export function UptimeBar({
 		</div>
 	);
 }
+
+/**
+ * Dostępność usługi z ostatnich 90 dni, jeden słupek na dzień. Wskazanie myszą, palcem albo
+ * strzałkami pokazuje dymek z opisem dnia.
+ */
+export const UptimeBar = withLoading<UptimeBarProps>(
+	"UptimeBar",
+	UptimeBarView,
+	{
+		days: Array.from({ length: 90 }, (_, index) => ({
+			date: new Date(Date.UTC(2027, 0, index + 1))
+				.toISOString()
+				.slice(0, 10),
+			state: "operational" as const,
+		})),
+	},
+);

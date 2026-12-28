@@ -1,6 +1,7 @@
 import { useId, useState, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { Icon } from "../Icon";
+import { withLoading } from "../Loading";
 
 export interface RatingProps {
 	/** Od 0 do 5. Ułamek wypełnia część gwiazdki. */
@@ -30,8 +31,7 @@ export interface RatingInputProps {
 const STARS = [1, 2, 3, 4, 5];
 const sizes = { sm: "size-3.5", md: "size-4.5", lg: "size-7" };
 
-/** Ocena produktu w gwiazdkach. */
-export function Rating({
+function RatingView({
 	value,
 	count,
 	href,
@@ -166,3 +166,8 @@ export function RatingInput({
 		</fieldset>
 	);
 }
+
+/** Ocena produktu w gwiazdkach. */
+export const Rating = withLoading<RatingProps>("Rating", RatingView, {
+	value: 5,
+});

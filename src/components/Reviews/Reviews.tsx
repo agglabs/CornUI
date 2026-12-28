@@ -3,6 +3,7 @@ import { cn } from "../../lib/cn";
 import { Button } from "../Button";
 import { Icon } from "../Icon";
 import { Rating } from "../Rating";
+import { withLoading } from "../Loading";
 
 export interface Review {
 	id: string;
@@ -32,8 +33,7 @@ export interface ReviewsProps {
 
 const STARS = [5, 4, 3, 2, 1];
 
-/** Opinie ze średnią. Kliknięcie w liczbę gwiazdek pokazuje tylko takie opinie. */
-export function Reviews({
+function ReviewsView({
 	reviews,
 	limit = 3,
 	action,
@@ -202,3 +202,15 @@ export function Reviews({
 		</div>
 	);
 }
+
+/** Opinie ze średnią. Kliknięcie w liczbę gwiazdek pokazuje tylko takie opinie. */
+export const Reviews = withLoading<ReviewsProps>("Reviews", ReviewsView, {
+	reviews: Array.from({ length: 3 }, (_, index) => ({
+		id: `${index}`,
+		author: "Name Surname",
+		rating: 5,
+		date: "2027-01-01",
+		title: "Title of the review",
+		text: "One or two sentences that say what this person thinks about the product.",
+	})),
+});

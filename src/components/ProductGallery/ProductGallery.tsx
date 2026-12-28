@@ -9,6 +9,8 @@ import { createPortal } from "react-dom";
 import { cn } from "../../lib/cn";
 import { useModal } from "../../lib/useModal";
 import { Icon } from "../Icon";
+import { withLoading } from "../Loading";
+import { Skeleton } from "../Skeleton";
 
 export interface GalleryImage {
 	/** Adres zdjęcia. */
@@ -145,8 +147,7 @@ function Lightbox({
 	);
 }
 
-/** Zdjęcia produktu: przesuwanie palcem, strzałki, miniatury i widok na cały ekran. */
-export function ProductGallery({
+function ProductGalleryView({
 	images,
 	thumbnails = "bottom",
 	zoom = true,
@@ -337,3 +338,15 @@ export function ProductGallery({
 		</section>
 	);
 }
+
+/** Zdjęcia produktu: przesuwanie palcem, strzałki, miniatury i widok na cały ekran. */
+export const ProductGallery = withLoading<ProductGalleryProps>(
+	"ProductGallery",
+	ProductGalleryView,
+	{
+		images: Array.from({ length: 4 }, (_, index) => ({
+			alt: `${index}`,
+			content: <Skeleton className="size-full rounded-none" />,
+		})),
+	},
+);

@@ -325,6 +325,18 @@ export const icons = {
 		solid: circle(6.5, 6.5, 3.5),
 		lines: "M6.5 9.25v5.5M9.25 17.5h4.25a4 4 0 0 0 4-4V9.25",
 	},
+	airlock: {
+		// Rozsunięte drzwi śluzy i ktoś, kto przez nią przechodzi.
+		body: tile,
+		cut: "M9.8 7.7a4.8 4.8 0 0 0 0 8.6M14.2 7.7a4.8 4.8 0 0 1 0 8.6",
+		sign: circle(12, 12, 1.8),
+	},
+	relay: {
+		// Jeden adres, za którym jest kilka modeli.
+		body: tile,
+		cut: "M8.2 12h2.1c2.6 0 2-3.4 4.6-3.4M10.3 12c2.6 0 2 3.4 4.6 3.4",
+		sign: circle(8, 12, 1.9) + circle(15.7, 8.6, 1.4) + circle(15.7, 15.4, 1.4),
+	},
 	server: {
 		// Dwie połówki jednego zaokrąglonego kwadratu.
 		body: "M7.75 3.75h8.5a4.25 4.25 0 0 1 4.25 4.25v1.25a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1V8a4.25 4.25 0 0 1 4.25-4.25ZM4.5 13.75h15a1 1 0 0 1 1 1V16a4.25 4.25 0 0 1-4.25 4.25h-8.5A4.25 4.25 0 0 1 3.5 16v-1.25a1 1 0 0 1 1-1Z",

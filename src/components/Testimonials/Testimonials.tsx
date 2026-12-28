@@ -1,6 +1,7 @@
 import { type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { Avatar } from "../Avatar";
+import { withLoading } from "../Loading";
 
 export interface Testimonial {
 	/** Bez cudzysłowów, dodają się same. */
@@ -19,8 +20,7 @@ export interface TestimonialsProps {
 	className?: string;
 }
 
-/** Słowa klientów. Opinie o produkcie z gwiazdkami są w Reviews. */
-export function Testimonials({
+function TestimonialsView({
 	items,
 	layout = "grid",
 	className,
@@ -75,3 +75,16 @@ export function Testimonials({
 		</div>
 	);
 }
+
+/** Słowa klientów. Opinie o produkcie z gwiazdkami są w Reviews. */
+export const Testimonials = withLoading<TestimonialsProps>(
+	"Testimonials",
+	TestimonialsView,
+	{
+		items: Array.from({ length: 3 }, (_, index) => ({
+			quote: "One or two sentences that say what this person thinks about the product.",
+			name: `Name Surname${index}`,
+			role: "Role, Company",
+		})),
+	},
+);

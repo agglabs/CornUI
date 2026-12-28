@@ -2,6 +2,7 @@ import { type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { Icon } from "../Icon";
 import { Stepper, type StepperStep } from "../Stepper";
+import { withLoading } from "../Loading";
 
 export interface OrderTrackerProps {
 	/** Numer zamówienia. */
@@ -21,8 +22,7 @@ export interface OrderTrackerProps {
 	className?: string;
 }
 
-/** Gdzie jest zamówienie: etapy poziomo, a w wąskim miejscu jeden pod drugim. */
-export function OrderTracker({
+function OrderTrackerView({
 	order,
 	title,
 	steps,
@@ -101,3 +101,17 @@ export function OrderTracker({
 		</section>
 	);
 }
+
+/** Gdzie jest zamówienie: etapy poziomo, a w wąskim miejscu jeden pod drugim. */
+export const OrderTracker = withLoading<OrderTrackerProps>(
+	"OrderTracker",
+	OrderTrackerView,
+	{
+		order: "A-10000",
+		title: "Your order is on its way",
+		steps: Array.from({ length: 4 }, (_, index) => ({
+			id: `${index}`,
+			label: `Step ${index + 1}`,
+		})),
+	},
+);

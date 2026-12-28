@@ -4,6 +4,7 @@ import { Badge, type BadgeProps } from "../components/Badge";
 import { Alert, type AlertProps } from "../components/Alert";
 import { Tooltip } from "../components/Tooltip";
 import { Skeleton } from "../components/Skeleton";
+import { SkeletonGallery } from "./skeletonGallery";
 import { Progress } from "../components/Progress";
 import { Separator } from "../components/Separator";
 import { DropdownMenu } from "../components/DropdownMenu";
@@ -3590,6 +3591,13 @@ export const components: ComponentEntry[] = [
 		description:
 			"Gray placeholder while content loads. Shapes: text, circle, rect. A container with content has aria-busy and hidden “Loading…” text.",
 		render: () => <SkeletonDemo />,
+	},
+	{
+		id: "skeletons",
+		name: "Loading",
+		description:
+			"Turns any element into its own skeleton, in the same shape and size. Elements with data have a loading prop, so they need no sample data.",
+		render: () => <SkeletonGallery />,
 	},
 	{
 		id: "loading-screen",

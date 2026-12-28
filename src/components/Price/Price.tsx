@@ -1,6 +1,7 @@
 import { type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { formatPrice, type MoneyFormat } from "../../lib/money";
+import { withLoading } from "../Loading";
 
 export interface PriceProps extends MoneyFormat {
 	/** Kwota w pełnych jednostkach, np. 49.9. */
@@ -23,8 +24,7 @@ const sizes = {
 	lg: { amount: "text-3xl", was: "text-lg", badge: "text-sm px-2.5 py-0.5" },
 };
 
-/** Cena, a przy obniżce też stara cena i procent. */
-export function Price({
+function PriceView({
 	amount,
 	was,
 	from = false,
@@ -81,3 +81,8 @@ export function Price({
 		</div>
 	);
 }
+
+/** Cena, a przy obniżce też stara cena i procent. */
+export const Price = withLoading<PriceProps>("Price", PriceView, {
+	amount: 100,
+});

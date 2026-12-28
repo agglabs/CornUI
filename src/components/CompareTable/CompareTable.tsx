@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { Icon } from "../Icon";
 import { Switch } from "../Switch";
+import { withLoading } from "../Loading";
 
 export interface CompareProduct {
 	id: string;
@@ -43,8 +44,7 @@ const show = (value: string | number | boolean) =>
 		value
 	);
 
-/** Porównanie produktów obok siebie. W wąskim miejscu przewija się w bok, a nazwy cech zostają. */
-export function CompareTable({
+function CompareTableView({
 	products,
 	rows,
 	differences = false,
@@ -135,3 +135,19 @@ export function CompareTable({
 		</div>
 	);
 }
+
+/** Porównanie produktów obok siebie. W wąskim miejscu przewija się w bok, a nazwy cech zostają. */
+export const CompareTable = withLoading<CompareTableProps>(
+	"CompareTable",
+	CompareTableView,
+	{
+		products: Array.from({ length: 3 }, (_, index) => ({
+			id: `${index}`,
+			name: "Product name",
+		})),
+		rows: Array.from({ length: 5 }, (_, index) => ({
+			label: `Property ${index}`,
+			values: ["Value", "Value", "Value"],
+		})),
+	},
+);

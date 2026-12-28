@@ -2,6 +2,8 @@ import { type ElementType, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { type MoneyFormat } from "../../lib/money";
 import { Price } from "../Price";
+import { withLoading } from "../Loading";
+import { Skeleton } from "../Skeleton";
 
 export interface ProductCardProps extends MoneyFormat {
 	name: string;
@@ -34,8 +36,7 @@ export interface ProductCardProps extends MoneyFormat {
 /** Ile kółek z kolorami mieści się pod nazwą. */
 const MAX_COLORS = 5;
 
-/** Produkt na liście: zdjęcie, nazwa i cena. */
-export function ProductCard({
+function ProductCardView({
 	name,
 	href,
 	image,
@@ -130,3 +131,15 @@ export function ProductCard({
 		</article>
 	);
 }
+
+/** Produkt na liście: zdjęcie, nazwa i cena. */
+export const ProductCard = withLoading<ProductCardProps>(
+	"ProductCard",
+	ProductCardView,
+	{
+		name: "Product name",
+		description: "Short description",
+		price: 100,
+		image: <Skeleton className="size-full rounded-none" />,
+	},
+);

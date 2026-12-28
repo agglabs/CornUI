@@ -448,3 +448,4 @@ export {
 	type TestimonialsProps,
 } from "./components/Testimonials";
 export { useTheme, type Theme, type ThemeChoice } from "./lib/useTheme";
+export { Loading, type LoadingProps } from "./components/Loading";

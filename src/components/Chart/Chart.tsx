@@ -1,4 +1,5 @@
 import {
+	useContext,
 	useEffect,
 	useRef,
 	useState,
@@ -8,6 +9,8 @@ import {
 } from "react";
 import { cn } from "../../lib/cn";
 import { Sketch } from "../Sketch";
+import { LoadingContext } from "../Loading/context";
+import { ChartSkeleton } from "./ChartSkeleton";
 
 export type ChartRow = Record<string, string | number | null>;
 
@@ -35,6 +38,8 @@ export interface ChartProps {
 	height?: number;
 	/** Tekst pod rysunkiem. Własny element, np. EmptyState, zastępuje też rysunek. */
 	emptyMessage?: ReactNode;
+	/** Szkielet zamiast danych, tej samej wysokości co wykres. */
+	loading?: boolean;
 	className?: string;
 }
 
@@ -77,7 +82,7 @@ function barPath(x: number, width: number, base: number, end: number) {
  */
 export function Chart({
 	type = "line",
-	data,
+	data: rows,
 	x,
 	series,
 	"aria-label": ariaLabel,
@@ -85,8 +90,13 @@ export function Chart({
 	formatAxis = formatValue,
 	height = 260,
 	emptyMessage = "No data yet",
+	loading: isLoading = false,
 	className,
 }: ChartProps) {
+	// W szkielecie całej strony wykres nie ma jeszcze prawdziwych danych.
+	const isInside = useContext(LoadingContext);
+	const loading = isLoading || isInside;
+	const data = loading ? [] : rows;
 	if (series.length > seriesColor.length)
 		throw new Error(`Chart pokazuje najwyżej ${seriesColor.length} serie.`);
 
@@ -244,6 +254,7 @@ export function Chart({
 				ref={plotRef}
 				role="group"
 				aria-label={ariaLabel}
+				aria-busy={loading || undefined}
 				tabIndex={data.length > 0 ? 0 : undefined}
 				style={{ height }}
 				className="relative w-full touch-pan-y select-none rounded-panel focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
@@ -261,7 +272,9 @@ export function Chart({
 				onBlur={() => setActiveIndex(undefined)}
 				onKeyDown={onKeyDown}
 			>
-				{data.length === 0 ? (
+				{loading ? (
+					<ChartSkeleton type={type} />
+				) : data.length === 0 ? (
 					<div className="flex h-full items-center justify-center text-center text-sm text-muted-foreground">
 						{typeof emptyMessage === "string" ? (
 							<div className="px-4">
@@ -491,6 +504,7 @@ export function Chart({
 					</div>
 				)}
 				<span role="status" className="sr-only">
+					{loading && "Loading…"}
 					{active !== undefined &&
 						`${labels[active]}: ${series
 							.map(

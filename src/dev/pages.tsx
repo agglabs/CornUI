@@ -163,6 +163,7 @@ const groups: {
 		ids: [
 			"alert",
 			"empty-state",
+			"skeletons",
 			"loading-screen",
 			"offline-notice",
 			"progress",

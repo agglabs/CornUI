@@ -7,6 +7,7 @@ import { Icon } from "../Icon";
 import { Input } from "../Input";
 import { Tabs } from "../Tabs";
 import { PostCard, type PostCardProps } from "./PostCard";
+import { withLoading } from "../Loading";
 
 export interface Post extends Pick<
 	PostCardProps,
@@ -43,8 +44,7 @@ export interface PostListProps {
 
 const ALL = "all";
 
-/** Wpisy z kategoriami i szukaniem, od najnowszego. */
-export function PostList({
+function PostListView({
 	posts,
 	featured = true,
 	pageSize = 6,
@@ -200,3 +200,14 @@ export function PostList({
 		</div>
 	);
 }
+
+/** Wpisy z kategoriami i szukaniem, od najnowszego. */
+export const PostList = withLoading<PostListProps>("PostList", PostListView, {
+	posts: Array.from({ length: 6 }, (_, index) => ({
+		title: `A title of the post number ${index}`,
+		href: `#${index}`,
+		date: "2027-01-01",
+		category: "Category",
+		description: "One or two sentences that say what this post is about.",
+	})),
+});

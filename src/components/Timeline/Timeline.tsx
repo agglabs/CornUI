@@ -1,5 +1,6 @@
 import { type ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import { withLoading } from "../Loading";
 
 export interface TimelineItem {
 	/** Stałe id wpisu. */
@@ -40,8 +41,7 @@ const dotVariants = {
 	destructive: "bg-destructive",
 } as const;
 
-/** Historia zdarzeń, np. zmiany zamówienia albo aktywność użytkownika. */
-export function Timeline({
+function TimelineView({
 	items,
 	size = "md",
 	"aria-label": ariaLabel,
@@ -127,3 +127,13 @@ export function Timeline({
 		</ol>
 	);
 }
+
+/** Historia zdarzeń, np. zmiany zamówienia albo aktywność użytkownika. */
+export const Timeline = withLoading<TimelineProps>("Timeline", TimelineView, {
+	items: Array.from({ length: 4 }, (_, index) => ({
+		id: `${index}`,
+		title: "What happened here",
+		time: "2 hours ago",
+		description: "One sentence with details.",
+	})),
+});

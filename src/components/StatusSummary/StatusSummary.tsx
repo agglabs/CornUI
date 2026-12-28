@@ -5,6 +5,7 @@ import {
 	serviceStates,
 	type ServiceState,
 } from "../../lib/serviceStates";
+import { withLoading } from "../Loading";
 
 /** Od najlżejszego, bo liczy się najgorszy stan. */
 const order: ServiceState[] = [
@@ -24,8 +25,7 @@ export interface StatusSummaryProps {
 	className?: string;
 }
 
-/** Jeden nagłówek dla wszystkich usług. Pokazuje najgorszy z ich stanów. */
-export function StatusSummary({
+function StatusSummaryView({
 	states,
 	title,
 	description,
@@ -54,3 +54,10 @@ export function StatusSummary({
 		</div>
 	);
 }
+
+/** Jeden nagłówek dla wszystkich usług. Pokazuje najgorszy z ich stanów. */
+export const StatusSummary = withLoading<StatusSummaryProps>(
+	"StatusSummary",
+	StatusSummaryView,
+	{ states: ["operational"] },
+);

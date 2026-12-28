@@ -4,6 +4,7 @@ import { Button } from "../Button";
 import { Icon } from "../Icon";
 import { Tabs } from "../Tabs";
 import { highlight, type CodeLanguage, type TokenKind } from "./highlight";
+import { withLoading } from "../Loading";
 
 export type { CodeLanguage };
 
@@ -85,8 +86,7 @@ function CopyButton({ code, className }: { code: string; className?: string }) {
 	);
 }
 
-/** Kod z przyciskiem kopiowania. Może mieć tytuł, zakładki, numery i wyróżnione linie. */
-export function CodeBlock({
+function CodeBlockView({
 	code = "",
 	language = "tsx",
 	title,
@@ -181,3 +181,19 @@ export function CodeBlock({
 		</div>
 	);
 }
+
+/** Kod z przyciskiem kopiowania. Może mieć tytuł, zakładki, numery i wyróżnione linie. */
+export const CodeBlock = withLoading<CodeBlockProps>(
+	"CodeBlock",
+	CodeBlockView,
+	{
+		code: [
+			'import { client } from "library";',
+			"",
+			"const result = await client.list({",
+			"\tlimit: 10,",
+			"});",
+			"console.log(result);",
+		].join("\n"),
+	},
+);

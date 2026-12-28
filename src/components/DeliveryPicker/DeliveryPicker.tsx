@@ -2,6 +2,7 @@ import { useId, useState, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { formatPrice, type MoneyFormat } from "../../lib/money";
 import { choiceBoxClass } from "../Choice";
+import { withLoading } from "../Loading";
 
 export interface DeliveryOption {
 	value: string;
@@ -28,8 +29,7 @@ export interface DeliveryPickerProps extends MoneyFormat {
 	className?: string;
 }
 
-/** Wybór dostawy z terminem i ceną. To zwykłe pola radio, więc strzałki zmieniają wybór. */
-export function DeliveryPicker({
+function DeliveryPickerView({
 	options,
 	label = "Delivery",
 	value,
@@ -109,3 +109,17 @@ export function DeliveryPicker({
 		</fieldset>
 	);
 }
+
+/** Wybór dostawy z terminem i ceną. To zwykłe pola radio, więc strzałki zmieniają wybór. */
+export const DeliveryPicker = withLoading<DeliveryPickerProps>(
+	"DeliveryPicker",
+	DeliveryPickerView,
+	{
+		options: Array.from({ length: 3 }, (_, index) => ({
+			value: `${index}`,
+			label: "Delivery method",
+			arrives: "Arrives in 2 days",
+			price: 10,
+		})),
+	},
+);

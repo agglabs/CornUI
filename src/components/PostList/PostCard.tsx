@@ -3,6 +3,7 @@ import { cn } from "../../lib/cn";
 import { formatDate } from "../../lib/formatDate";
 import { type SketchName } from "../Sketch";
 import { PostCover } from "./PostCover";
+import { withLoading } from "../Loading";
 
 export interface PostCardProps {
 	title: string;
@@ -27,8 +28,7 @@ export interface PostCardProps {
 	className?: string;
 }
 
-/** Jeden wpis na blogu albo w newsroomie. Cały jest linkiem. */
-export function PostCard({
+function PostCardView({
 	title,
 	href,
 	date,
@@ -136,3 +136,11 @@ export function PostCard({
 		</article>
 	);
 }
+
+/** Jeden wpis na blogu albo w newsroomie. Cały jest linkiem. */
+export const PostCard = withLoading<PostCardProps>("PostCard", PostCardView, {
+	title: "A title of the post",
+	date: "2027-01-01",
+	category: "Category",
+	description: "One or two sentences that say what this post is about.",
+});

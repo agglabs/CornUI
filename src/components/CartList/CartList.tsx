@@ -4,6 +4,7 @@ import { type MoneyFormat } from "../../lib/money";
 import { Icon } from "../Icon";
 import { NumberInput } from "../NumberInput";
 import { Price } from "../Price";
+import { withLoading } from "../Loading";
 
 export interface CartItem {
 	/** Osobne dla każdej wersji, np. „shirt-black-m”. */
@@ -38,8 +39,7 @@ export interface CartListProps extends MoneyFormat {
 	className?: string;
 }
 
-/** Produkty w koszyku z ilością, ceną i usuwaniem. */
-export function CartList({
+function CartListView({
 	items,
 	onQuantityChange,
 	onRemove,
@@ -164,3 +164,14 @@ export function CartList({
 		</ul>
 	);
 }
+
+/** Produkty w koszyku z ilością, ceną i usuwaniem. */
+export const CartList = withLoading<CartListProps>("CartList", CartListView, {
+	items: Array.from({ length: 2 }, (_, index) => ({
+		id: `${index}`,
+		name: "Product name",
+		variant: "Variant",
+		price: 100,
+		quantity: 1,
+	})),
+});

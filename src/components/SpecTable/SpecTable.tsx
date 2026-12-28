@@ -1,5 +1,6 @@
 import { type ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import { withLoading } from "../Loading";
 
 export interface SpecGroup {
 	/** Nazwa grupy, np. „Camera”. */
@@ -14,8 +15,7 @@ export interface SpecTableProps {
 	className?: string;
 }
 
-/** Dane techniczne w grupach. */
-export function SpecTable({
+function SpecTableView({
 	groups,
 	headingLevel = 3,
 	className,
@@ -62,3 +62,20 @@ export function SpecTable({
 		</div>
 	);
 }
+
+/** Dane techniczne w grupach. */
+export const SpecTable = withLoading<SpecTableProps>(
+	"SpecTable",
+	SpecTableView,
+	{
+		groups: [
+			{
+				title: "Group name",
+				items: Array.from({ length: 5 }, (_, index) => ({
+					label: `Property ${index}`,
+					value: "Value of it",
+				})),
+			},
+		],
+	},
+);

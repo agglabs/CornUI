@@ -7,10 +7,7 @@ export type LogoSketchName = keyof typeof logos;
 /** Nazwy wszystkich logotypów. */
 export const logoSketchNames = Object.keys(logos) as LogoSketchName[];
 
-export interface LogoSketchProps extends Omit<
-	SVGProps<SVGSVGElement>,
-	"name"
-> {
+export interface LogoSketchProps extends Omit<SVGProps<SVGSVGElement>, "name"> {
 	name: LogoSketchName;
 	/** Kwadrat z tłem, np. do menu. Logo jest pełne, bo małe kreski się zlewają. */
 	tile?: boolean;
