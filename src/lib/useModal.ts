@@ -15,7 +15,7 @@ const stack: symbol[] = [];
 
 /**
  * Wspólne zachowanie Dialog i Sheet: blokuje przewijanie strony, trzyma fokus w oknie,
- * zamyka na Escape, a po zamknięciu oddaje fokus elementowi, który okno otworzył.
+ * zaczyna od elementu z `data-autofocus`, zamyka na Escape, a po zamknięciu oddaje fokus elementowi, który okno otworzył.
  */
 export function useModal(
 	open: boolean,
@@ -34,7 +34,10 @@ export function useModal(
 		const returnFocus = document.activeElement as HTMLElement | null;
 		const previousOverflow = document.body.style.overflow;
 		document.body.style.overflow = "hidden";
-		panelRef.current?.focus({ preventScroll: true });
+		const start =
+			panelRef.current?.querySelector<HTMLElement>("[data-autofocus]") ??
+			panelRef.current;
+		start?.focus({ preventScroll: true });
 
 		const onKeyDown = (event: KeyboardEvent) => {
 			const panel = panelRef.current;

@@ -387,7 +387,7 @@ export function AccountMenu({
 				...item,
 				onSelect: () => {
 					onNavigate?.();
-					item.onSelect();
+					item.onSelect?.();
 				},
 			}))}
 			trigger={

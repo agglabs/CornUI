@@ -5,20 +5,37 @@ export type ThemeChoice = "system" | "light" | "dark";
 export type Theme = "light" | "dark";
 
 const KEY = "theme";
+/** Rok, w sekundach. */
+const YEAR = 31_536_000;
 const LIGHT = "(prefers-color-scheme: light)";
 
 const listeners = new Set<() => void>();
 let choice = load();
+// Każde wejście na stronę przedłuża cookie o rok.
+if (choice !== "dark") save(choice);
 
-/** Wybór zapisany w tej przeglądarce. Bez niego jest ciemno. */
+/** Wybór zapisany w cookie tej przeglądarki. Bez niego jest ciemno. */
 function load(): ThemeChoice {
 	try {
-		const saved = localStorage.getItem(KEY);
+		const saved =
+			document.cookie.match(/(?:^|; )theme=(\w+)/)?.[1] ??
+			localStorage.getItem(KEY);
 		if (saved === "system" || saved === "light") return saved;
 	} catch {
 		// Przeglądarka bez dostępu do pamięci.
 	}
 	return "dark";
+}
+
+/** Zapisuje wybór w cookie. Kopia w localStorage powiadamia inne karty. */
+function save(next: ThemeChoice) {
+	try {
+		const secure = window.location.protocol === "https:" ? "; secure" : "";
+		document.cookie = `${KEY}=${next}; path=/; max-age=${YEAR}; samesite=lax${secure}`;
+		localStorage.setItem(KEY, next);
+	} catch {
+		// Wybór działa wtedy do zamknięcia strony.
+	}
 }
 
 function resolve(): Theme {
@@ -48,11 +65,7 @@ function onStorage(event: StorageEvent) {
 
 function setChoice(next: ThemeChoice) {
 	choice = next;
-	try {
-		localStorage.setItem(KEY, next);
-	} catch {
-		// Wybór działa wtedy do zamknięcia strony.
-	}
+	save(next);
 	apply();
 }
 
@@ -73,7 +86,7 @@ function subscribe(listener: () => void) {
 
 /**
  * Jasny i ciemny motyw strony. `choice` to wybór osoby, a `theme` to motyw, który widać.
- * Ustawia `data-theme` na <html>. Wybór zostaje w przeglądarce.
+ * Ustawia `data-theme` na <html>. Wybór zostaje w cookie `theme` przez rok.
  */
 export function useTheme() {
 	return {

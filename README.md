@@ -354,7 +354,7 @@ Call `reload()` after you add, change or delete something.
 
 ## Light and dark
 
-The page is dark until you set `data-theme` on `<html>`. `useTheme` does it for you and remembers the choice in the browser.
+The page is dark until you set `data-theme` on `<html>`. `useTheme` does it for you and remembers the choice in the browser, in a cookie named `theme`.
 
 ```tsx
 import { Button, useTheme } from "cornui";

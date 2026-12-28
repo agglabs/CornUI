@@ -13,6 +13,7 @@ import {
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/cn";
 import { useAnchoredPopover } from "../../lib/useAnchoredPopover";
+import { Icon } from "../Icon";
 
 export const dropdownContentVariants = cva(
 	[
@@ -69,7 +70,15 @@ export interface DropdownMenuItem {
 	label: string;
 	/** Ikona przed tekstem, np. SVG 16 px. */
 	icon?: ReactNode;
-	onSelect: () => void;
+	onSelect?: () => void;
+	/** Wybór jednej pozycji z kilku. Wybrana ma znak przed tekstem. */
+	selected?: boolean;
+	/** Mały tekst po prawej, np. wybrana wartość. */
+	hint?: ReactNode;
+	/** Mała etykieta po prawej, np. „Owner”. */
+	badge?: ReactNode;
+	/** Podmenu, które otwiera się obok. */
+	items?: DropdownMenuItem[];
 	variant?: "default" | "destructive";
 	disabled?: boolean;
 	/** Linia nad pozycją, np. przed „Sign out”. */
@@ -87,10 +96,237 @@ export interface DropdownMenuProps extends VariantProps<
 	items: DropdownMenuItem[];
 }
 
+type MenuSize = DropdownMenuProps["size"];
+
+/** Pozycje jednego menu, bez pozycji z podmenu w środku. */
+const itemsOf = (menu: Element | null | undefined) =>
+	Array.from(
+		menu?.querySelectorAll<HTMLElement>(
+			'[role^="menuitem"]:not(:disabled)',
+		) ?? [],
+	).filter((item) => item.closest('[role="menu"]') === menu);
+
+function ItemContent({ item }: { item: DropdownMenuItem }) {
+	return (
+		<>
+			{item.selected !== undefined && (
+				<Icon
+					name="check"
+					strokeWidth={2.5}
+					className={cn(!item.selected && "opacity-0")}
+				/>
+			)}
+			{item.icon}
+			<span className="min-w-0 truncate">{item.label}</span>
+			{item.hint !== undefined && (
+				<span className="ml-auto max-w-32 truncate pl-4 text-xs text-muted-foreground">
+					{item.hint}
+				</span>
+			)}
+			{item.badge !== undefined && (
+				<span className="ml-auto pl-4">
+					<span className="block rounded-full bg-foreground/10 px-2 text-xs leading-5 text-foreground">
+						{item.badge}
+					</span>
+				</span>
+			)}
+		</>
+	);
+}
+
+/** Padding menu, tak żeby podmenu odsuwało się od jego krawędzi, a nie od pozycji. */
+const edgeClass = { sm: "-inset-1", md: "-inset-1.5", lg: "-inset-2" };
+
+/** Czas na przejście kursorem z menu do podmenu, w ms. */
+const LEAVE_DELAY = 200;
+
+/** Pozycja z podmenu. Otwiera się obok, też po najechaniu, a na telefonie rozwija się w środku menu. */
+function SubMenu({
+	item,
+	size,
+	elevation,
+	open,
+	onOpenChange,
+	onSelect,
+}: {
+	item: DropdownMenuItem;
+	size: MenuSize;
+	elevation: DropdownMenuProps["elevation"];
+	open: boolean;
+	onOpenChange: (open: boolean) => void;
+	onSelect: (item: DropdownMenuItem) => void;
+}) {
+	const id = useId();
+	const triggerRef = useRef<HTMLButtonElement>(null);
+	const edgeRef = useRef<HTMLSpanElement>(null);
+	const menuRef = useRef<HTMLDivElement>(null);
+
+	const narrow = open && window.innerWidth < 640;
+	useAnchoredPopover(open && !narrow, edgeRef, menuRef, {
+		side: "right",
+		gap: 9,
+	});
+
+	/** Otwarte myszą. Fokus zostaje wtedy na pozycji. */
+	const hovered = useRef(false);
+	const timer = useRef<number>(undefined);
+	const focusFirst = () => itemsOf(menuRef.current)[0]?.focus();
+
+	useEffect(() => {
+		if (open && !hovered.current) focusFirst();
+	}, [open]);
+	useEffect(() => () => window.clearTimeout(timer.current), []);
+
+	return (
+		<div
+			className="relative"
+			onPointerEnter={(event) => {
+				if (event.pointerType !== "mouse" || item.disabled) return;
+				window.clearTimeout(timer.current);
+				if (open || window.innerWidth < 640) return;
+				hovered.current = true;
+				triggerRef.current?.focus();
+				onOpenChange(true);
+			}}
+			onPointerLeave={() => {
+				if (!hovered.current) return;
+				timer.current = window.setTimeout(() => {
+					hovered.current = false;
+					if (menuRef.current?.contains(document.activeElement))
+						triggerRef.current?.focus();
+					onOpenChange(false);
+				}, LEAVE_DELAY);
+			}}
+			onKeyDown={(event) => {
+				if (
+					event.key === "ArrowRight" &&
+					event.target === triggerRef.current
+				) {
+					event.preventDefault();
+					if (open) focusFirst();
+					else onOpenChange(true);
+				} else if (
+					open &&
+					(event.key === "ArrowLeft" || event.key === "Escape")
+				) {
+					// Zamyka się samo podmenu.
+					event.preventDefault();
+					event.stopPropagation();
+					hovered.current = false;
+					onOpenChange(false);
+					triggerRef.current?.focus();
+				}
+			}}
+		>
+			<span
+				ref={edgeRef}
+				aria-hidden="true"
+				className={cn(
+					"pointer-events-none absolute",
+					edgeClass[size ?? "md"],
+				)}
+			/>
+			<button
+				ref={triggerRef}
+				type="button"
+				role="menuitem"
+				aria-haspopup="menu"
+				aria-expanded={open}
+				aria-controls={open ? id : undefined}
+				disabled={item.disabled}
+				className={cn(
+					dropdownItemVariants({ variant: item.variant, size }),
+					open && "bg-accent text-accent-foreground",
+				)}
+				onClick={() => {
+					// Po najechaniu lista jest już otwarta, więc kliknięcie jej nie zamyka.
+					if (hovered.current && open) focusFirst();
+					else onOpenChange(!open);
+				}}
+			>
+				<ItemContent item={item} />
+				<Icon
+					name="chevron-right"
+					strokeWidth={2}
+					className={cn(
+						"-mr-1.5 size-3.5! text-muted-foreground",
+						narrow && "rotate-90",
+						item.hint === undefined && "ml-auto",
+					)}
+				/>
+			</button>
+			{open && (
+				<div
+					ref={menuRef}
+					id={id}
+					role="menu"
+					aria-label={item.label}
+					popover={narrow ? undefined : "manual"}
+					className={
+						narrow
+							? undefined
+							: cn(
+									dropdownContentVariants({
+										size,
+										elevation,
+									}),
+									"-mt-px",
+								)
+					}
+				>
+					{item.items?.map((sub) => (
+						<ItemButton
+							key={sub.label}
+							item={sub}
+							size={size}
+							onSelect={onSelect}
+						/>
+					))}
+				</div>
+			)}
+		</div>
+	);
+}
+
+function ItemButton({
+	item,
+	size,
+	onSelect,
+}: {
+	item: DropdownMenuItem;
+	size: MenuSize;
+	onSelect: (item: DropdownMenuItem) => void;
+}) {
+	return (
+		<>
+			{item.separated && <Separator />}
+			<button
+				type="button"
+				role={
+					item.selected === undefined ? "menuitem" : "menuitemradio"
+				}
+				aria-checked={item.selected}
+				disabled={item.disabled}
+				className={dropdownItemVariants({
+					variant: item.variant,
+					size,
+				})}
+				onClick={() => onSelect(item)}
+			>
+				<ItemContent item={item} />
+			</button>
+		</>
+	);
+}
+
+const Separator = () => (
+	<div role="separator" className="mx-3 my-1.5 h-px bg-border" />
+);
+
 /**
  * Menu rozwijane. Otwiera się po kliknięciu wyzwalacza. Strzałki przechodzą między pozycjami,
  * Home i End idą na skraje, Escape zamyka i wraca fokusem na wyzwalacz, Tab zamyka.
- * Kliknięcie poza menu też je zamyka.
+ * Kliknięcie poza menu też je zamyka. Pozycja z `items` otwiera podmenu, także strzałką w prawo.
  */
 export function DropdownMenu({
 	trigger,
@@ -101,6 +337,8 @@ export function DropdownMenu({
 }: DropdownMenuProps) {
 	const id = useId();
 	const [open, setOpen] = useState(false);
+	/** Nazwa pozycji z otwartym podmenu. */
+	const [subOpen, setSubOpen] = useState<string | null>(null);
 	const rootRef = useRef<HTMLSpanElement>(null);
 	const triggerRef = useRef<HTMLElement | null>(null);
 	const menuRef = useRef<HTMLDivElement>(null);
@@ -117,15 +355,9 @@ export function DropdownMenu({
 		return () => document.removeEventListener("pointerdown", onPointerDown);
 	}, [open]);
 
-	const focusItem = (index: number) => {
-		const list = rootRef.current?.querySelectorAll<HTMLButtonElement>(
-			'[role="menuitem"]:not(:disabled)',
-		);
-		list?.[index]?.focus();
-	};
-
 	useEffect(() => {
-		if (open) focusItem(0);
+		if (open) itemsOf(menuRef.current)[0]?.focus();
+		else setSubOpen(null);
 	}, [open]);
 
 	const handleKeyDown = (event: KeyboardEvent<HTMLSpanElement>) => {
@@ -141,13 +373,13 @@ export function DropdownMenu({
 			setOpen(false);
 			return;
 		}
-		const list = rootRef.current?.querySelectorAll<HTMLButtonElement>(
-			'[role="menuitem"]:not(:disabled)',
+		const focused = document.activeElement as HTMLElement;
+		const list = itemsOf(
+			focused.closest('[role="menu"]') ?? menuRef.current,
 		);
-		if (!list || list.length === 0) return;
-		const current = Array.from(list).indexOf(
-			document.activeElement as HTMLButtonElement,
-		);
+		if (list.length === 0) return;
+		const focusItem = (index: number) => list[index]?.focus();
+		const current = list.indexOf(focused);
 		if (event.key === "ArrowDown") {
 			event.preventDefault();
 			focusItem((current + 1) % list.length);
@@ -161,6 +393,12 @@ export function DropdownMenu({
 			event.preventDefault();
 			focusItem(list.length - 1);
 		}
+	};
+
+	const select = (item: DropdownMenuItem) => {
+		item.onSelect?.();
+		setOpen(false);
+		triggerRef.current?.focus();
 	};
 
 	const triggerEl = isValidElement(trigger)
@@ -190,33 +428,30 @@ export function DropdownMenu({
 					popover="manual"
 					className={cn(dropdownContentVariants({ size, elevation }))}
 				>
-					{items.map((item) => (
-						<Fragment key={item.label}>
-							{item.separated && (
-								<div
-									role="separator"
-									className="mx-3 my-1.5 h-px bg-border"
+					{items.map((item) =>
+						item.items ? (
+							<Fragment key={item.label}>
+								{item.separated && <Separator />}
+								<SubMenu
+									item={item}
+									size={size}
+									elevation={elevation}
+									open={subOpen === item.label}
+									onOpenChange={(next) =>
+										setSubOpen(next ? item.label : null)
+									}
+									onSelect={select}
 								/>
-							)}
-							<button
-								type="button"
-								role="menuitem"
-								disabled={item.disabled}
-								className={dropdownItemVariants({
-									variant: item.variant,
-									size,
-								})}
-								onClick={() => {
-									item.onSelect();
-									setOpen(false);
-									triggerRef.current?.focus();
-								}}
-							>
-								{item.icon}
-								{item.label}
-							</button>
-						</Fragment>
-					))}
+							</Fragment>
+						) : (
+							<ItemButton
+								key={item.label}
+								item={item}
+								size={size}
+								onSelect={select}
+							/>
+						),
+					)}
 				</div>
 			)}
 		</span>
