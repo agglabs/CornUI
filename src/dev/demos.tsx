@@ -716,6 +716,13 @@ function ProgressDemo() {
 			</div>
 
 			<div>
+				<h3 className="mb-4 text-base font-medium">Bars</h3>
+				<div className="max-w-xl">
+					<Progress aria-label="Used space" value={value} bars={90} />
+				</div>
+			</div>
+
+			<div>
 				<h3 className="mb-4 text-base font-medium">
 					Indeterminate mode
 				</h3>
