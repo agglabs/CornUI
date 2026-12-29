@@ -14,6 +14,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/cn";
 import { useAnchoredPopover } from "../../lib/useAnchoredPopover";
 import { Icon } from "../Icon";
+import { Tooltip } from "../Tooltip";
 
 export const dropdownContentVariants = cva(
 	[
@@ -81,6 +82,8 @@ export interface DropdownMenuItem {
 	items?: DropdownMenuItem[];
 	variant?: "default" | "destructive";
 	disabled?: boolean;
+	/** Podpowiedź po najechaniu, np. dlaczego pozycja jest wyłączona. Nie działa z `items`. */
+	tooltip?: ReactNode;
 	/** Linia nad pozycją, np. przed „Sign out”. */
 	separated?: boolean;
 }
@@ -297,24 +300,33 @@ function ItemButton({
 	size: MenuSize;
 	onSelect: (item: DropdownMenuItem) => void;
 }) {
+	const button = (
+		<button
+			type="button"
+			role={item.selected === undefined ? "menuitem" : "menuitemradio"}
+			aria-checked={item.selected}
+			disabled={item.disabled}
+			className={cn(
+				dropdownItemVariants({ variant: item.variant, size }),
+				// Wyłączony przycisk połyka najechanie, więc łapie je podpowiedź.
+				item.tooltip !== undefined && "disabled:pointer-events-none",
+			)}
+			onClick={() => onSelect(item)}
+		>
+			<ItemContent item={item} />
+		</button>
+	);
+
 	return (
 		<>
 			{item.separated && <Separator />}
-			<button
-				type="button"
-				role={
-					item.selected === undefined ? "menuitem" : "menuitemradio"
-				}
-				aria-checked={item.selected}
-				disabled={item.disabled}
-				className={dropdownItemVariants({
-					variant: item.variant,
-					size,
-				})}
-				onClick={() => onSelect(item)}
-			>
-				<ItemContent item={item} />
-			</button>
+			{item.tooltip === undefined ? (
+				button
+			) : (
+				<div className="grid">
+					<Tooltip content={item.tooltip}>{button}</Tooltip>
+				</div>
+			)}
 		</>
 	);
 }
