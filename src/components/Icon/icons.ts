@@ -325,6 +325,11 @@ export const icons = {
 		solid: circle(6.5, 6.5, 3.5),
 		lines: "M6.5 9.25v5.5M9.25 17.5h4.25a4 4 0 0 0 4-4V9.25",
 	},
+	admin: {
+		// Korona: panel właściciela.
+		body: tile,
+		sign: "M6.9 9.9c-.1-.7.7-1.1 1.2-.7l1.9 1.6 1.3-2.9a.8.8 0 0 1 1.4 0l1.3 2.9 1.9-1.6c.5-.4 1.3 0 1.2.7l-.7 4.8a1.4 1.4 0 0 1-1.4 1.2H9a1.4 1.4 0 0 1-1.4-1.2Z",
+	},
 	airlock: {
 		// Rozsunięte drzwi śluzy i ktoś, kto przez nią przechodzi.
 		body: tile,
