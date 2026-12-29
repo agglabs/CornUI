@@ -1,12 +1,17 @@
 import { useId, useState, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { withLoading } from "../Loading";
+import { Tooltip } from "../Tooltip";
 
 export interface VariantOption {
 	value: string;
 	label: string;
 	/** Kolor `#rrggbb`. Opcja jest wtedy kółkiem z tym kolorem. */
 	color?: string;
+	/** Przed nazwą, np. flaga. Tylko w `pills`. */
+	icon?: ReactNode;
+	/** Podpowiedź po najechaniu. Tylko w `pills`. */
+	tooltip?: { content: ReactNode; description?: ReactNode };
 	/** Opis pod nazwą, tylko w `cards`. */
 	description?: ReactNode;
 	/** Po prawej, np. cena albo dopłata. Tylko w `cards`. */
@@ -74,86 +79,102 @@ function VariantPickerView({
 				{action}
 			</div>
 			<div className={cards ? "grid gap-3" : "flex flex-wrap gap-2.5"}>
-				{options.map((option) => (
-					<label
-						key={option.value}
-						title={option.color && option.label}
-						style={
-							option.color
-								? { background: option.color }
-								: undefined
-						}
-						className={cn(
-							"relative cursor-pointer select-none text-sm font-medium outline-offset-2 transition-colors has-disabled:cursor-not-allowed has-focus-visible:outline-2 has-focus-visible:outline-primary",
-							option.color && !cards
-								? "size-9 rounded-full shadow-[inset_0_0_0_1px_var(--color-border-control)] has-checked:outline-2 has-checked:outline-foreground/60 has-focus-visible:outline-3"
-								: [
-										"border border-border has-checked:border-foreground has-checked:bg-secondary not-has-disabled:not-has-checked:hover:border-border-control",
-										cards
-											? "flex items-start justify-between gap-4 rounded-panel bg-field p-4"
-											: "flex h-10 min-w-12 items-center justify-center rounded-control px-4",
-									],
-							error &&
-								!option.color &&
-								"border-destructive-text not-has-disabled:not-has-checked:hover:border-destructive-text",
-							option.soldOut && [
-								"overflow-hidden text-muted-foreground",
-								option.color && "opacity-40",
-							],
-						)}
-					>
-						<input
-							type="radio"
-							name={name ?? id}
-							value={option.value}
-							checked={option.value === current}
-							disabled={option.soldOut}
-							aria-label={
-								option.soldOut
-									? `${option.label}, sold out`
-									: option.label
+				{options.map((option) => {
+					const pill = (
+						<label
+							key={option.value}
+							title={option.color && option.label}
+							style={
+								option.color
+									? { background: option.color }
+									: undefined
 							}
-							onChange={() => {
-								if (value === undefined)
-									setInternal(option.value);
-								onValueChange?.(option.value);
-							}}
-							className="absolute inset-0 cursor-[inherit] appearance-none outline-none"
-						/>
-						{cards ? (
-							<>
-								<span>
-									{option.label}
-									{option.description && (
-										<span className="mt-1 block font-normal text-muted-foreground">
-											{option.description}
-										</span>
-									)}
-								</span>
-								<span className="shrink-0 tabular-nums">
-									{option.soldOut ? "Sold out" : option.note}
-								</span>
-							</>
-						) : (
-							!option.color && option.label
-						)}
-						{option.soldOut && !cards && (
-							<svg
-								aria-hidden="true"
-								preserveAspectRatio="none"
-								viewBox="0 0 10 10"
-								className="pointer-events-none absolute inset-0 size-full"
-							>
-								<path
-									d="M0 10 10 0"
-									stroke="currentColor"
-									strokeOpacity="0.5"
-									vectorEffect="non-scaling-stroke"
-								/>
-							</svg>
-						)}
-					</label>
-				))}
+							className={cn(
+								"relative cursor-pointer select-none text-sm font-medium outline-offset-2 transition-colors has-disabled:cursor-not-allowed has-focus-visible:outline-2 has-focus-visible:outline-primary",
+								option.color && !cards
+									? "size-9 rounded-full shadow-[inset_0_0_0_1px_var(--color-border-control)] has-checked:outline-2 has-checked:outline-foreground/60 has-focus-visible:outline-3"
+									: [
+											"border border-border has-checked:border-border-control has-checked:bg-secondary not-has-disabled:not-has-checked:hover:border-border-control",
+											cards
+												? "flex items-start justify-between gap-4 rounded-panel bg-field p-4"
+												: "flex h-10 min-w-12 items-center justify-center gap-2 rounded-control px-4",
+										],
+								error &&
+									!option.color &&
+									"border-destructive-text not-has-disabled:not-has-checked:hover:border-destructive-text",
+								option.soldOut && [
+									"overflow-hidden text-muted-foreground",
+									option.color && "opacity-40",
+								],
+							)}
+						>
+							<input
+								type="radio"
+								name={name ?? id}
+								value={option.value}
+								checked={option.value === current}
+								disabled={option.soldOut}
+								aria-label={
+									option.soldOut
+										? `${option.label}, sold out`
+										: option.label
+								}
+								onChange={() => {
+									if (value === undefined)
+										setInternal(option.value);
+									onValueChange?.(option.value);
+								}}
+								className="absolute inset-0 cursor-[inherit] appearance-none outline-none"
+							/>
+							{cards ? (
+								<>
+									<span>
+										{option.label}
+										{option.description && (
+											<span className="mt-1 block font-normal text-muted-foreground">
+												{option.description}
+											</span>
+										)}
+									</span>
+									<span className="shrink-0 tabular-nums">
+										{option.soldOut
+											? "Sold out"
+											: option.note}
+									</span>
+								</>
+							) : (
+								!option.color && (
+									<>
+										{option.icon}
+										{option.label}
+									</>
+								)
+							)}
+							{option.soldOut && !cards && (
+								<svg
+									aria-hidden="true"
+									preserveAspectRatio="none"
+									viewBox="0 0 10 10"
+									className="pointer-events-none absolute inset-0 size-full"
+								>
+									<path
+										d="M0 10 10 0"
+										stroke="currentColor"
+										strokeOpacity="0.5"
+										vectorEffect="non-scaling-stroke"
+									/>
+								</svg>
+							)}
+						</label>
+					);
+					return option.tooltip && !cards ? (
+						<Tooltip key={option.value} {...option.tooltip}>
+							{pill}
+						</Tooltip>
+					) : (
+						pill
+					);
+				})}
 			</div>
 			{error && (
 				<p

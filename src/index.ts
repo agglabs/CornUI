@@ -202,6 +202,11 @@ export {
 	type RailSidebarProps,
 	type RailItem,
 } from "./components/RailSidebar";
+export {
+	Flag,
+	type FlagCountry,
+	type FlagProps,
+} from "./components/Flag";
 export { Footer, type FooterProps, type FooterLink } from "./components/Footer";
 export {
 	SiteFooter,
