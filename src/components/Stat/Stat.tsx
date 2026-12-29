@@ -1,11 +1,14 @@
 import { type ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import { Hint, type HintText } from "../Hint";
 import { Icon } from "../Icon";
 import { Skeleton } from "../Skeleton";
 
 export interface StatProps {
 	/** Co mierzy liczba, np. „Revenue”. */
 	label: string;
+	/** Wyjaśnienie liczby. Pokazuje się po najechaniu na pytajnik obok nazwy. */
+	hint?: HintText;
 	/** Gotowy zapis wartości, np. „$48,250”. */
 	value: ReactNode;
 	/** Zmiana w procentach. Znak decyduje o strzałce. */
@@ -57,6 +60,7 @@ function Sparkline({ values }: { values: number[] }) {
 /** Karta z jedną liczbą i jej zmianą. Kilka obok siebie tworzy górę dashboardu. */
 export function Stat({
 	label,
+	hint,
 	value,
 	change,
 	changeLabel,
@@ -77,7 +81,10 @@ export function Stat({
 			)}
 		>
 			<div className="flex items-center justify-between gap-3 text-sm text-muted-foreground">
-				<span className="truncate">{label}</span>
+				<span className="flex min-w-0 items-center gap-1.5">
+					<span className="truncate">{label}</span>
+					{hint && <Hint {...hint} />}
+				</span>
 				{icon && (
 					<span className="flex shrink-0 [&_svg]:size-4">{icon}</span>
 				)}

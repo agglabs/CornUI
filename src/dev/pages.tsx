@@ -153,6 +153,7 @@ const groups: {
 			"popover",
 			"sheet",
 			"tooltip",
+			"hint",
 		],
 	},
 	{

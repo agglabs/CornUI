@@ -137,7 +137,11 @@ export function StatDemo() {
 				icon={icons.refund}
 				trend={[9, 12, 10, 14, 13, 16, 15, 18]}
 			/>
-			<Stat label="Only a number" value="86" />
+			<Stat
+				label="With a hint"
+				value="86"
+				hint={{ content: "Counted since the first of the month" }}
+			/>
 			<Stat
 				label="No change"
 				value="4.8"

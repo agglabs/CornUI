@@ -2,6 +2,7 @@ import { useState, type MouseEvent, type ReactNode } from "react";
 import { Button, type ButtonProps } from "../components/Button";
 import { Badge, type BadgeProps } from "../components/Badge";
 import { Alert, type AlertProps } from "../components/Alert";
+import { Hint } from "../components/Hint";
 import { Tooltip } from "../components/Tooltip";
 import { Skeleton } from "../components/Skeleton";
 import { SkeletonGallery } from "./skeletonGallery";
@@ -591,6 +592,55 @@ function TooltipDemo() {
 					>
 						<Button variant="destructive">Delete</Button>
 					</Tooltip>
+				</div>
+			</div>
+		</div>
+	);
+}
+
+const hintSizes = ["sm", "md", "lg"] as const;
+
+function HintDemo() {
+	return (
+		<div className="space-y-12 py-10">
+			<div>
+				<h3 className="mb-6 text-base font-medium">Sizes</h3>
+				<div className="flex flex-wrap items-center gap-10">
+					<Hint size="sm" content="Next to small text">
+						<span className="text-xs">Small</span>
+					</Hint>
+					<Hint size="md" content="Next to normal text">
+						<span className="text-sm">Medium</span>
+					</Hint>
+					<Hint size="lg" content="Next to a heading">
+						<span className="text-lg font-medium">Large</span>
+					</Hint>
+				</div>
+			</div>
+			<div>
+				<h3 className="mb-6 text-base font-medium">
+					With a description
+				</h3>
+				<Hint
+					content="Only open ports can be reached"
+					description="All the others are closed to the internet."
+				>
+					<span className="text-sm">Firewall</span>
+				</Hint>
+			</div>
+			<div>
+				<h3 className="mb-6 text-base font-medium">
+					Only the question mark
+				</h3>
+				<div className="flex items-center gap-10">
+					{hintSizes.map((size) => (
+						<Hint
+							key={size}
+							size={size}
+							side="bottom"
+							content="More about this"
+						/>
+					))}
 				</div>
 			</div>
 		</div>
@@ -3629,6 +3679,13 @@ export const components: ComponentEntry[] = [
 		description:
 			"Hint shown on hover or keyboard focus. Positions: top, bottom, left, right. Escape closes it.",
 		render: () => <TooltipDemo />,
+	},
+	{
+		id: "hint",
+		name: "Hint",
+		description:
+			"Question mark next to a name, with an explanation on hover or keyboard focus. Sizes: sm, md, lg. Stat and Table columns take the same text as hint.",
+		render: () => <HintDemo />,
 	},
 	{
 		id: "skeleton",

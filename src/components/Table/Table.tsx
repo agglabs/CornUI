@@ -9,11 +9,11 @@ import {
 import { cn } from "../../lib/cn";
 import { Button } from "../Button";
 import { Checkbox } from "../Checkbox";
+import { Hint, type HintText } from "../Hint";
 import { Icon } from "../Icon";
 import { Pagination } from "../Pagination";
 import { Skeleton } from "../Skeleton";
 import { Sketch, type SketchName } from "../Sketch";
-import { Tooltip } from "../Tooltip";
 
 type SortValue = string | number | Date | boolean | null | undefined;
 
@@ -22,7 +22,7 @@ export interface TableColumn<T> {
 	key: string;
 	header: ReactNode;
 	/** Wyjaśnienie kolumny. Pokazuje się po najechaniu na pytajnik przed nagłówkiem. */
-	hint?: { content: ReactNode; description?: ReactNode };
+	hint?: HintText;
 	/** Własna treść komórki. Domyślnie wartość pola `key`. */
 	cell?: (row: T) => ReactNode;
 	/** Kliknięcie w nagłówek sortuje: rosnąco, malejąco, bez sortowania. */
@@ -41,26 +41,6 @@ export interface TableColumn<T> {
 	phone?: "value" | "details" | "actions";
 	/** Inna treść po rozwinięciu wiersza na wąskim ekranie, np. przyciski zamiast menu. */
 	phoneCell?: (row: T) => ReactNode;
-}
-
-/** Pytajnik przed nagłówkiem. */
-function Hint({
-	content,
-	description,
-}: NonNullable<TableColumn<never>["hint"]>) {
-	return (
-		<span className="mr-1.5 inline-flex align-middle">
-			<Tooltip content={content} description={description}>
-				<button
-					type="button"
-					aria-label="More information"
-					className="flex cursor-help rounded-full transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary"
-				>
-					<Icon name="question" className="size-4" />
-				</button>
-			</Tooltip>
-		</span>
-	);
 }
 
 export interface TableSort {
@@ -391,7 +371,10 @@ export function Table<T>({
 										)}
 									>
 										{column.hint && (
-											<Hint {...column.hint} />
+											<Hint
+												{...column.hint}
+												className="mr-1.5 align-middle"
+											/>
 										)}
 										{column.sortable ? (
 											<button

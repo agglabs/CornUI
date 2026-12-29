@@ -24,6 +24,12 @@ export {
 	type TooltipProps,
 } from "./components/Tooltip";
 export {
+	Hint,
+	hintVariants,
+	type HintProps,
+	type HintText,
+} from "./components/Hint";
+export {
 	Skeleton,
 	skeletonVariants,
 	type SkeletonProps,

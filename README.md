@@ -77,7 +77,7 @@ In the Next.js app router, a file that passes functions such as `onClick` needs 
 - **Navigation:** Accordion, CommandMenu, Pagination, Stepper, Tabs
 - **Inputs:** CodeInput, FileUpload, Input, NumberInput, PasswordInput, TagInput, Textarea
 - **Choices:** Checkbox, ColorPicker, ColorSwatches, Combobox, DatePicker, DateRangePicker, RadioGroup, RangeSlider, Select, Slider, Switch
-- **Overlays:** ConfirmDialog, Dialog, DropdownMenu, Popover, Sheet, Tooltip
+- **Overlays:** ConfirmDialog, Dialog, DropdownMenu, Hint, Popover, Sheet, Tooltip
 - **Feedback:** Alert, EmptyState, LoadingScreen, OfflineNotice, Progress, Skeleton, Toaster
 
 **Admin panels**
