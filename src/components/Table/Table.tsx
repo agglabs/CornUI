@@ -1,7 +1,15 @@
-import { useMemo, useState, type ReactNode } from "react";
+import {
+	Fragment,
+	useId,
+	useMemo,
+	useState,
+	type MouseEvent,
+	type ReactNode,
+} from "react";
 import { cn } from "../../lib/cn";
 import { Button } from "../Button";
 import { Checkbox } from "../Checkbox";
+import { Icon } from "../Icon";
 import { Pagination } from "../Pagination";
 import { Skeleton } from "../Skeleton";
 import { Sketch, type SketchName } from "../Sketch";
@@ -22,6 +30,14 @@ export interface TableColumn<T> {
 	align?: "left" | "center" | "right";
 	/** Klasy dla nagłówka i komórek kolumny, np. szerokość. */
 	className?: string;
+	/**
+	 * Miejsce na wąskim ekranie. Pierwsza kolumna jest zawsze nazwą wiersza, a obok niej stoi
+	 * jedna `value`, domyślnie druga kolumna. Reszta to `details`: widać je po rozwinięciu wiersza.
+	 * `actions` stoi pod nimi na całą szerokość i bez podpisu.
+	 */
+	phone?: "value" | "details" | "actions";
+	/** Inna treść po rozwinięciu wiersza na wąskim ekranie, np. przyciski zamiast menu. */
+	phoneCell?: (row: T) => ReactNode;
 }
 
 export interface TableSort {
@@ -79,11 +95,37 @@ const cellSizes = {
 	lg: "h-16 px-6 text-base",
 } as const;
 
+const detailSizes = {
+	sm: "px-4 text-xs",
+	md: "px-5 text-sm",
+	lg: "px-6 text-base",
+} as const;
+
 const alignText = {
 	left: "text-left",
 	center: "text-center",
 	right: "text-right tabular-nums",
 } as const;
+
+/** Od tej szerokości widać całą tabelę. Liczy się miejsce na tabelę, a nie okno. */
+const wide = "@max-md/table:hidden";
+const narrow = "@md/table:hidden";
+
+/** Dzieli kolumny na te, które na wąskim ekranie widać od razu, i te po rozwinięciu. */
+function splitColumns<T>(columns: TableColumn<T>[]) {
+	const [title, ...others] = columns;
+	const value =
+		others.find(({ phone }) => phone === "value") ??
+		others.find(({ phone }) => !phone);
+	const hidden = others.filter((column) => column !== value);
+	return {
+		title,
+		value,
+		hidden: new Set(hidden),
+		details: hidden.filter(({ phone }) => phone !== "actions"),
+		actions: hidden.filter(({ phone }) => phone === "actions"),
+	};
+}
 
 const field = (row: unknown, key: string) =>
 	(row as Record<string, unknown>)[key];
@@ -121,7 +163,7 @@ function SortIcon({ direction }: { direction?: "asc" | "desc" }) {
 /**
  * Tabela danych z sortowaniem, zaznaczaniem i stronami. Domyślnie sortuje i dzieli na strony
  * w przeglądarce, więc `data` to wszystkie wiersze. Z `rowCount` robi to serwer.
- * Na wąskim ekranie przewija się w bok.
+ * Na wąskim ekranie zostają nazwa i jedna wartość, a dotknięcie wiersza rozwija resztę.
  */
 export function Table<T>({
 	columns,
@@ -152,6 +194,10 @@ export function Table<T>({
 		defaultSort,
 	);
 	const [internalPage, setInternalPage] = useState(1);
+	// Rozwinięty wiersz na wąskim ekranie. Raz otwarte zostają w DOM, żeby zwijały się płynnie.
+	const [expanded, setExpanded] = useState<string>();
+	const [visited, setVisited] = useState<string[]>([]);
+	const tableId = useId();
 	const server = rowCount !== undefined;
 	const sort =
 		sortProp === undefined ? internalSort : (sortProp ?? undefined);
@@ -223,6 +269,31 @@ export function Table<T>({
 	const rowLabel = (row: T) =>
 		getRowLabel?.(row) ?? String(field(row, columns[0]?.key ?? "") ?? "");
 
+	const cellOf = (column: TableColumn<T>, row: T) =>
+		column.cell ? column.cell(row) : String(field(row, column.key) ?? "—");
+
+	const { title, value, hidden, details, actions } = splitColumns(columns);
+	const expandable = hidden.size > 0;
+	const allColumns =
+		columns.length + (selectable ? 1 : 0) + (expandable ? 1 : 0);
+	const hiddenClass = (column: TableColumn<T>) => hidden.has(column) && wide;
+
+	const toggleRow = (id: string) => {
+		setExpanded(expanded === id ? undefined : id);
+		setVisited((ids) => (ids.includes(id) ? ids : [...ids, id]));
+	};
+	/** Rozwija wiersz po dotknięciu go w dowolnym miejscu, poza linkami i przyciskami. */
+	const onRowClick = (event: MouseEvent<HTMLElement>, id: string) => {
+		const target = event.target as Element;
+		const button = event.currentTarget.querySelector("[data-expand]");
+		if (
+			button?.getClientRects().length &&
+			event.currentTarget.contains(target) &&
+			!target.closest("a, button, input, label")
+		)
+			toggleRow(id);
+	};
+
 	const cellClass = cellSizes[size];
 	const checkClass = cn(cellClass, "w-px pr-0");
 	const showFooter =
@@ -233,7 +304,7 @@ export function Table<T>({
 	return (
 		<div
 			className={cn(
-				"w-full overflow-hidden rounded-panel border border-border bg-surface text-foreground",
+				"@container/table w-full overflow-hidden rounded-panel border border-border bg-surface text-foreground",
 				className,
 			)}
 		>
@@ -283,6 +354,10 @@ export function Table<T>({
 											cellClass,
 											"h-11 whitespace-nowrap text-xs font-medium text-muted-foreground",
 											alignText[column.align ?? "left"],
+											column === value &&
+												expandable &&
+												"@max-md/table:pl-0 @max-md/table:text-right",
+											hiddenClass(column),
 											column.className,
 										)}
 									>
@@ -310,20 +385,23 @@ export function Table<T>({
 									</th>
 								);
 							})}
+							{expandable && (
+								<th scope="col" className={cn("w-px", narrow)}>
+									<span className="sr-only">Details</span>
+								</th>
+							)}
 						</tr>
 					</thead>
 					<tbody
 						className={cn(
-							"transition-opacity duration-200 [&>tr:last-child]:border-b-0",
+							"transition-opacity duration-200 [&>tr[data-last]]:border-b-0",
 							refreshing && "opacity-40",
 						)}
 					>
 						{showError && (
 							<tr>
 								<td
-									colSpan={
-										columns.length + (selectable ? 1 : 0)
-									}
+									colSpan={allColumns}
 									className="h-40 px-5 text-center text-sm"
 								>
 									<div role="alert">{errorMessage}</div>
@@ -346,6 +424,11 @@ export function Table<T>({
 								(_, i) => (
 									<tr
 										key={i}
+										data-last={
+											i ===
+												Math.min(pageSize ?? 5, 10) -
+													1 || undefined
+										}
 										className="border-b border-border"
 									>
 										{selectable && (
@@ -358,6 +441,7 @@ export function Table<T>({
 												key={column.key}
 												className={cn(
 													cellClass,
+													hiddenClass(column),
 													column.className,
 												)}
 											>
@@ -374,15 +458,16 @@ export function Table<T>({
 												/>
 											</td>
 										))}
+										{expandable && (
+											<td className={narrow} />
+										)}
 									</tr>
 								),
 							)}
 						{showRows && rows.length === 0 && (
 							<tr>
 								<td
-									colSpan={
-										columns.length + (selectable ? 1 : 0)
-									}
+									colSpan={allColumns}
 									className="h-40 px-5 text-center text-sm text-muted-foreground"
 								>
 									{typeof emptyMessage === "string" ? (
@@ -400,57 +485,202 @@ export function Table<T>({
 							</tr>
 						)}
 						{showRows &&
-							rows.map((row) => {
+							rows.map((row, index) => {
 								const id = getRowId(row);
 								const isSelected = selected.has(id);
+								const isExpanded =
+									expandable && expanded === id;
+								const isLast = index === rows.length - 1;
+								const detailsId = `${tableId}-${id}`;
 								return (
-									<tr
-										key={id}
-										className={cn(
-											"border-b border-border transition-colors hover:bg-foreground/[0.03]",
-											isSelected &&
-												"bg-foreground/[0.06] hover:bg-foreground/[0.08]",
-										)}
-									>
-										{selectable && (
-											<td className={checkClass}>
-												<Checkbox
-													size="sm"
-													aria-label={`Select ${rowLabel(row)}`}
-													className="align-middle"
-													checked={isSelected}
-													onChange={() =>
-														setSelected(
-															[id],
-															!isSelected,
-														)
-													}
-												/>
-											</td>
-										)}
-										{columns.map((column) => (
-											<td
-												key={column.key}
+									<Fragment key={id}>
+										<tr
+											data-last={isLast || undefined}
+											onClick={
+												expandable
+													? (event) =>
+															onRowClick(
+																event,
+																id,
+															)
+													: undefined
+											}
+											className={cn(
+												"border-b border-border transition-colors hover:bg-foreground/[0.03]",
+												isSelected &&
+													"bg-foreground/[0.06] hover:bg-foreground/[0.08]",
+												expandable &&
+													"@max-md/table:cursor-pointer",
+												isExpanded &&
+													"@max-md/table:border-b-0",
+											)}
+										>
+											{selectable && (
+												<td className={checkClass}>
+													<Checkbox
+														size="sm"
+														aria-label={`Select ${rowLabel(row)}`}
+														className="align-middle"
+														checked={isSelected}
+														onChange={() =>
+															setSelected(
+																[id],
+																!isSelected,
+															)
+														}
+													/>
+												</td>
+											)}
+											{columns.map((column) => (
+												<td
+													key={column.key}
+													className={cn(
+														cellClass,
+														"whitespace-nowrap",
+														alignText[
+															column.align ??
+																"left"
+														],
+														expandable &&
+															column === title &&
+															"@max-md/table:w-full @max-md/table:max-w-0 @max-md/table:truncate",
+														expandable &&
+															column === value &&
+															"@max-md/table:pl-0 @max-md/table:text-right",
+														hiddenClass(column),
+														column.className,
+													)}
+												>
+													{cellOf(column, row)}
+												</td>
+											))}
+											{expandable && (
+												<td
+													className={cn(
+														"w-px pr-3",
+														narrow,
+													)}
+												>
+													<button
+														type="button"
+														data-expand
+														aria-label={`Details: ${rowLabel(row)}`}
+														aria-expanded={
+															isExpanded
+														}
+														aria-controls={
+															visited.includes(id)
+																? detailsId
+																: undefined
+														}
+														onClick={() =>
+															toggleRow(id)
+														}
+														className="-ml-2 flex size-9 cursor-pointer items-center justify-center rounded-control text-muted-foreground focus-visible:outline-2 focus-visible:outline-primary"
+													>
+														<Icon
+															name="chevron-down"
+															strokeWidth={2}
+															className={cn(
+																"size-4 transition-[rotate] duration-200 motion-reduce:transition-none",
+																isExpanded &&
+																	"rotate-180",
+															)}
+														/>
+													</button>
+												</td>
+											)}
+										</tr>
+										{expandable && visited.includes(id) && (
+											<tr
+												id={detailsId}
 												className={cn(
-													cellClass,
-													"whitespace-nowrap",
-													alignText[
-														column.align ?? "left"
-													],
-													column.className,
+													narrow,
+													isExpanded &&
+														!isLast &&
+														"border-b border-border",
 												)}
 											>
-												{column.cell
-													? column.cell(row)
-													: String(
-															field(
-																row,
-																column.key,
-															) ?? "—",
+												<td
+													colSpan={allColumns}
+													className="p-0"
+												>
+													<div
+														className={cn(
+															"grid transition-[grid-template-rows,visibility] duration-250 ease-out motion-reduce:transition-none",
+															// `invisible` wyłącza zwiniętą treść z klawiatury i czytnika ekranu.
+															isExpanded
+																? "grid-rows-[1fr] starting:grid-rows-[0fr]"
+																: "invisible grid-rows-[0fr]",
 														)}
-											</td>
-										))}
-									</tr>
+													>
+														<div className="min-h-0 overflow-hidden">
+															<div
+																className={cn(
+																	"space-y-5 pb-5 pt-1",
+																	detailSizes[
+																		size
+																	],
+																)}
+															>
+																{details.length >
+																	0 && (
+																	<dl className="grid gap-3">
+																		{details.map(
+																			(
+																				column,
+																			) => (
+																				<div
+																					key={
+																						column.key
+																					}
+																					className="flex items-center justify-between gap-4"
+																				>
+																					<dt className="shrink-0 text-muted-foreground">
+																						{
+																							column.header
+																						}
+																					</dt>
+																					<dd className="min-w-0 text-right tabular-nums wrap-anywhere">
+																						{column.phoneCell?.(
+																							row,
+																						) ??
+																							cellOf(
+																								column,
+																								row,
+																							)}
+																					</dd>
+																				</div>
+																			),
+																		)}
+																	</dl>
+																)}
+																{actions.map(
+																	(
+																		column,
+																	) => (
+																		<div
+																			key={
+																				column.key
+																			}
+																		>
+																			{column.phoneCell?.(
+																				row,
+																			) ??
+																				cellOf(
+																					column,
+																					row,
+																				)}
+																		</div>
+																	),
+																)}
+															</div>
+														</div>
+													</div>
+												</td>
+											</tr>
+										)}
+									</Fragment>
 								);
 							})}
 					</tbody>

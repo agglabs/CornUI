@@ -2247,6 +2247,7 @@ const missionColumns: TableColumn<Mission>[] = [
 	{
 		key: "status",
 		header: "Status",
+		phone: "value",
 		sortable: true,
 		cell: (m) => (
 			<Badge
@@ -2263,6 +2264,27 @@ const missionColumns: TableColumn<Mission>[] = [
 		header: <span className="sr-only">Actions</span>,
 		align: "right",
 		className: "w-px",
+		phone: "actions",
+		phoneCell: (m) => (
+			<div className="flex gap-2">
+				<Button
+					size="sm"
+					variant="secondary"
+					className="flex-1"
+					onClick={() => toast(`Editing ${m.name}`)}
+				>
+					Edit
+				</Button>
+				<Button
+					size="sm"
+					variant="secondary"
+					className="flex-1"
+					onClick={() => toast.success(`${m.name} duplicated`)}
+				>
+					Duplicate
+				</Button>
+			</div>
+		),
 		cell: (m) => (
 			<DropdownMenu
 				align="end"
@@ -2347,6 +2369,19 @@ function TableDemo() {
 					onSelectionChange={setSelected}
 					loading={loading}
 					emptyMessage={`No missions match “${query}”.`}
+				/>
+			</div>
+			<div>
+				<h3 className="text-base font-medium">On a phone</h3>
+				<p className="mb-4 mt-1 text-sm text-muted-foreground">
+					The same table with less space. Tap a row to see the rest.
+				</p>
+				<Table
+					aria-label="Missions on a phone"
+					className="max-w-94"
+					columns={missionColumns}
+					data={missions.slice(0, 4)}
+					getRowId={(m) => m.id}
 				/>
 			</div>
 			<div>
@@ -3770,7 +3805,7 @@ export const components: ComponentEntry[] = [
 		id: "table",
 		name: "Table",
 		description:
-			"Data table with sorting, row selection, pages, loading and an empty state. Click a header to sort.",
+			"Data table with sorting, row selection, pages, loading and an empty state. On a small screen each row opens to show the rest.",
 		render: () => <TableDemo />,
 	},
 	{
