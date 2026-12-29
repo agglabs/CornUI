@@ -107,6 +107,12 @@ const alignText = {
 	right: "text-right tabular-nums",
 } as const;
 
+/**
+ * Linia nad wierszem. Każdy wiersz ma własną: sklejone (`border-collapse`) dzielą się na pół
+ * między sąsiadów i na niektórych ekranach mają różną grubość.
+ */
+const line = "[&>td]:border-t [&>td]:border-border";
+
 /** Od tej szerokości widać całą tabelę. Liczy się miejsce na tabelę, a nie okno. */
 const wide = "@max-md/table:hidden";
 const narrow = "@md/table:hidden";
@@ -312,10 +318,10 @@ export function Table<T>({
 				<table
 					aria-label={ariaLabel}
 					aria-busy={loading || undefined}
-					className="w-full border-collapse"
+					className="w-full border-separate border-spacing-0"
 				>
 					<thead>
-						<tr className="border-b border-border">
+						<tr className="[&>th]:border-b [&>th]:border-border">
 							{selectable && (
 								<th scope="col" className={checkClass}>
 									<Checkbox
@@ -394,7 +400,7 @@ export function Table<T>({
 					</thead>
 					<tbody
 						className={cn(
-							"transition-opacity duration-200 [&>tr[data-last]]:border-b-0",
+							"transition-opacity duration-200",
 							refreshing && "opacity-40",
 						)}
 					>
@@ -424,12 +430,7 @@ export function Table<T>({
 								(_, i) => (
 									<tr
 										key={i}
-										data-last={
-											i ===
-												Math.min(pageSize ?? 5, 10) -
-													1 || undefined
-										}
-										className="border-b border-border"
+										className={i > 0 ? line : undefined}
 									>
 										{selectable && (
 											<td className={checkClass}>
@@ -490,12 +491,10 @@ export function Table<T>({
 								const isSelected = selected.has(id);
 								const isExpanded =
 									expandable && expanded === id;
-								const isLast = index === rows.length - 1;
 								const detailsId = `${tableId}-${id}`;
 								return (
 									<Fragment key={id}>
 										<tr
-											data-last={isLast || undefined}
 											onClick={
 												expandable
 													? (event) =>
@@ -506,13 +505,12 @@ export function Table<T>({
 													: undefined
 											}
 											className={cn(
-												"border-b border-border transition-colors hover:bg-foreground/[0.03]",
+												index > 0 && line,
+												"transition-colors hover:bg-foreground/[0.03]",
 												isSelected &&
 													"bg-foreground/[0.06] hover:bg-foreground/[0.08]",
 												expandable &&
 													"@max-md/table:cursor-pointer",
-												isExpanded &&
-													"@max-md/table:border-b-0",
 											)}
 										>
 											{selectable && (
@@ -594,12 +592,7 @@ export function Table<T>({
 										{expandable && visited.includes(id) && (
 											<tr
 												id={detailsId}
-												className={cn(
-													narrow,
-													isExpanded &&
-														!isLast &&
-														"border-b border-border",
-												)}
+												className={narrow}
 											>
 												<td
 													colSpan={allColumns}
