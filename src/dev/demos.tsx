@@ -2247,6 +2247,9 @@ const missionColumns: TableColumn<Mission>[] = [
 	{
 		key: "status",
 		header: "Status",
+		hint: {
+			content: "It may take a moment for the status to update.",
+		},
 		phone: "value",
 		sortable: true,
 		cell: (m) => (

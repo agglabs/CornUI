@@ -71,13 +71,13 @@ export function Tooltip({
 					tooltipVariants(),
 					// Pełne zaokrąglenie nie pasuje do kilku wierszy.
 					Boolean(description) &&
-						"max-w-60 whitespace-normal rounded-xl py-2",
+						"whitespace-normal rounded-xl py-2 text-left",
 					!open && "hidden",
 				)}
 			>
 				{content}
 				{description && (
-					<span className="mt-0.5 block text-[0.6875rem] font-normal leading-snug text-primary-foreground/65">
+					<span className="mt-0.5 block max-w-54 text-[0.6875rem] font-normal leading-snug text-primary-foreground/65">
 						{description}
 					</span>
 				)}

@@ -62,6 +62,10 @@ export const icons = {
 	},
 	"check-circle": { body: disc, cut: "M8.5 12.2l2.4 2.4 4.6-5" },
 	info: { body: disc, cut: "M12 11.5v4.5M12 8h.01" },
+	question: {
+		body: disc,
+		cut: "M9.6 9.6a2.4 2.4 0 1 1 3.7 2c-.8.5-1.3 1-1.3 1.8M12 16.4h.01",
+	},
 	warning: {
 		body: "M10 4.6L2.9 16.9a2.3 2.3 0 0 0 2 3.4h14.2a2.3 2.3 0 0 0 2-3.4L14 4.6a2.3 2.3 0 0 0-4 0Z",
 		cut: "M12 9.5v3.8M12 16.6h.01",

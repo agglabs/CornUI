@@ -13,6 +13,7 @@ import { Icon } from "../Icon";
 import { Pagination } from "../Pagination";
 import { Skeleton } from "../Skeleton";
 import { Sketch, type SketchName } from "../Sketch";
+import { Tooltip } from "../Tooltip";
 
 type SortValue = string | number | Date | boolean | null | undefined;
 
@@ -20,6 +21,8 @@ export interface TableColumn<T> {
 	/** Klucz pola w wierszu albo dowolna nazwa, gdy kolumna ma własne `cell`. */
 	key: string;
 	header: ReactNode;
+	/** Wyjaśnienie kolumny. Pokazuje się po najechaniu na pytajnik przed nagłówkiem. */
+	hint?: { content: ReactNode; description?: ReactNode };
 	/** Własna treść komórki. Domyślnie wartość pola `key`. */
 	cell?: (row: T) => ReactNode;
 	/** Kliknięcie w nagłówek sortuje: rosnąco, malejąco, bez sortowania. */
@@ -38,6 +41,26 @@ export interface TableColumn<T> {
 	phone?: "value" | "details" | "actions";
 	/** Inna treść po rozwinięciu wiersza na wąskim ekranie, np. przyciski zamiast menu. */
 	phoneCell?: (row: T) => ReactNode;
+}
+
+/** Pytajnik przed nagłówkiem. */
+function Hint({
+	content,
+	description,
+}: NonNullable<TableColumn<never>["hint"]>) {
+	return (
+		<span className="mr-1.5 inline-flex align-middle">
+			<Tooltip content={content} description={description}>
+				<button
+					type="button"
+					aria-label="More information"
+					className="flex cursor-help rounded-full transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary"
+				>
+					<Icon name="question" className="size-4" />
+				</button>
+			</Tooltip>
+		</span>
+	);
 }
 
 export interface TableSort {
@@ -367,6 +390,9 @@ export function Table<T>({
 											column.className,
 										)}
 									>
+										{column.hint && (
+											<Hint {...column.hint} />
+										)}
 										{column.sortable ? (
 											<button
 												type="button"
@@ -374,7 +400,7 @@ export function Table<T>({
 													toggleSort(column.key)
 												}
 												className={cn(
-													"-mx-2 inline-flex cursor-pointer items-center gap-1.5 rounded-control px-2 py-1 transition-colors hover:text-foreground",
+													"-mx-2 inline-flex cursor-pointer items-center align-middle gap-1.5 rounded-control px-2 py-1 transition-colors hover:text-foreground",
 													"focus-visible:outline-2 focus-visible:outline-primary",
 													direction &&
 														"text-foreground",
