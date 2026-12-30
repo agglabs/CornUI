@@ -78,7 +78,7 @@ export function Stat({
 		<div
 			aria-busy={loading || undefined}
 			className={cn(
-				"flex min-w-0 flex-col rounded-panel border border-border bg-surface p-5 text-foreground",
+				"flex min-w-0 flex-col rounded-panel bg-tile p-5 text-foreground",
 				className,
 			)}
 		>

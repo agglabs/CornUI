@@ -313,7 +313,7 @@ export function Table<T>({
 	return (
 		<div
 			className={cn(
-				"@container/table w-full overflow-hidden rounded-panel border border-border bg-surface text-foreground",
+				"@container/table w-full overflow-hidden rounded-panel bg-tile text-foreground",
 				className,
 			)}
 		>

@@ -2,6 +2,7 @@ const tokenColors = [
 	{ name: "background", className: "bg-background" },
 	{ name: "surface", className: "bg-surface" },
 	{ name: "popover", className: "bg-popover" },
+	{ name: "tile", className: "bg-tile" },
 	{ name: "foreground", className: "bg-foreground" },
 	{ name: "muted-foreground", className: "bg-muted-foreground" },
 	{ name: "primary", className: "bg-primary" },

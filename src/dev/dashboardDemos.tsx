@@ -81,7 +81,7 @@ function Panel({
 	children: ReactNode;
 }) {
 	return (
-		<div className="min-w-0 rounded-panel border border-border bg-surface p-5">
+		<div className="min-w-0 rounded-panel bg-tile p-5">
 			<div className="font-medium tracking-tight">{title}</div>
 			{description && (
 				<div className="mt-0.5 text-xs text-muted-foreground">

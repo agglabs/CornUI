@@ -14,6 +14,8 @@
 	--color-background: #131211;
 	--color-surface: #1a1918;
 	--color-popover: #201f1e;
+	/* Tło kart. Nie mają ramki, a przezroczystość działa też w oknie. */
+	--color-tile: rgb(255 255 255 / 0.045);
 
 	--color-foreground: #fafafa;
 	--color-muted-foreground: #a1a1a1;
@@ -225,6 +227,7 @@
 		--color-background: #ffffff;
 		--color-surface: #faf9f8;
 		--color-popover: #ffffff;
+		--color-tile: rgb(28 25 23 / 0.045);
 		--color-foreground: #1c1917;
 		--color-muted-foreground: #57534e;
 		--color-primary: #1c1917;
@@ -252,6 +255,7 @@
 		--color-background: #131211;
 		--color-surface: #1a1918;
 		--color-popover: #201f1e;
+		--color-tile: rgb(255 255 255 / 0.045);
 		--color-foreground: #fafafa;
 		--color-muted-foreground: #a1a1a1;
 		--color-primary: #fafafa;

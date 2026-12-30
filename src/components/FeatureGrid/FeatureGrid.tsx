@@ -70,11 +70,11 @@ function FeatureGridView({
 				key={title}
 				data-theme={image ? "dark" : undefined}
 				className={cn(
-					"group/feature relative flex min-w-0 flex-col overflow-hidden rounded-panel border border-border bg-surface",
+					"group/feature relative flex min-w-0 flex-col overflow-hidden rounded-panel bg-tile",
 					sizeClass[size ?? "small"],
-					image && "min-h-80 justify-end border-0 bg-black",
+					image && "min-h-80 justify-end bg-black",
 					href && [
-						"transition-colors hover:border-border-control",
+						"transition-colors hover:bg-foreground/8",
 						"has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-primary",
 					],
 				)}

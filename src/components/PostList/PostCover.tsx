@@ -20,7 +20,7 @@ export function PostCover({
 	return (
 		<div
 			className={cn(
-				"flex items-center justify-center overflow-hidden rounded-panel border border-border bg-surface text-foreground",
+				"flex items-center justify-center overflow-hidden rounded-panel bg-tile text-foreground",
 				className,
 			)}
 		>

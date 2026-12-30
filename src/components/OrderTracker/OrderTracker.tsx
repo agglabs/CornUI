@@ -38,7 +38,7 @@ function OrderTrackerView({
 		<section
 			aria-label={`Order ${order}`}
 			className={cn(
-				"@container w-full rounded-panel border border-border bg-surface text-foreground",
+				"@container w-full rounded-panel bg-tile text-foreground",
 				className,
 			)}
 		>

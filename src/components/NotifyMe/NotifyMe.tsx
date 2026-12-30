@@ -49,7 +49,7 @@ export function NotifyMe({
 	return (
 		<div
 			className={cn(
-				"@container w-full rounded-panel border border-border bg-surface p-6 text-foreground",
+				"@container w-full rounded-panel bg-tile p-6 text-foreground",
 				className,
 			)}
 		>

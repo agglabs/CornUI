@@ -3746,7 +3746,7 @@ export const components: ComponentEntry[] = [
 		id: "card",
 		name: "Card",
 		description:
-			"Content container with a border from the border token. Parts: CardSketch, CardHeader, CardTitle, CardDescription, CardContent, CardFooter.",
+			"Content container on a soft background, without a border. Parts: CardSketch, CardHeader, CardTitle, CardDescription, CardContent, CardFooter.",
 		render: () => <CardDemo />,
 	},
 	{

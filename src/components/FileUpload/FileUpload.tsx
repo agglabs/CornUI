@@ -262,7 +262,7 @@ export function FileUpload({
 						return (
 							<li
 								key={fileKey(file)}
-								className="flex items-center gap-3 rounded-panel border border-border bg-surface p-2.5 text-sm text-foreground"
+								className="flex items-center gap-3 rounded-panel bg-tile p-2.5 text-sm text-foreground"
 							>
 								<FilePreview file={file} />
 								<div className="min-w-0 flex-1">

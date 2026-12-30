@@ -89,7 +89,7 @@ function OrderSummaryView({
 		<section
 			aria-label={title}
 			className={cn(
-				"w-full rounded-panel border border-border bg-surface p-6 text-foreground",
+				"w-full rounded-panel bg-tile p-6 text-foreground",
 				className,
 			)}
 		>

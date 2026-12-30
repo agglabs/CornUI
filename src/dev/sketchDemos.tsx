@@ -24,7 +24,7 @@ export function SketchDemo() {
 								type="button"
 								aria-label={`Copy ${name}`}
 								onClick={() => copy(name)}
-								className="flex w-full cursor-pointer flex-col items-center overflow-hidden rounded-panel border border-border bg-surface pb-4 pt-6 text-sm transition-colors hover:border-border-control focus-visible:outline-2 focus-visible:outline-primary"
+								className="flex w-full cursor-pointer flex-col items-center overflow-hidden rounded-panel bg-tile pb-4 pt-6 text-sm transition-colors hover:bg-foreground/8 focus-visible:outline-2 focus-visible:outline-primary"
 							>
 								<Sketch
 									name={name}

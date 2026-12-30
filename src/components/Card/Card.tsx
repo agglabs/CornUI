@@ -3,7 +3,7 @@ import { cn } from "../../lib/cn";
 import { Sketch, type SketchName } from "../Sketch";
 
 /**
- * Kontener treści z obramowaniem z tokenu `border`. Składa się z opcjonalnych części:
+ * Kontener treści z tłem z tokenu `tile`, bez ramki. Składa się z opcjonalnych części:
  * CardSketch, CardHeader (CardTitle, CardDescription), CardContent i CardFooter.
  */
 export const Card = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
@@ -11,7 +11,7 @@ export const Card = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
 		<div
 			ref={ref}
 			className={cn(
-				"flex flex-col rounded-panel border border-border bg-surface text-foreground",
+				"flex flex-col rounded-panel bg-tile text-foreground",
 				className,
 			)}
 			{...props}
@@ -31,7 +31,7 @@ export function CardSketch({
 	return (
 		<div
 			className={cn(
-				"flex justify-center overflow-hidden rounded-t-[inherit] border-b border-border bg-background py-6",
+				"flex justify-center overflow-hidden rounded-t-[inherit] pt-6",
 				className,
 			)}
 		>

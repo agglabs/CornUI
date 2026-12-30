@@ -31,7 +31,7 @@ function TestimonialsView({
 			className={cn(
 				single
 					? "mx-auto flex max-w-4xl flex-col items-center text-center"
-					: "flex h-full flex-col justify-between gap-8 rounded-panel border border-border bg-surface p-6",
+					: "flex h-full flex-col justify-between gap-8 rounded-panel bg-tile p-6",
 			)}
 		>
 			<blockquote

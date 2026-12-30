@@ -106,7 +106,7 @@ function CodeBlockView({
 	return (
 		<div
 			className={cn(
-				"group/code relative w-full min-w-0 overflow-hidden rounded-panel border border-border bg-surface text-foreground",
+				"group/code relative w-full min-w-0 overflow-hidden rounded-panel bg-tile text-foreground",
 				className,
 			)}
 		>

@@ -252,7 +252,7 @@ export function StepperDemo() {
 	return (
 		<div className="grid grid-cols-1 gap-12">
 			<Section title="Working example, click a finished step to go back">
-				<div className="rounded-panel border border-border bg-surface p-6">
+				<div className="rounded-panel bg-tile p-6">
 					<Stepper
 						steps={productSteps}
 						current={step}

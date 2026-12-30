@@ -87,7 +87,7 @@ export function FeatureSplit({
 				</div>
 				<div
 					className={cn(
-						"flex aspect-square min-w-0 items-center justify-center overflow-hidden rounded-panel border border-border bg-surface",
+						"flex aspect-square min-w-0 items-center justify-center overflow-hidden rounded-panel bg-tile",
 						"[&>:is(img,video)]:size-full [&>:is(img,video)]:object-cover [&>svg]:h-3/5",
 						// Na telefonie tekst zostaje nad obrazkiem.
 						reverse && "@3xl:order-first",

@@ -25,7 +25,7 @@ export function CallToAction({
 	const Heading = `h${headingLevel}` as const;
 	return (
 		<div className={cn("@container w-full text-foreground", className)}>
-			<div className="relative overflow-hidden rounded-panel border border-border bg-surface">
+			<div className="relative overflow-hidden rounded-panel bg-tile">
 				{background}
 				<div className="relative flex flex-col items-center px-6 py-20 text-center @3xl:py-28">
 					<Heading className="max-w-3xl text-4xl font-medium leading-[1.05] tracking-tighter text-balance @3xl:text-6xl">

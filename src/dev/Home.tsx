@@ -148,7 +148,7 @@ export function Home() {
 										<li key={page.id}>
 											<a
 												href={`#${page.id}`}
-												className="flex h-full items-start gap-3 rounded-panel border border-border bg-surface p-6 transition-colors hover:border-border-control focus-visible:outline-2 focus-visible:outline-primary"
+												className="flex h-full items-start gap-3 rounded-panel bg-tile p-6 transition-colors hover:bg-foreground/8 focus-visible:outline-2 focus-visible:outline-primary"
 											>
 												<Icon
 													name={page.icon}

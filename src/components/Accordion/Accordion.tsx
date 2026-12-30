@@ -83,9 +83,7 @@ function AccordionView({
 					<div
 						key={item.value}
 						className={cn(
-							card &&
-								"overflow-hidden rounded-panel border border-border bg-surface transition-colors",
-							card && open && "border-border-control",
+							card && "overflow-hidden rounded-panel bg-tile",
 						)}
 					>
 						<Heading>
