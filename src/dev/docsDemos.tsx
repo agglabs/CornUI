@@ -1,5 +1,6 @@
 import { type ReactNode } from "react";
 import { ApiEndpoint } from "../components/ApiEndpoint";
+import { AskAi } from "../components/AskAi";
 import { DocsHeading, DocsLayout } from "../components/DocsLayout";
 import { TableOfContents } from "../components/TableOfContents";
 import { PreviewFrame } from "./blocks/PreviewFrame";
@@ -11,6 +12,12 @@ function DocsLayoutDemo() {
 				top="0px"
 				searchKeybind={null}
 				current="#docs-layout"
+				actions={
+					<AskAi
+						prompt="Read https://cornui.dev and help me with it."
+						copyText="Put your text between the tags."
+					/>
+				}
 				groups={[
 					{
 						title: "Start here",
@@ -21,6 +28,19 @@ function DocsLayoutDemo() {
 								description: "What it is and who it is for.",
 							},
 							{ label: "Installation", href: "#installation" },
+						],
+					},
+					{
+						title: "Devices",
+						items: [
+							{ label: "How it works", href: "#how-it-works" },
+							{
+								label: "ESP32",
+								items: [
+									{ label: "Connect", href: "#connect" },
+									{ label: "Buttons", href: "#buttons" },
+								],
+							},
 						],
 					},
 				]}
@@ -120,6 +140,18 @@ export const docsComponents: {
 		description:
 			"The frame of a documentation page: menu, search, text, list of headings and links to the next page.",
 		render: () => <DocsLayoutDemo />,
+	},
+	{
+		id: "ask-ai",
+		name: "AskAi",
+		description:
+			"Opens ChatGPT, Claude or Grok with a question that you prepared. It can also copy the page.",
+		render: () => (
+			<AskAi
+				prompt="Read https://cornui.dev and help me build a page with it."
+				copyText="Everything on this page as plain text."
+			/>
+		),
 	},
 	{
 		id: "table-of-contents",

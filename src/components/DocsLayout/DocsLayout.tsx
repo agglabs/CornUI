@@ -1,5 +1,6 @@
 import {
 	useEffect,
+	useId,
 	useRef,
 	useState,
 	type ElementType,
@@ -30,9 +31,16 @@ export interface DocsLink {
 	keywords?: string[];
 }
 
+/** Kategoria w grupie. W menu rozwija się po kliknięciu. */
+export interface DocsFolder {
+	label: string;
+	items: DocsLink[];
+}
+
 export interface DocsGroup {
 	title: string;
-	items: DocsLink[];
+	/** Strony, a dla dużej grupy także kategorie ze stronami. */
+	items: (DocsLink | DocsFolder)[];
 }
 
 export interface DocsLayoutProps {
@@ -42,6 +50,8 @@ export interface DocsLayoutProps {
 	current: string;
 	/** Treść strony. Nagłówki z `DocsHeading` same trafiają do spisu. */
 	children: ReactNode;
+	/** Przyciski pod tytułem, np. `AskAi`. */
+	actions?: ReactNode;
 	/** Spis nagłówków po prawej. */
 	toc?: boolean;
 	/** Skrót wyszukiwarki. `null` go wyłącza. */
@@ -56,6 +66,93 @@ export interface DocsLayoutProps {
 const focusClass =
 	"focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary";
 
+const isFolder = (item: DocsLink | DocsFolder): item is DocsFolder =>
+	"items" in item;
+
+const linksOf = ({ items }: DocsGroup): DocsLink[] =>
+	items.flatMap((item) => (isFolder(item) ? item.items : item));
+
+const rowClass =
+	"flex min-h-8 w-full items-center rounded-control px-3 py-1.5 text-left text-muted-foreground transition-colors hover:text-foreground pointer-coarse:min-h-10";
+
+/** Kategoria, która zaczyna rozwinięta, gdy jest w niej otwarta strona. */
+function DocsNavFolder({
+	label,
+	hasCurrent,
+	children,
+}: {
+	label: string;
+	hasCurrent: boolean;
+	children: ReactNode;
+}) {
+	const id = useId();
+	const [open, setOpen] = useState(hasCurrent);
+	const [had, setHad] = useState(hasCurrent);
+	// Przejście na stronę z tej kategorii, np. z wyszukiwarki, też ją otwiera.
+	if (had !== hasCurrent) {
+		setHad(hasCurrent);
+		if (hasCurrent) setOpen(true);
+	}
+
+	return (
+		<li>
+			<button
+				type="button"
+				aria-expanded={open}
+				aria-controls={id}
+				onClick={() => setOpen(!open)}
+				className={cn(
+					rowClass,
+					"cursor-pointer justify-between gap-2",
+					hasCurrent && "text-foreground",
+					focusClass,
+				)}
+			>
+				{label}
+				<Icon
+					strokeWidth={2}
+					name="chevron-right"
+					className={cn(
+						"size-3.5 shrink-0 transition-transform motion-reduce:transition-none",
+						open && "rotate-90",
+					)}
+				/>
+			</button>
+			<div
+				id={id}
+				className={cn(
+					"grid transition-[grid-template-rows,visibility] duration-200 motion-reduce:transition-none",
+					// `invisible` wyłącza zwinięte linki z klawiatury.
+					open ? "grid-rows-[1fr]" : "invisible grid-rows-[0fr]",
+				)}
+			>
+				<ul
+					aria-label={label}
+					className="ml-3 min-h-0 overflow-hidden border-l border-border pl-1.5"
+				>
+					{children}
+				</ul>
+			</div>
+		</li>
+	);
+}
+
+/** Przewija samą listę, bez strony, tak żeby było widać otwartą pozycję. */
+function showCurrent(nav: HTMLElement) {
+	const link = nav.querySelector('[aria-current="page"]');
+	let box = nav.parentElement;
+	while (box && !/auto|scroll/.test(getComputedStyle(box).overflowY))
+		box = box.parentElement;
+	if (!link || !box || box === document.documentElement) return;
+	const row = link.getBoundingClientRect();
+	const view = box.getBoundingClientRect();
+	const margin = 32;
+	if (row.top >= view.top + margin && row.bottom <= view.bottom - margin)
+		return;
+	box.scrollTop +=
+		row.top + row.height / 2 - (view.top + box.clientHeight / 2);
+}
+
 function DocsNav({
 	groups,
 	current,
@@ -64,30 +161,54 @@ function DocsNav({
 }: Pick<DocsLayoutProps, "groups" | "current" | "linkComponent"> & {
 	onSelect?: () => void;
 }) {
+	const ref = useRef<HTMLDivElement>(null);
+	useEffect(() => {
+		const nav = ref.current;
+		if (!nav) return;
+		showCurrent(nav);
+		// Drugi raz, gdy kategoria się rozwinie: wcześniej lista jest za krótka.
+		const timer = setTimeout(() => showCurrent(nav), 250);
+		return () => clearTimeout(timer);
+	}, [current]);
+
+	const row = ({ label, href }: DocsLink) => (
+		<li key={href} data-docs-href={href}>
+			<Link
+				href={href}
+				aria-current={href === current ? "page" : undefined}
+				onClick={onSelect}
+				className={cn(
+					rowClass,
+					"aria-[current=page]:bg-accent aria-[current=page]:text-foreground",
+					focusClass,
+				)}
+			>
+				{label}
+			</Link>
+		</li>
+	);
+
 	return (
-		<div className="space-y-6 text-sm">
+		<div ref={ref} className="space-y-6 text-sm">
 			{groups.map(({ title, items }) => (
 				<div key={title}>
 					<div className="mb-1 px-3 font-medium">{title}</div>
 					<ul aria-label={title}>
-						{items.map(({ label, href }) => (
-							<li key={href} data-docs-href={href}>
-								<Link
-									href={href}
-									aria-current={
-										href === current ? "page" : undefined
-									}
-									onClick={onSelect}
-									className={cn(
-										"flex min-h-8 items-center rounded-control px-3 py-1.5 text-muted-foreground transition-colors hover:text-foreground pointer-coarse:min-h-10",
-										"aria-[current=page]:bg-accent aria-[current=page]:text-foreground",
-										focusClass,
+						{items.map((item) =>
+							isFolder(item) ? (
+								<DocsNavFolder
+									key={item.label}
+									label={item.label}
+									hasCurrent={item.items.some(
+										({ href }) => href === current,
 									)}
 								>
-									{label}
-								</Link>
-							</li>
-						))}
+									{item.items.map(row)}
+								</DocsNavFolder>
+							) : (
+								row(item)
+							),
+						)}
 					</ul>
 				</div>
 			))}
@@ -100,6 +221,7 @@ export function DocsLayout({
 	groups,
 	current,
 	children,
+	actions,
 	toc = true,
 	searchKeybind = "mod+k",
 	top = "calc(4rem + var(--banner-height, 0px))",
@@ -112,10 +234,13 @@ export function DocsLayout({
 	const [searchOpen, setSearchOpen] = useState(false);
 	const [headings, setHeadings] = useState<TocItem[]>([]);
 
-	const links = groups.flatMap(({ items }) => items);
+	const links = groups.flatMap(linksOf);
 	const index = links.findIndex(({ href }) => href === current);
 	const page = links[index];
-	const group = groups.find(({ items }) => items.includes(page));
+	const group = groups.find((other) => linksOf(other).includes(page));
+	const folder = group?.items
+		.filter(isFolder)
+		.find(({ items }) => items.includes(page));
 	const previous = links[index - 1];
 	const next = index >= 0 ? links[index + 1] : undefined;
 
@@ -181,15 +306,17 @@ export function DocsLayout({
 				keybind={searchKeybind}
 				placeholder="Search the docs…"
 				aria-label="Search the docs"
-				items={groups.flatMap(({ title, items }) =>
-					items.map(({ href, label, description, keywords }) => ({
-						id: href,
-						label,
-						description,
-						keywords,
-						group: title,
-						onSelect: () => open(href),
-					})),
+				items={groups.flatMap((group) =>
+					linksOf(group).map(
+						({ href, label, description, keywords }) => ({
+							id: href,
+							label,
+							description,
+							keywords,
+							group: group.title,
+							onSelect: () => open(href),
+						}),
+					),
 				)}
 			/>
 			<div className="sticky top-(--docs-top) z-10 flex items-center gap-2 border-b border-border bg-background px-4 py-2 @4xl:hidden">
@@ -233,9 +360,9 @@ export function DocsLayout({
 				<nav
 					ref={navRef}
 					aria-label="Documentation"
-					className="sticky top-(--docs-top) -ml-3 hidden max-h-[calc(var(--viewport-height,100dvh)-var(--docs-top))] w-56 shrink-0 self-start overflow-y-auto py-10 [scrollbar-width:thin] @4xl:block"
+					className="sticky top-(--docs-top) -ml-3 hidden max-h-[calc(var(--viewport-height,100dvh)-var(--docs-top))] w-56 shrink-0 flex-col self-start @4xl:flex"
 				>
-					<div className="mb-6 px-0.5">
+					<div className="shrink-0 px-0.5 pb-3 pt-10">
 						<Button
 							variant="outline"
 							size="sm"
@@ -255,17 +382,21 @@ export function DocsLayout({
 							)}
 						</Button>
 					</div>
-					<DocsNav
-						groups={groups}
-						current={current}
-						linkComponent={Link}
-					/>
+					<div className="min-h-0 overflow-y-auto pb-10 pt-3 [mask-image:linear-gradient(transparent,#000_0.75rem)] [scrollbar-width:thin]">
+						<DocsNav
+							groups={groups}
+							current={current}
+							linkComponent={Link}
+						/>
+					</div>
 				</nav>
 				<article className="min-w-0 flex-1 pb-24 pt-10">
 					{page && (
 						<header className="mb-10">
 							<div className="text-sm text-muted-foreground">
-								{group?.title}
+								{[group?.title, folder?.label]
+									.filter(Boolean)
+									.join(" / ")}
 							</div>
 							<h1 className="mt-2 text-3xl font-medium tracking-tight text-balance @4xl:text-4xl">
 								{page.label}
@@ -275,6 +406,7 @@ export function DocsLayout({
 									{page.description}
 								</p>
 							)}
+							{actions && <div className="mt-6">{actions}</div>}
 						</header>
 					)}
 					<div ref={contentRef} className={textClass}>

@@ -199,7 +199,7 @@ const groups: {
 		name: "Docs",
 		description: "Pages that explain your product or API.",
 		icon: "file",
-		ids: ["api-endpoint", "docs-layout", "table-of-contents"],
+		ids: ["api-endpoint", "ask-ai", "docs-layout", "table-of-contents"],
 	},
 	{
 		area: "Websites",

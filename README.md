@@ -89,7 +89,7 @@ In the Next.js app router, a file that passes functions such as `onClick` needs 
 
 - Banner, CookieConsent, Header, LegalPage, SectionHeader, SiteFooter
 - **Sections:** Blueprint, CallToAction, FeatureGrid, FeatureSplit, Hero, LogoRow, NumberRow, Testimonials
-- **Docs:** ApiEndpoint, DocsHeading, DocsLayout, TableOfContents
+- **Docs:** ApiEndpoint, AskAi, DocsHeading, DocsLayout, TableOfContents
 - **News:** ArticleLayout, PostCard, PostList
 
 **Shops**
@@ -150,6 +150,22 @@ Render it once in your app. Change the shortcut with `keybind`, or set it to `nu
 	<p>Run this command in your project.</p>
 	<CodeBlock language="bash" code="npm install your-package" />
 </DocsLayout>
+```
+
+A big group can have categories that open on click. Put `{ label: "ESP32", items: [...] }` next to the links.
+
+`AskAi` opens ChatGPT, Claude or Grok with your question. Pass it as `actions`, and it shows up under the title:
+
+```tsx
+<DocsLayout
+	actions={
+		<AskAi
+			prompt="Read https://example.com/docs.md and help me with it."
+			copyText={text}
+		/>
+	}
+	…
+/>
 ```
 
 With a router, pass its link as `linkComponent`. It has to accept `href`. If there is no `Header` above, set `top="0px"`.

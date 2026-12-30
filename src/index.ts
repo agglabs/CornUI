@@ -221,11 +221,7 @@ export {
 	type RailSidebarProps,
 	type RailItem,
 } from "./components/RailSidebar";
-export {
-	Flag,
-	type FlagCountry,
-	type FlagProps,
-} from "./components/Flag";
+export { Flag, type FlagCountry, type FlagProps } from "./components/Flag";
 export { Footer, type FooterProps, type FooterLink } from "./components/Footer";
 export {
 	SiteFooter,
@@ -402,9 +398,11 @@ export {
 } from "./components/Rating";
 export { Reviews, type Review, type ReviewsProps } from "./components/Reviews";
 export { NotifyMe, type NotifyMeProps } from "./components/NotifyMe";
+export { AskAi, type AiAssistant, type AskAiProps } from "./components/AskAi";
 export {
 	DocsHeading,
 	DocsLayout,
+	type DocsFolder,
 	type DocsGroup,
 	type DocsHeadingProps,
 	type DocsLayoutProps,
