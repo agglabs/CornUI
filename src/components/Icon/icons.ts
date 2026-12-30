@@ -34,6 +34,12 @@ const corners =
 	"M4 9V7a3 3 0 0 1 3-3h2M15 4h2a3 3 0 0 1 3 3v2M20 15v2a3 3 0 0 1-3 3h-2M9 20H7a3 3 0 0 1-3-3v-2";
 const tray = "M4 15v1.5A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5V15";
 
+/** Sukces i błąd mają różne kształty, więc odróżnia je nie tylko kolor. */
+const seal =
+	"M19.95 15.29A3.9 3.9 0 0 1 15.29 19.95A3.9 3.9 0 0 1 8.71 19.95A3.9 3.9 0 0 1 4.05 15.29A3.9 3.9 0 0 1 4.05 8.71A3.9 3.9 0 0 1 8.71 4.05A3.9 3.9 0 0 1 15.29 4.05A3.9 3.9 0 0 1 19.95 8.71A3.9 3.9 0 0 1 19.95 15.29Z";
+const octagon =
+	"M21.33 14.17Q21.33 15.87 20.13 17.07L17.07 20.13Q15.87 21.33 14.17 21.33L9.83 21.33Q8.13 21.33 6.93 20.13L3.87 17.07Q2.67 15.87 2.67 14.17L2.67 9.83Q2.67 8.13 3.87 6.93L6.93 3.87Q8.13 2.67 9.83 2.67L14.17 2.67Q15.87 2.67 17.07 3.87L20.13 6.93Q21.33 8.13 21.33 9.83Z";
+
 export const icons = {
 	// Strzałki i znaki
 	"arrow-right": { lines: "M5 12h13.5M13 6.5l5.5 5.5-5.5 5.5" },
@@ -60,7 +66,7 @@ export const icons = {
 		body: tile,
 		cut: "M12 7.8v8.4M8.4 9.9l7.2 4.2M15.6 9.9l-7.2 4.2",
 	},
-	"check-circle": { body: disc, cut: "M8.5 12.2l2.4 2.4 4.6-5" },
+	"check-circle": { body: seal, cut: "M8.3 12.3l2.5 2.5 4.9-5.2" },
 	info: { body: disc, cut: "M12 11.5v4.5M12 8h.01" },
 	question: {
 		body: disc,
@@ -70,7 +76,7 @@ export const icons = {
 		body: "M10 4.6L2.9 16.9a2.3 2.3 0 0 0 2 3.4h14.2a2.3 2.3 0 0 0 2-3.4L14 4.6a2.3 2.3 0 0 0-4 0Z",
 		cut: "M12 9.5v3.8M12 16.6h.01",
 	},
-	"x-circle": { body: disc, cut: "M9.3 9.3l5.4 5.4M14.7 9.3l-5.4 5.4" },
+	"x-circle": { body: octagon, cut: "M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6" },
 	// Panel
 	backup: {
 		lines: "M4 4.75v4.5h4.5M4.5 9.25A8.25 8.25 0 1 1 3.75 12.5",

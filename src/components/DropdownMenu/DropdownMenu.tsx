@@ -18,7 +18,7 @@ import { Tooltip } from "../Tooltip";
 
 export const dropdownContentVariants = cva(
 	[
-		"fixed z-50 min-w-48 overflow-y-auto border border-border bg-popover text-foreground",
+		"fixed z-50 min-w-48 overflow-y-auto border border-border bg-popover text-foreground animate-pop-in motion-reduce:animate-none",
 	],
 	{
 		variants: {

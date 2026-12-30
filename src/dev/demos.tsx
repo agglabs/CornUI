@@ -32,6 +32,12 @@ import {
 	EmptyStateDemo,
 	FileUploadDemo,
 	StatDemo,
+	AnimatedNumberDemo,
+	ResultIconDemo,
+	SketchFrameDemo,
+	RevealDemo,
+	StateDotDemo,
+	TrendDemo,
 } from "./dashboardDemos";
 import {
 	StatusLabelDemo,
@@ -3995,17 +4001,59 @@ export const components: ComponentEntry[] = [
 		render: () => <TimelineDemo />,
 	},
 	{
+		id: "animated-number",
+		name: "AnimatedNumber",
+		description:
+			"Number that counts up to its new value. Screen readers get the final value at once.",
+		render: () => <AnimatedNumberDemo />,
+	},
+	{
+		id: "trend",
+		name: "Trend",
+		description:
+			"Change in percent with an arrow. Green is for the better, red for the worse.",
+		render: () => <TrendDemo />,
+	},
+	{
+		id: "state-dot",
+		name: "StateDot",
+		description:
+			"Colored dot with the name of a state. It can pulse while something is happening.",
+		render: () => <StateDotDemo />,
+	},
+	{
+		id: "reveal",
+		name: "Reveal",
+		description:
+			"Container whose children slide in one after another. Nothing moves with reduced motion.",
+		render: () => <RevealDemo />,
+	},
+	{
+		id: "result-icon",
+		name: "ResultIcon",
+		description:
+			"Large icon for the end of a payment or a form. It draws itself. Color comes from the result.",
+		render: () => <ResultIconDemo />,
+	},
+	{
+		id: "sketch-frame",
+		name: "SketchFrame",
+		description:
+			"Technical drawing lines around centered content, such as a checkout or a sign-in form.",
+		render: () => <SketchFrameDemo />,
+	},
+	{
 		id: "stat",
 		name: "Stat",
 		description:
-			"Card with one number and how it changed. Red marks a change for the worse.",
+			"Card with one number and how it changed. Green is for the better, red for the worse. A plain number counts up.",
 		render: () => <StatDemo />,
 	},
 	{
 		id: "chart",
 		name: "Chart",
 		description:
-			"Line, area or bar chart. Point at it or use the arrow keys to read exact values.",
+			"Line, area, bar or pill chart. Point at it or use the arrow keys to read exact values.",
 		render: () => <ChartDemo />,
 	},
 	{

@@ -4,7 +4,7 @@
  * Consumers can override them in their own CSS.
  *
  * Styl: prawie czarne tło, skala szarości, cienkie półprzezroczyste linie.
- * Jedyny kolor to czerwień dla błędów i akcji destrukcyjnych.
+ * Kolor mają tylko stany: zielony dobrze, bursztynowy uwaga, czerwony źle i akcje destrukcyjne.
  */
 @theme {
 	--font-sans: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -28,6 +28,9 @@
 	--color-destructive-foreground: #fafafa;
 	/* Jaśniejsza czerwień na tekst: czytelna na ciemnym tle. */
 	--color-destructive-text: oklch(0.74 0.15 22);
+	/* Dobry stan i ostrzeżenie: na tekst, ikonę albo kropkę, nie na tło. */
+	--color-success-text: #4ade80;
+	--color-warning-text: #fbbf24;
 
 	/* Serie na wykresach, od najważniejszej. Każda ma kontrast co najmniej 3:1 z `surface`. */
 	--color-chart-1: #fafafa;
@@ -60,6 +63,20 @@
 
 	--animate-toast-in: cornui-toast-in 300ms cubic-bezier(0.16, 1, 0.3, 1);
 
+	/* Menu i listy, które otwierają się przy swoim przycisku. */
+	--animate-pop-in: cornui-pop-in 160ms cubic-bezier(0.16, 1, 0.3, 1);
+	/* Wejście treści, rysowanie wykresu od lewej, pasek od zera, kreska od dołu, ikona wyniku. */
+	--animate-rise: cornui-rise 450ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+	--animate-draw: cornui-draw 900ms cubic-bezier(0.4, 0, 0.2, 1) backwards;
+	--animate-grow: cornui-grow 800ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+	--animate-bar-in: cornui-bar-in 400ms cubic-bezier(0.2, 0.8, 0.2, 1)
+		backwards;
+	--animate-mark-in: cornui-mark-in 450ms cubic-bezier(0.3, 1.6, 0.5, 1)
+		backwards;
+
+	/* Linia, która rysuje się od początku do końca. Potrzebuje `pathLength={1}`. */
+	--animate-stroke: cornui-stroke 600ms cubic-bezier(0.5, 0, 0.2, 1) backwards;
+
 	/* LoadingScreen */
 	--animate-loader-ring: cornui-loader-ring 3.6s
 		cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
@@ -69,6 +86,57 @@
 
 	--animate-loader-shine: cornui-loader-shine 2.2s ease-in-out infinite;
 
+	@keyframes cornui-pop-in {
+		from {
+			opacity: 0;
+			transform: scale(0.97);
+		}
+	}
+	@keyframes cornui-rise {
+		from {
+			opacity: 0;
+			transform: translateY(8px);
+		}
+	}
+	@keyframes cornui-draw {
+		from {
+			clip-path: inset(-20px 100% -20px -20px);
+		}
+		to {
+			clip-path: inset(-20px);
+		}
+	}
+	@keyframes cornui-grow {
+		from {
+			width: 0;
+		}
+	}
+	@keyframes cornui-bar-in {
+		from {
+			opacity: 0;
+			transform: scaleY(0.3);
+		}
+	}
+	@keyframes cornui-stroke {
+		from {
+			opacity: 0;
+			stroke-dasharray: 1;
+			stroke-dashoffset: 1;
+		}
+		10% {
+			opacity: 1;
+		}
+		to {
+			stroke-dasharray: 1;
+			stroke-dashoffset: 0;
+		}
+	}
+	@keyframes cornui-mark-in {
+		from {
+			opacity: 0;
+			transform: scale(0.4);
+		}
+	}
 	@keyframes cornui-loader-shine {
 		from {
 			mask-position: 100% 0;
@@ -168,6 +236,8 @@
 		--color-destructive: oklch(0.55 0.2 26);
 		--color-destructive-foreground: #fafafa;
 		--color-destructive-text: oklch(0.5 0.19 26);
+		--color-success-text: #15803d;
+		--color-warning-text: #a14a07;
 		--color-chart-1: #1c1917;
 		--color-chart-2: #78716c;
 		--color-chart-3: #948e88;
@@ -193,6 +263,8 @@
 		--color-destructive: oklch(0.55 0.2 26);
 		--color-destructive-foreground: #fafafa;
 		--color-destructive-text: oklch(0.74 0.15 22);
+		--color-success-text: #4ade80;
+		--color-warning-text: #fbbf24;
 		--color-chart-1: #fafafa;
 		--color-chart-2: #9a9a9a;
 		--color-chart-3: #6e6e6e;
@@ -201,6 +273,10 @@
 		--color-field: rgb(255 255 255 / 0.04);
 		--color-overlay: rgb(0 0 0 / 0.7);
 		--color-shadow: rgb(0 0 0 / 0.9);
+	}
+	/* Treść pod szkieletem musi od razu stać na swoim miejscu, bo z niej liczą się kształty. */
+	[data-skeleton] * {
+		animation: none !important;
 	}
 	body {
 		background-color: var(--color-background);

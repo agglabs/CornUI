@@ -77,7 +77,12 @@ export const Badge = forwardRef<HTMLElement, BadgeProps>(
 			(href || onClick) && interactiveClass,
 			className,
 		);
-		const iconNode = icon ? <StatusIcon name={icon} /> : null;
+		const iconNode = icon ? (
+			<StatusIcon
+				name={icon}
+				tinted={variant === "secondary" || variant === "ghost"}
+			/>
+		) : null;
 		const content = (
 			<>
 				{iconPosition === "left" && iconNode}

@@ -1,3 +1,4 @@
+import { cn } from "../../lib/cn";
 import { Icon } from "../Icon";
 
 export type StatusIconName =
@@ -10,8 +11,22 @@ const names = {
 	error: "x-circle",
 } as const;
 
+const tints = {
+	info: undefined,
+	success: "text-success-text",
+	warning: "text-warning-text",
+	error: "text-destructive-text",
+};
+
 /** Ikona stanu. `loading` to spinner, który szanuje motion-reduce. */
-export function StatusIcon({ name }: { name: StatusIconName }) {
+export function StatusIcon({
+	name,
+	tinted = false,
+}: {
+	name: StatusIconName;
+	/** Kolor stanu zamiast koloru tekstu. Nie na jasnym ani czerwonym tle. */
+	tinted?: boolean;
+}) {
 	if (name === "loading") {
 		return (
 			<svg
@@ -37,5 +52,14 @@ export function StatusIcon({ name }: { name: StatusIconName }) {
 			</svg>
 		);
 	}
-	return <Icon name={names[name]} strokeWidth={2} />;
+	return (
+		<Icon
+			name={names[name]}
+			strokeWidth={2}
+			className={cn(
+				"animate-mark-in motion-reduce:animate-none",
+				tinted && tints[name],
+			)}
+		/>
+	);
 }

@@ -1,11 +1,17 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "../components/Button";
 import { Icon } from "../components/Icon";
+import { AnimatedNumber } from "../components/AnimatedNumber";
 import { Chart } from "../components/Chart";
 import { EmptyState } from "../components/EmptyState";
 import { FileUpload } from "../components/FileUpload";
+import { Reveal } from "../components/Reveal";
+import { ResultIcon } from "../components/ResultIcon";
+import { SketchFrame } from "../components/SketchFrame";
 import { Stat } from "../components/Stat";
+import { StateDot } from "../components/StateDot";
 import { Table } from "../components/Table";
+import { Trend } from "../components/Trend";
 
 const icons = {
 	money: <Icon name="dollar" />,
@@ -54,6 +60,11 @@ const channels = [
 	{ day: "Sat", online: 164, store: 98, partners: 14 },
 	{ day: "Sun", online: 121, store: 43, partners: 9 },
 ];
+
+const spending = Array.from({ length: 30 }, (_, index) => ({
+	day: `${index + 1} Dec`,
+	spent: Math.round(50 + 35 * Math.sin(index / 2.4) + (index % 4) * 6),
+}));
 
 const profit = months.slice(0, 8).map((month, index) => ({
 	month,
@@ -114,7 +125,8 @@ export function StatDemo() {
 		<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 			<Stat
 				label="Revenue"
-				value="$48,250"
+				value={48250}
+				format={dollars}
 				change={7}
 				changeLabel="vs last month"
 				icon={icons.money}
@@ -122,7 +134,7 @@ export function StatDemo() {
 			/>
 			<Stat
 				label="Orders"
-				value="1,204"
+				value={1204}
 				change={-2.1}
 				changeLabel="vs last month"
 				icon={icons.cart}
@@ -130,7 +142,7 @@ export function StatDemo() {
 			/>
 			<Stat
 				label="Refunds, lower is better"
-				value="18"
+				value={18}
 				change={3}
 				changeLabel="vs last month"
 				lowerIsBetter
@@ -149,6 +161,104 @@ export function StatDemo() {
 				changeLabel="vs last month"
 			/>
 			<Stat label="Loading" value="" loading />
+		</div>
+	);
+}
+
+export function AnimatedNumberDemo() {
+	const [value, setValue] = useState(48250);
+	return (
+		<div className="flex flex-wrap items-center gap-6">
+			<AnimatedNumber
+				value={value}
+				format={dollars}
+				className="min-w-40 text-4xl font-medium tracking-tight"
+			/>
+			<Button
+				variant="outline"
+				onClick={() =>
+					setValue(Math.round(20000 + Math.random() * 60000))
+				}
+			>
+				Change
+			</Button>
+		</div>
+	);
+}
+
+export function ResultIconDemo() {
+	const [round, setRound] = useState(0);
+	return (
+		<div className="grid gap-8">
+			<div key={round} className="flex gap-10">
+				<ResultIcon name="success" />
+				<ResultIcon name="error" />
+			</div>
+			<Button
+				variant="outline"
+				className="justify-self-start"
+				onClick={() => setRound(round + 1)}
+			>
+				Play again
+			</Button>
+		</div>
+	);
+}
+
+export function SketchFrameDemo() {
+	return (
+		<SketchFrame className="min-h-96 rounded-panel border border-border p-12">
+			<div className="grid w-64 justify-items-center gap-4 py-6 text-center">
+				<ResultIcon name="success" />
+				<div className="text-lg font-medium">Payment successful</div>
+			</div>
+		</SketchFrame>
+	);
+}
+
+export function TrendDemo() {
+	return (
+		<div className="flex flex-wrap items-center gap-8 text-sm">
+			<Trend value={12} />
+			<Trend value={-4} />
+			<Trend value={0} />
+			<span className="flex items-center gap-2 text-muted-foreground">
+				Costs
+				<Trend value={-8} lowerIsBetter />
+			</span>
+		</div>
+	);
+}
+
+export function StateDotDemo() {
+	return (
+		<div className="flex flex-wrap items-center gap-8 text-sm">
+			<StateDot tone="success">Up</StateDot>
+			<StateDot tone="warning" live>
+				Starting
+			</StateDot>
+			<StateDot tone="error">Down</StateDot>
+			<StateDot tone="neutral">Stopped</StateDot>
+		</div>
+	);
+}
+
+export function RevealDemo() {
+	const [round, setRound] = useState(0);
+	return (
+		<div className="grid gap-6">
+			<Reveal key={round} className="grid gap-4 sm:grid-cols-3">
+				<Stat label="Revenue" value={48250} format={dollars} />
+				<Stat label="Orders" value={1204} />
+				<Stat label="Refunds" value={18} />
+			</Reveal>
+			<Button
+				variant="outline"
+				className="justify-self-start"
+				onClick={() => setRound(round + 1)}
+			>
+				Play again
+			</Button>
 		</div>
 	);
 }
@@ -191,6 +301,19 @@ export function ChartDemo() {
 					height={220}
 				/>
 			</Panel>
+			<div className="min-w-0 lg:col-span-2">
+				<Panel title="Spending" description="Pills, one for each day">
+					<Chart
+						type="pills"
+						aria-label="Spending by day"
+						data={spending}
+						x="day"
+						series={[{ key: "spent", label: "Spent" }]}
+						formatValue={dollars}
+						height={84}
+					/>
+				</Panel>
+			</div>
 			<Panel title="Profit" description="Bars with values below zero">
 				<Chart
 					type="bar"

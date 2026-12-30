@@ -53,7 +53,7 @@ export function Field({
 					className={cn(
 						"text-xs",
 						error
-							? "text-destructive-text"
+							? "animate-rise text-destructive-text motion-reduce:animate-none"
 							: "text-muted-foreground",
 					)}
 				>

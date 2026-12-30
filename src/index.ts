@@ -30,6 +30,19 @@ export {
 	type HintText,
 } from "./components/Hint";
 export {
+	AnimatedNumber,
+	type AnimatedNumberProps,
+} from "./components/AnimatedNumber";
+export { Trend, type TrendProps } from "./components/Trend";
+export {
+	StateDot,
+	type StateDotProps,
+	type StateTone,
+} from "./components/StateDot";
+export { ResultIcon, type ResultIconProps } from "./components/ResultIcon";
+export { SketchFrame, type SketchFrameProps } from "./components/SketchFrame";
+export { Reveal, type RevealProps } from "./components/Reveal";
+export {
 	Skeleton,
 	skeletonVariants,
 	type SkeletonProps,

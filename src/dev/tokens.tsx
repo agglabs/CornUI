@@ -9,6 +9,8 @@ const tokenColors = [
 	{ name: "accent", className: "bg-accent" },
 	{ name: "destructive", className: "bg-destructive" },
 	{ name: "destructive-text", className: "bg-destructive-text" },
+	{ name: "success-text", className: "bg-success-text" },
+	{ name: "warning-text", className: "bg-warning-text" },
 	{ name: "border", className: "bg-border" },
 	{ name: "border-control", className: "bg-border-control" },
 ];

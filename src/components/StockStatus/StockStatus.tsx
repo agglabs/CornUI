@@ -19,6 +19,11 @@ const labels: Record<StockState, string> = {
 	"sold-out": "Sold out",
 };
 
+const tints: Partial<Record<StockState, string>> = {
+	"in-stock": "text-success-text",
+	low: "text-warning-text",
+};
+
 /** Pełna, w połowie pełna, pusta i przekreślona: stan widać też bez koloru. */
 const marks: Record<StockState, ReactNode> = {
 	"in-stock": <circle cx="6" cy="6" r="5" fill="currentColor" />,
@@ -66,7 +71,7 @@ export function StockStatus({
 				viewBox="0 0 12 12"
 				fill="none"
 				aria-hidden="true"
-				className="size-2.5 shrink-0"
+				className={cn("size-2.5 shrink-0", tints[state])}
 			>
 				{marks[state]}
 			</svg>

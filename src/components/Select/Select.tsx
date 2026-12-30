@@ -51,7 +51,7 @@ export const selectTriggerVariants = cva(
 );
 
 export const selectListVariants = cva(
-	"fixed z-50 overflow-y-auto border border-border bg-popover text-foreground",
+	"fixed z-50 overflow-y-auto border border-border bg-popover text-foreground animate-pop-in motion-reduce:animate-none",
 	{
 		variants: {
 			size: {

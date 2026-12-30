@@ -85,9 +85,10 @@ function Bars({ count, percent }: { count: number; percent: number }) {
 				<span
 					key={index}
 					className={cn(
-						"min-w-0 flex-1 rounded-full transition-colors duration-300",
+						"min-w-0 flex-1 animate-bar-in rounded-full transition-colors duration-300 motion-reduce:animate-none",
 						index < filled ? "bg-primary" : "bg-foreground/10",
 					)}
+					style={{ animationDelay: `${index * 5}ms` }}
 				/>
 			))}
 		</div>
@@ -138,8 +139,9 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(
 				<div
 					className={cn(
 						progressIndicatorVariants({ variant }),
-						indeterminate &&
-							"w-1/3 animate-pulse motion-reduce:animate-none",
+						indeterminate
+							? "w-1/3 animate-pulse motion-reduce:animate-none"
+							: "animate-grow motion-reduce:animate-none",
 					)}
 					style={indeterminate ? undefined : { width: `${percent}%` }}
 				/>

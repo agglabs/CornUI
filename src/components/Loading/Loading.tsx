@@ -78,7 +78,12 @@ function Placeholder({ children, className }: Omit<LoadingProps, "loading">) {
 			<span className="sr-only">Loading…</span>
 			{/* Kształty liczą się od treści, więc odstęp kontenera ich nie przesuwa. */}
 			<div className="relative">
-				<div ref={content} aria-hidden="true" className="opacity-0">
+				<div
+					ref={content}
+					data-skeleton
+					aria-hidden="true"
+					className="opacity-0"
+				>
 					<LoadingContext.Provider value={true}>
 						{children}
 					</LoadingContext.Provider>

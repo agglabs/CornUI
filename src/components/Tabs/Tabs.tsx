@@ -320,7 +320,7 @@ export function Tabs({
 							aria-labelledby={tabId(index)}
 							tabIndex={0}
 							hidden={item.value !== current}
-							className="min-w-0 rounded-lg text-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+							className="min-w-0 animate-overlay-in rounded-lg text-sm motion-reduce:animate-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
 						>
 							{item.content}
 						</div>

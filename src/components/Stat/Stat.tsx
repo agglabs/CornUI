@@ -1,21 +1,24 @@
 import { type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { Hint, type HintText } from "../Hint";
-import { Icon } from "../Icon";
+import { AnimatedNumber } from "../AnimatedNumber";
 import { Skeleton } from "../Skeleton";
+import { Trend } from "../Trend";
 
 export interface StatProps {
 	/** Co mierzy liczba, np. „Revenue”. */
 	label: string;
 	/** Wyjaśnienie liczby. Pokazuje się po najechaniu na pytajnik obok nazwy. */
 	hint?: HintText;
-	/** Gotowy zapis wartości, np. „$48,250”. */
+	/** Liczba dolicza się na oczach, a gotowy zapis, np. „$48,250”, stoi w miejscu. */
 	value: ReactNode;
+	/** Zapis wartości, która jest liczbą, np. z walutą. */
+	format?: (value: number) => string;
 	/** Zmiana w procentach. Znak decyduje o strzałce. */
 	change?: number;
 	/** Z czym porównujemy, np. „vs last month”. */
 	changeLabel?: string;
-	/** Dla liczb, które mają spadać, np. zwroty. Wtedy czerwony jest wzrost. */
+	/** Dla liczb, które mają spadać, np. zwroty. Wtedy zielony jest spadek, a czerwony wzrost. */
 	lowerIsBetter?: boolean;
 	icon?: ReactNode;
 	/** Ostatnie wartości na małą linię w tle karty. */
@@ -37,7 +40,7 @@ function Sparkline({ values }: { values: number[] }) {
 			viewBox="0 0 100 32"
 			preserveAspectRatio="none"
 			aria-hidden="true"
-			className="h-8 w-full overflow-visible text-chart-1"
+			className="h-8 w-full animate-draw overflow-visible text-chart-1 motion-reduce:animate-none"
 		>
 			<polygon
 				points={`0,32 ${points.join(" ")} 100,32`}
@@ -62,6 +65,7 @@ export function Stat({
 	label,
 	hint,
 	value,
+	format,
 	change,
 	changeLabel,
 	lowerIsBetter = false,
@@ -70,8 +74,6 @@ export function Stat({
 	loading = false,
 	className,
 }: StatProps) {
-	const worse =
-		change !== undefined && (lowerIsBetter ? change > 0 : change < 0);
 	return (
 		<div
 			aria-busy={loading || undefined}
@@ -97,32 +99,19 @@ export function Stat({
 			) : (
 				<>
 					<div className="mt-2 truncate text-2xl font-medium tracking-tight">
-						{value}
+						{typeof value === "number" ? (
+							<AnimatedNumber value={value} format={format} />
+						) : (
+							value
+						)}
 					</div>
 					{(change !== undefined || changeLabel) && (
 						<div className="mt-1.5 flex flex-wrap items-center gap-x-1.5 text-xs text-muted-foreground">
 							{change !== undefined && (
-								<span
-									className={cn(
-										"inline-flex items-center gap-1 font-medium tabular-nums",
-										worse
-											? "text-destructive-text"
-											: "text-foreground",
-									)}
-								>
-									{change !== 0 && (
-										<Icon
-											name="arrow-up-right"
-											strokeWidth={2.5}
-											className={cn(
-												"size-3",
-												change < 0 && "rotate-90",
-											)}
-										/>
-									)}
-									{change > 0 && "+"}
-									{change}%
-								</span>
+								<Trend
+									value={change}
+									lowerIsBetter={lowerIsBetter}
+								/>
 							)}
 							{changeLabel}
 						</div>

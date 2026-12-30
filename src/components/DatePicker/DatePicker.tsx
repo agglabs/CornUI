@@ -177,7 +177,7 @@ function PickerShell({
 								: "Choose a date")
 						}
 						popover="manual"
-						className="fixed z-50 overflow-y-auto rounded-panel border border-border bg-popover p-4 text-foreground"
+						className="fixed z-50 overflow-y-auto rounded-panel border border-border bg-popover p-4 text-foreground animate-pop-in motion-reduce:animate-none"
 					>
 						{children}
 						<div className="mt-3 flex min-h-8 items-center justify-between gap-2 border-t border-border pt-3">

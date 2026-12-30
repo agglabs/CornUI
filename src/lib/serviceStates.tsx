@@ -14,7 +14,7 @@ export const serviceStates: Record<
 		label: "Operational",
 		summary: "All systems operational",
 		bar: "bg-foreground",
-		icon: <StatusIcon name="success" />,
+		icon: <StatusIcon name="success" tinted />,
 	},
 	maintenance: {
 		label: "Maintenance",

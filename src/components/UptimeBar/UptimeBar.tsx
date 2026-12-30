@@ -196,7 +196,7 @@ function UptimeBarView({
 								<span
 									key={date}
 									className={cn(
-										"min-w-0 flex-1 rounded-full transition-opacity duration-150",
+										"min-w-0 flex-1 animate-bar-in rounded-full transition-opacity duration-150 motion-reduce:animate-none",
 										state
 											? serviceStates[state].bar
 											: "bg-foreground/10",
@@ -204,6 +204,7 @@ function UptimeBarView({
 											active !== index &&
 											"opacity-40",
 									)}
+									style={{ animationDelay: `${index * 5}ms` }}
 								/>
 							))}
 						</div>

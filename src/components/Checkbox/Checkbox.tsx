@@ -87,7 +87,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 					<Icon
 						name="check"
 						strokeWidth={3.5}
-						className="pointer-events-none absolute inset-0 m-auto size-3/4 text-primary-foreground opacity-0 peer-checked:opacity-100 peer-indeterminate:opacity-0"
+						className="pointer-events-none absolute inset-0 m-auto size-3/4 scale-50 text-primary-foreground opacity-0 transition-[scale,opacity] duration-150 peer-checked:scale-100 peer-checked:opacity-100 motion-reduce:transition-none peer-indeterminate:opacity-0"
 					/>
 					<span
 						aria-hidden="true"

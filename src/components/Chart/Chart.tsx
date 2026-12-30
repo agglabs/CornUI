@@ -14,6 +14,8 @@ import { ChartSkeleton } from "./ChartSkeleton";
 
 export type ChartRow = Record<string, string | number | null>;
 
+export type ChartType = "line" | "area" | "bar" | "pills";
+
 export interface ChartSeries {
 	/** Klucz liczby w wierszu danych. */
 	key: string;
@@ -21,7 +23,11 @@ export interface ChartSeries {
 }
 
 export interface ChartProps {
-	type?: "line" | "area" | "bar";
+	/**
+	 * `pills` to rząd pasków jak w `UptimeBar`, bez osi: im pełniejszy, tym większa wartość.
+	 * Ma jedną serię i wartości od zera.
+	 */
+	type?: ChartType;
 	/** Wiersze w kolejności na osi poziomej. `null` zostawia przerwę. */
 	data: ChartRow[];
 	/** Klucz etykiety na osi poziomej, np. `month`. */
@@ -48,8 +54,9 @@ const seriesColor = ["text-chart-1", "text-chart-2", "text-chart-3"];
 /** Linie różnią się też kreskowaniem, nie samym odcieniem. */
 const seriesDash = [undefined, "7 5", "1.5 5"];
 
-const plotTop = 10;
 const axisHeight = 28;
+/** Odstęp między paskami w `pills`. */
+const pillGap = 3;
 /** Szacunkowa szerokość znaku przy 12 px. */
 const charWidth = 7;
 
@@ -76,8 +83,54 @@ function barPath(x: number, width: number, base: number, end: number) {
 	return `M${x},${base}V${inner}Q${x},${end} ${x + radius},${end}H${x + width - radius}Q${x + width},${end} ${x + width},${inner}V${base}Z`;
 }
 
+/** Pasek z okrągłymi końcami. */
+function pillPath(x: number, width: number, bottom: number, height: number) {
+	const r = Math.min(width, height) / 2;
+	return `M${x},${bottom - r}V${bottom - height + r}a${r},${r} 0 0 1 ${r},${-r}h${width - r * 2}a${r},${r} 0 0 1 ${r},${r}V${bottom - r}a${r},${r} 0 0 1 ${-r},${r}h${r * 2 - width}a${r},${r} 0 0 1 ${-r},${-r}Z`;
+}
+
+/** Szary pasek z wypełnieniem od dołu. */
+function Pill({
+	x,
+	width,
+	height,
+	part,
+	faded,
+}: {
+	x: number;
+	width: number;
+	height: number;
+	/** Od 0 do 1. */
+	part: number;
+	faded: boolean;
+}) {
+	return (
+		<g
+			className="transition-opacity duration-150"
+			opacity={faded ? 0.4 : 1}
+		>
+			<path
+				d={pillPath(x, width, height, height)}
+				className="fill-foreground/10"
+			/>
+			{part > 0 && (
+				<path
+					// Najmniejsza wartość to kropka, żeby było ją widać.
+					d={pillPath(
+						x,
+						width,
+						height,
+						Math.max(width, height * part),
+					)}
+					fill="currentColor"
+				/>
+			)}
+		</g>
+	);
+}
+
 /**
- * Wykres liniowy, warstwowy albo słupkowy. Wskazanie myszą, palcem albo strzałkami pokazuje
+ * Wykres liniowy, warstwowy, słupkowy albo rząd pasków. Wskazanie myszą, palcem albo strzałkami pokazuje
  * wartości wszystkich serii. Czytnik ekranu dostaje te same dane jako tabelę.
  */
 export function Chart({
@@ -125,9 +178,17 @@ export function Chart({
 			series.flatMap(({ key }) => valueOf(row, key) ?? []),
 		),
 	);
+	/** Największa wartość wypełnia w `pills` cały pasek. */
+	const most = Math.max(
+		0,
+		...data.map((row) => valueOf(row, series[0].key) ?? 0),
+	);
 	const tickLabels = ticks.map(formatAxis);
-	const left =
-		Math.max(...tickLabels.map((label) => label.length)) * charWidth + 12;
+	const isPills = type === "pills";
+	const plotTop = isPills ? 0 : 10;
+	const left = isPills
+		? 0
+		: Math.max(...tickLabels.map((label) => label.length)) * charWidth + 12;
 	const plotWidth = Math.max(0, width - left);
 	const bottom = height - axisHeight;
 	const low = ticks[0];
@@ -135,13 +196,14 @@ export function Chart({
 	const y = (value: number) =>
 		bottom - ((value - low) / (high - low)) * (bottom - plotTop);
 
-	const isBar = type === "bar";
-	const band = plotWidth / Math.max(1, data.length);
+	const isBar = type === "bar" || isPills;
+	const band =
+		(plotWidth + (isPills ? pillGap : 0)) / Math.max(1, data.length);
 	/** Margines na kropki na skrajach linii. */
 	const edge = 6;
 	const pointX = (index: number) =>
 		isBar || data.length < 2
-			? left + band * (index + 0.5)
+			? left + band * (index + 0.5) - (isPills ? pillGap / 2 : 0)
 			: left +
 				edge +
 				(index / (data.length - 1)) * (plotWidth - edge * 2);
@@ -156,13 +218,15 @@ export function Chart({
 	);
 
 	const barGap = 2;
-	const barWidth = Math.max(
-		1,
-		Math.min(
-			24,
-			(band * 0.7 - barGap * (series.length - 1)) / series.length,
-		),
-	);
+	const barWidth = isPills
+		? Math.max(1, band - pillGap)
+		: Math.max(
+				1,
+				Math.min(
+					24,
+					(band * 0.7 - barGap * (series.length - 1)) / series.length,
+				),
+			);
 	const groupWidth = barWidth * series.length + barGap * (series.length - 1);
 
 	const active =
@@ -299,39 +363,48 @@ export function Chart({
 							aria-hidden="true"
 							className="absolute inset-0 overflow-visible"
 						>
-							{ticks.map((tick, index) => (
-								<g key={tick}>
-									<line
-										x1={left}
-										x2={width}
-										y1={y(tick)}
-										y2={y(tick)}
-										className={
-											tick === 0
-												? "stroke-border-control"
-												: "stroke-border"
-										}
-									/>
-									<text
-										x={left - 12}
-										y={y(tick)}
-										dy="0.32em"
-										textAnchor="end"
-										className="fill-muted-foreground text-xs tabular-nums"
-									>
-										{tickLabels[index]}
-									</text>
-								</g>
-							))}
+							{!isPills &&
+								ticks.map((tick, index) => (
+									<g key={tick}>
+										<line
+											x1={left}
+											x2={width}
+											y1={y(tick)}
+											y2={y(tick)}
+											className={
+												tick === 0
+													? "stroke-border-control"
+													: "stroke-border"
+											}
+										/>
+										<text
+											x={left - 12}
+											y={y(tick)}
+											dy="0.32em"
+											textAnchor="end"
+											className="fill-muted-foreground text-xs tabular-nums"
+										>
+											{tickLabels[index]}
+										</text>
+									</g>
+								))}
 							{labels.map(
 								(label, index) =>
-									index % every === 0 && (
+									(isPills
+										? index === 0 ||
+											index === data.length - 1
+										: index % every === 0) && (
 										<text
 											key={index}
-											x={pointX(index)}
+											x={
+												isPills
+													? index && width
+													: pointX(index)
+											}
 											y={height - 6}
 											textAnchor={
-												isBar || data.length < 2
+												(isBar && !isPills) ||
+												data.length < 2
 													? "middle"
 													: index === 0
 														? "start"
@@ -361,125 +434,177 @@ export function Chart({
 								/>
 							)}
 							{/* Od ostatniej, żeby najważniejsza seria była na wierzchu. */}
-							{series
-								.map((item, index) => ({ item, index }))
-								.reverse()
-								.map(({ item, index }) => (
-									<g
-										key={item.key}
-										className={seriesColor[index]}
-									>
-										{isBar
-											? data.map((row, rowIndex) => {
-													const value = valueOf(
-														row,
-														item.key,
-													);
-													if (!value) return null;
-													return (
-														<path
-															key={rowIndex}
-															d={barPath(
-																pointX(
-																	rowIndex,
-																) -
-																	groupWidth /
-																		2 +
-																	index *
-																		(barWidth +
-																			barGap),
-																barWidth,
-																y(0),
-																y(value),
-															)}
-															fill="currentColor"
-															className="transition-opacity duration-150"
-															opacity={
-																active ===
-																	undefined ||
-																active ===
-																	rowIndex
-																	? 1
-																	: 0.4
-															}
-														/>
-													);
-												})
-											: segments(item.key).map(
-													(points, part) => (
-														<g key={part}>
-															{type ===
-																"area" && (
-																<path
-																	d={`${toLine(points)}V${y(0)}H${points[0][0]}Z`}
-																	fill="currentColor"
-																	opacity={
-																		0.1
+							<g className="animate-draw motion-reduce:animate-none">
+								{series
+									.map((item, index) => ({ item, index }))
+									.reverse()
+									.map(({ item, index }) => (
+										<g
+											key={item.key}
+											className={seriesColor[index]}
+										>
+											{isBar
+												? data.map((row, rowIndex) => {
+														const value = valueOf(
+															row,
+															item.key,
+														);
+														if (isPills)
+															return (
+																<Pill
+																	key={
+																		rowIndex
+																	}
+																	x={
+																		pointX(
+																			rowIndex,
+																		) -
+																		barWidth /
+																			2
+																	}
+																	width={
+																		barWidth
+																	}
+																	height={
+																		bottom
+																	}
+																	part={
+																		(value ??
+																			0) /
+																		(most ||
+																			1)
+																	}
+																	faded={
+																		active !==
+																			undefined &&
+																		active !==
+																			rowIndex
 																	}
 																/>
-															)}
+															);
+														if (!value) return null;
+														return (
 															<path
-																d={toLine(
-																	points,
+																key={rowIndex}
+																d={barPath(
+																	pointX(
+																		rowIndex,
+																	) -
+																		groupWidth /
+																			2 +
+																		index *
+																			(barWidth +
+																				barGap),
+																	barWidth,
+																	y(0),
+																	y(value),
 																)}
-																fill="none"
-																stroke="currentColor"
-																strokeWidth={2}
-																strokeLinecap="round"
-																strokeLinejoin="round"
-																strokeDasharray={
-																	seriesDash[
-																		index
-																	]
+																fill="currentColor"
+																className="transition-opacity duration-150"
+																opacity={
+																	active ===
+																		undefined ||
+																	active ===
+																		rowIndex
+																		? 1
+																		: 0.4
 																}
 															/>
-															{points.length ===
-																1 && (
-																<circle
-																	cx={
-																		points[0][0]
+														);
+													})
+												: segments(item.key).map(
+														(points, part) => (
+															<g key={part}>
+																{type ===
+																	"area" && (
+																	<path
+																		d={`${toLine(points)}V${y(0)}H${points[0][0]}Z`}
+																		fill="currentColor"
+																		opacity={
+																			0.1
+																		}
+																	/>
+																)}
+																<path
+																	d={toLine(
+																		points,
+																	)}
+																	fill="none"
+																	stroke="currentColor"
+																	strokeWidth={
+																		2
 																	}
-																	cy={
-																		points[0][1]
+																	strokeLinecap="round"
+																	strokeLinejoin="round"
+																	strokeDasharray={
+																		seriesDash[
+																			index
+																		]
 																	}
-																	r={3}
-																	fill="currentColor"
 																/>
-															)}
-														</g>
-													),
-												)}
-										{!isBar &&
-											active !== undefined &&
-											valueOf(data[active], item.key) !==
-												null && (
-												<circle
-													cx={pointX(active)}
-													cy={y(
-														valueOf(
-															data[active],
-															item.key,
-														)!,
+																{points.length ===
+																	1 && (
+																	<circle
+																		cx={
+																			points[0][0]
+																		}
+																		cy={
+																			points[0][1]
+																		}
+																		r={3}
+																		fill="currentColor"
+																	/>
+																)}
+															</g>
+														),
 													)}
-													r={5}
-													fill="currentColor"
-													strokeWidth={2}
-													className="stroke-surface"
-												/>
-											)}
-									</g>
-								))}
+											{!isBar &&
+												active !== undefined &&
+												valueOf(
+													data[active],
+													item.key,
+												) !== null && (
+													<circle
+														cx={pointX(active)}
+														cy={y(
+															valueOf(
+																data[active],
+																item.key,
+															)!,
+														)}
+														r={5}
+														fill="currentColor"
+														strokeWidth={2}
+														className="stroke-surface"
+													/>
+												)}
+										</g>
+									))}
+							</g>
 						</svg>
 					)
 				)}
 				{active !== undefined && width > 0 && (
 					<div
 						aria-hidden="true"
-						className="pointer-events-none absolute top-0 z-10 w-max max-w-56 rounded-panel border border-border bg-popover px-4 py-3 text-xs shadow-[0_16px_40px_-12px_var(--color-shadow)]"
+						className={cn(
+							"pointer-events-none absolute z-10 w-max max-w-56 rounded-panel border border-border bg-popover px-4 py-3 text-xs shadow-[0_16px_40px_-12px_var(--color-shadow)]",
+							isPills ? "bottom-full mb-2" : "top-0",
+						)}
 						style={
+							// Nad paskami dymek równa się z brzegiem swojego dnia.
 							pointX(active) < left + plotWidth / 2
-								? { left: pointX(active) + 14 }
-								: { right: width - pointX(active) + 14 }
+								? {
+										left:
+											pointX(active) +
+											(isPills ? -barWidth / 2 : 14),
+									}
+								: {
+										right:
+											width -
+											pointX(active) +
+											(isPills ? -barWidth / 2 : 14),
+									}
 						}
 					>
 						<div className="mb-1.5 text-muted-foreground">

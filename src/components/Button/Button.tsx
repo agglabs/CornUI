@@ -13,7 +13,8 @@ import { Kbd } from "../Kbd";
 export const buttonVariants = cva(
 	[
 		"relative inline-flex items-center justify-center gap-2 rounded-control",
-		"font-medium whitespace-nowrap transition-colors cursor-pointer",
+		"font-medium whitespace-nowrap transition-[color,background-color,border-color,scale] duration-150 cursor-pointer",
+		"active:not-disabled:scale-[0.97] motion-reduce:active:not-disabled:scale-100",
 		"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
 		"disabled:cursor-not-allowed disabled:opacity-50 data-[loading]:disabled:cursor-progress",
 		"[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",

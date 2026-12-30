@@ -286,7 +286,13 @@ export function FileUpload({
 											)}
 										>
 											{status?.error ??
-												`${formatFileSize(file.size)}${status?.progress === 100 ? ", uploaded" : ""}`}
+												formatFileSize(file.size)}
+											{!status?.error &&
+												status?.progress === 100 && (
+													<span className="text-success-text">
+														, uploaded
+													</span>
+												)}
 										</div>
 									)}
 								</div>

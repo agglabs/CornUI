@@ -1,9 +1,28 @@
 import { Skeleton } from "../Skeleton";
+import { type ChartType } from "./Chart";
 
 const BARS = [45, 70, 55, 85, 60, 75, 40, 65, 90, 50, 72, 58];
 
 /** Linie, podpisy osi i sam kształt wykresu, bez żadnych wartości. */
-export function ChartSkeleton({ type }: { type: "line" | "area" | "bar" }) {
+export function ChartSkeleton({ type }: { type: ChartType }) {
+	if (type === "pills") {
+		return (
+			<div aria-hidden="true" className="flex h-full flex-col">
+				<div className="flex min-h-0 flex-1 gap-[3px]">
+					{Array.from({ length: 30 }, (_, index) => (
+						<Skeleton
+							key={index}
+							className="h-full min-w-0 flex-1 rounded-full"
+						/>
+					))}
+				</div>
+				<div className="flex h-7 shrink-0 items-end justify-between">
+					<Skeleton className="h-3 w-9" />
+					<Skeleton className="h-3 w-9" />
+				</div>
+			</div>
+		);
+	}
 	return (
 		<div aria-hidden="true" className="flex h-full gap-3 pt-2.5">
 			<div className="-my-1.5 mb-5.5 flex flex-col justify-between">

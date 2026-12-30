@@ -61,7 +61,12 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(
 				className={cn(alertVariants({ variant }), className)}
 				{...props}
 			>
-				{iconName && <StatusIcon name={iconName} />}
+				{iconName && (
+					<StatusIcon
+						name={iconName}
+						tinted={!variant || variant === "secondary"}
+					/>
+				)}
 				<div className="min-w-0 flex-1">
 					{children}
 					{loading && <span className="sr-only">Loading…</span>}

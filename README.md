@@ -73,17 +73,17 @@ In the Next.js app router, a file that passes functions such as `onClick` needs 
 
 **Everywhere**
 
-- **General:** Avatar, Badge, Button, Card, Icon, Kbd, Separator, Sketch, SsoButton
+- **General:** Avatar, Badge, Button, Card, Icon, Kbd, Separator, Sketch, SketchFrame, SsoButton
 - **Navigation:** Accordion, CommandMenu, Pagination, Stepper, Tabs
 - **Inputs:** CodeInput, FileUpload, Input, NumberInput, PasswordInput, TagInput, Textarea
 - **Choices:** Checkbox, ColorPicker, ColorSwatches, Combobox, DatePicker, DateRangePicker, RadioGroup, RangeSlider, Select, Slider, Switch
 - **Overlays:** ConfirmDialog, Dialog, DropdownMenu, Hint, Popover, Sheet, Tooltip
-- **Feedback:** Alert, EmptyState, LoadingScreen, OfflineNotice, Progress, Skeleton, Toaster
+- **Feedback:** Alert, EmptyState, LoadingScreen, OfflineNotice, Progress, ResultIcon, Skeleton, Toaster
 
 **Admin panels**
 
 - **Layout:** AppShell, Footer, Navbar, PageHeader, RailSidebar, Sidebar
-- **Data:** Chart, CodeBlock, ColorPalette, Stat, StatusLabel, StatusSummary, Table, Timeline, UptimeBar
+- **Data:** AnimatedNumber, Chart, CodeBlock, ColorPalette, Reveal, Stat, StateDot, StatusLabel, StatusSummary, Table, Timeline, Trend, UptimeBar
 
 **Websites**
 
