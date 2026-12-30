@@ -10,7 +10,7 @@ import { cva } from "class-variance-authority";
 import { cn } from "../../lib/cn";
 import { useAnchoredPopover } from "../../lib/useAnchoredPopover";
 import { Field, fieldMessageId, type FieldOwnProps } from "../Field";
-import { OptionContent, OptionSections } from "./OptionList";
+import { OptionBadge, OptionContent, OptionSections } from "./OptionList";
 import { Icon } from "../Icon";
 
 export interface SelectOption {
@@ -20,6 +20,8 @@ export interface SelectOption {
 	icon?: ReactNode;
 	/** Dodatkowy opis pod etykietą. */
 	description?: string;
+	/** Mała etykieta obok nazwy, np. „Recommended”. Widać ją też w przycisku. */
+	badge?: string;
 	/** Nagłówek grupy. Opcje z tą samą grupą powinny stać obok siebie. */
 	group?: string;
 	disabled?: boolean;
@@ -350,6 +352,9 @@ export function Select({
 					>
 						{message ?? (selected ? selected.label : placeholder)}
 					</span>
+					{!message && selected?.badge && (
+						<OptionBadge>{selected.badge}</OptionBadge>
+					)}
 				</span>
 				{loading ? <SpinnerIcon /> : <ChevronIcon open={open} />}
 			</button>

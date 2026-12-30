@@ -6,6 +6,13 @@ function CheckIcon() {
 	return <Icon strokeWidth={2} name="check" className="size-4 shrink-0" />;
 }
 
+/** Mała etykieta przy nazwie pozycji. */
+export const OptionBadge = ({ children }: { children: ReactNode }) => (
+	<span className="shrink-0 rounded-full bg-foreground/10 px-2 text-xs leading-5 text-foreground">
+		{children}
+	</span>
+);
+
 /** Wnętrze pozycji: ikona, etykieta, opis i ptaszek. Wspólne dla Select i Combobox. */
 export function OptionContent({
 	option,
@@ -23,7 +30,12 @@ export function OptionContent({
 					</span>
 				)}
 				<span className="flex min-w-0 flex-col">
-					<span>{option.label}</span>
+					<span className="flex items-center gap-2">
+						{option.label}
+						{option.badge && (
+							<OptionBadge>{option.badge}</OptionBadge>
+						)}
+					</span>
 					{option.description && (
 						<span className="text-xs text-muted-foreground">
 							{option.description}
