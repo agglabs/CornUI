@@ -217,6 +217,17 @@ export function Chart({
 		Math.ceil((data.length * labelWidth) / Math.max(1, plotWidth)),
 	);
 
+	/** Podpisy linii: zawsze pierwszy i ostatni, a między nimi tyle, ile się zmieści. */
+	const steps = Math.min(
+		data.length - 1,
+		Math.max(1, Math.floor(plotWidth / (labelWidth * 1.5))),
+	);
+	const shownLabels = new Set(
+		Array.from({ length: steps + 1 }, (_, step) =>
+			Math.round((step / Math.max(1, steps)) * (data.length - 1)),
+		),
+	);
+
 	const barGap = 2;
 	const barWidth = isPills
 		? Math.max(1, band - pillGap)
@@ -393,7 +404,9 @@ export function Chart({
 									(isPills
 										? index === 0 ||
 											index === data.length - 1
-										: index % every === 0) && (
+										: isBar
+											? index % every === 0
+											: shownLabels.has(index)) && (
 										<text
 											key={index}
 											x={
