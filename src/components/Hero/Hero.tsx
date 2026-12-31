@@ -1,4 +1,5 @@
 import { type ReactNode } from "react";
+import { solidClass } from "../Blueprint/solid";
 import { cn } from "../../lib/cn";
 
 export interface HeroProps {
@@ -128,6 +129,7 @@ export function Hero({
 		<section
 			className={cn(
 				"@container relative w-full overflow-hidden text-foreground",
+				background && solidClass,
 				className,
 			)}
 		>

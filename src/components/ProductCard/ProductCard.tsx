@@ -74,7 +74,7 @@ function ProductCardView({
 			>
 				{image}
 				{label && (
-					<span className="absolute left-3 top-3 rounded-full bg-background/85 px-2.5 py-1 text-xs font-medium backdrop-blur-sm">
+					<span className="absolute left-3 top-3 rounded-full bg-background px-2.5 py-1 text-xs font-medium">
 						{label}
 					</span>
 				)}

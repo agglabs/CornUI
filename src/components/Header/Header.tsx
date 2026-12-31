@@ -290,7 +290,15 @@ export function Header({
 		>
 			<div className="mx-auto flex max-w-page gap-6 px-4 pb-10 pt-4 @4xl:gap-12 @4xl:px-6">
 				{item.cards && (
-					<ul className="grid flex-1 grid-cols-2 gap-x-6 gap-y-10 @4xl:grid-cols-3 @4xl:gap-x-10">
+					<ul
+						className={cn(
+							"grid flex-1 grid-cols-2 gap-x-6 gap-y-10",
+							// Cztery karty mieszczą się w jednym rzędzie, więc żadna nie zostaje sama.
+							item.cards.length === 4
+								? "@4xl:grid-cols-4"
+								: "@4xl:grid-cols-3 @4xl:gap-x-10",
+						)}
+					>
 						{item.cards.map((card) => renderCard(card, false))}
 					</ul>
 				)}

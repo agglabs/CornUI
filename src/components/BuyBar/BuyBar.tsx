@@ -47,7 +47,7 @@ export function BuyBar({
 	return (
 		<div
 			className={cn(
-				"@container sticky bottom-0 z-20 w-full border-t border-border bg-background/90 text-foreground backdrop-blur-md",
+				"@container sticky bottom-0 z-20 w-full border-t border-border bg-background text-foreground",
 				"transition-[translate,opacity,visibility] duration-300 ease-out motion-reduce:transition-none",
 				// `invisible` zabiera też przycisk z klawiatury.
 				!visible && "invisible translate-y-full opacity-0",

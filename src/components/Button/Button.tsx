@@ -26,8 +26,9 @@ export const buttonVariants = cva(
 					"bg-primary text-primary-foreground hover:bg-primary/90",
 				secondary:
 					"bg-secondary text-secondary-foreground hover:bg-accent",
+				// Pełne tło, żeby nie było przez nie widać linii ani zdjęcia pod spodem.
 				outline:
-					"border border-border bg-transparent hover:border-border-control hover:bg-accent hover:text-accent-foreground focus-visible:border-primary",
+					"border border-border bg-surface hover:border-border-control hover:bg-accent hover:text-accent-foreground focus-visible:border-primary",
 				ghost: "bg-transparent hover:bg-accent hover:text-accent-foreground",
 				destructive:
 					"bg-destructive text-destructive-foreground hover:bg-destructive/90",

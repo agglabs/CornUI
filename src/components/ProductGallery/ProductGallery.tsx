@@ -33,7 +33,7 @@ export interface ProductGalleryProps {
 }
 
 const arrowClass =
-	"flex size-10 cursor-pointer items-center justify-center rounded-full bg-background/80 text-foreground backdrop-blur-sm transition-[opacity,background-color] hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-0 [&_svg]:size-5";
+	"flex size-10 cursor-pointer items-center justify-center rounded-full bg-background text-foreground transition-[opacity,background-color] hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-0 [&_svg]:size-5";
 
 /** Zdjęcie na cały ekran. Kliknięcie w zdjęcie przybliża to miejsce. */
 function Lightbox({
@@ -277,7 +277,7 @@ function ProductGalleryView({
 							</div>
 							<span
 								aria-hidden="true"
-								className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-background/80 px-2.5 py-1 text-xs tabular-nums backdrop-blur-sm"
+								className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-background px-2.5 py-1 text-xs tabular-nums"
 							>
 								{index + 1} / {images.length}
 							</span>
