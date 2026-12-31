@@ -26,7 +26,7 @@ const textSizes: Record<ChoiceSize, string> = {
 
 /**
  * Wewnętrzny układ kontrolki wyboru z tekstem obok (Checkbox, Radio, Switch).
- * Całość jest etykietą, więc kliknięcie w tekst też przełącza.
+ * Kliknięcie w tekst też wybiera, chyba że `isTextClickable` jest wyłączone.
  */
 export function Choice({
 	id,
@@ -36,6 +36,7 @@ export function Choice({
 	error,
 	className,
 	reverse = false,
+	isTextClickable = true,
 	children,
 }: {
 	id: string;
@@ -46,12 +47,16 @@ export function Choice({
 	className?: string;
 	/** Tekst po lewej, kontrolka przy prawej krawędzi. */
 	reverse?: boolean;
+	isTextClickable?: boolean;
 	children: ReactNode;
 }) {
+	const Tag = isTextClickable ? "label" : "div";
 	return (
-		<label
+		<Tag
 			className={cn(
-				"inline-flex w-fit cursor-pointer items-start gap-3 has-disabled:cursor-not-allowed has-disabled:opacity-50",
+				"inline-flex w-fit items-start gap-3 has-disabled:opacity-50",
+				isTextClickable &&
+					"cursor-pointer has-disabled:cursor-not-allowed",
 				reverse && "flex w-full flex-row-reverse justify-between",
 				className,
 			)}
@@ -88,6 +93,6 @@ export function Choice({
 					)}
 				</span>
 			)}
-		</label>
+		</Tag>
 	);
 }

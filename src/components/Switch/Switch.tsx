@@ -32,7 +32,10 @@ export interface SwitchProps extends Omit<
 	reverse?: boolean;
 }
 
-/** Przełącznik dla ustawień, które działają od razu. Do zgód w formularzu użyj Checkboxa. */
+/**
+ * Przełącznik dla ustawień, które działają od razu. Do zgód w formularzu użyj Checkboxa.
+ * Działa tylko kliknięcie w sam przełącznik, żeby nie zmienić ustawienia przypadkiem.
+ */
 export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
 	(
 		{
@@ -56,6 +59,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
 				label={label}
 				description={description}
 				reverse={reverse}
+				isTextClickable={false}
 				className={cn(!description && "items-center", className)}
 			>
 				<span className={cn("relative shrink-0", trackSizes[size])}>
