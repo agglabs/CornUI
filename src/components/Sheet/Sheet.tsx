@@ -23,22 +23,21 @@ const EXIT_MS = 220;
 
 /** Od dołu, na całą szerokość. Tak wyglądają też boczne panele na telefonie. */
 const fromBottom =
-	"inset-x-0 bottom-0 max-h-[88dvh] border-t [--sheet-x:0px] [--sheet-y:100%]";
+	"inset-x-0 bottom-0 max-h-[88dvh] [--sheet-x:0px] [--sheet-y:100%]";
 /** Boczny panel od 640 px: pełna wysokość, równo z krawędzią ekranu. */
-const fromSide =
-	"sm:inset-y-0 sm:max-h-none sm:w-full sm:border-t-0 sm:[--sheet-y:0px]";
+const fromSide = "sm:inset-y-0 sm:max-h-none sm:w-full sm:[--sheet-y:0px]";
 
 const sheetSides = {
-	top: "inset-x-0 top-0 max-h-[88dvh] border-b pt-[env(safe-area-inset-top)] [--sheet-x:0px] [--sheet-y:-100%]",
+	top: "inset-x-0 top-0 max-h-[88dvh] pt-[env(safe-area-inset-top)] [--sheet-x:0px] [--sheet-y:-100%]",
 	bottom: fromBottom,
-	right: `${fromBottom} ${fromSide} sm:left-auto sm:border-l sm:[--sheet-x:100%]`,
-	left: `${fromBottom} ${fromSide} sm:right-auto sm:border-r sm:[--sheet-x:-100%]`,
+	right: `${fromBottom} ${fromSide} sm:left-auto sm:[--sheet-x:100%]`,
+	left: `${fromBottom} ${fromSide} sm:right-auto sm:[--sheet-x:-100%]`,
 } as const;
 
 /** Panel boczny, który także na telefonie wyjeżdża z boku. Zostawia tam pasek strony do zamknięcia. */
 const fromSideAlways = {
-	right: "inset-y-0 right-0 w-[calc(100%-3.5rem)] border-l sm:w-full [--sheet-x:100%] [--sheet-y:0px]",
-	left: "inset-y-0 left-0 w-[calc(100%-3.5rem)] border-r sm:w-full [--sheet-x:-100%] [--sheet-y:0px]",
+	right: "inset-y-0 right-0 w-[calc(100%-3.5rem)] sm:w-full [--sheet-x:100%] [--sheet-y:0px]",
+	left: "inset-y-0 left-0 w-[calc(100%-3.5rem)] sm:w-full [--sheet-x:-100%] [--sheet-y:0px]",
 } as const;
 
 const sheetSizes = {
@@ -217,8 +216,8 @@ export function Sheet({
 					onPointerUp={(event) => endDrag(event, true)}
 					onPointerCancel={(event) => endDrag(event, false)}
 					className={cn(
-						"group/sheet absolute flex flex-col border-border-control bg-surface text-foreground outline-none",
-						"shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_32px_80px_-16px_var(--color-shadow)]",
+						"group/sheet absolute flex flex-col bg-surface text-foreground outline-none",
+						"shadow-[0_32px_80px_-16px_var(--color-shadow)]",
 						"transition-[translate] duration-300 ease-out motion-reduce:animate-none motion-reduce:transition-none",
 						alwaysSide ? fromSideAlways[side] : sheetSides[side],
 						!vertical && sheetSizes[size],
