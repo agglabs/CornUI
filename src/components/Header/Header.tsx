@@ -615,7 +615,7 @@ export function Header({
 					</ul>
 				</nav>
 				{cta && (
-					<div className="flex shrink-0 gap-2 border-t border-border px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 *:h-12 *:flex-1 *:text-base">
+					<div className="flex shrink-0 gap-2 border-t border-border px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 *:h-12 *:min-w-0 *:flex-1 *:text-base [&>:not(a,button)>button]:size-full [&>:not(a,button)>button]:text-base">
 						{/* Duże, bo klika się je palcem. */}
 						{cta}
 					</div>
