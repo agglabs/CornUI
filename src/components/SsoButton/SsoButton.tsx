@@ -98,7 +98,14 @@ export interface SsoButtonProps extends Omit<
  */
 export const SsoButton = forwardRef<HTMLButtonElement, SsoButtonProps>(
 	(
-		{ provider, variant = "outline", size, className, children, ...props },
+		{
+			provider,
+			variant = "secondary",
+			size,
+			className,
+			children,
+			...props
+		},
 		ref,
 	) => {
 		const { name, icon } = providers[provider];

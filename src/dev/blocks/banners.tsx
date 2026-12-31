@@ -230,7 +230,7 @@ function BannerBlock({
 			actions={
 				dismissed && (
 					<Button
-						variant="outline"
+						variant="secondary"
 						size="sm"
 						onClick={() => {
 							setRound(round + 1);

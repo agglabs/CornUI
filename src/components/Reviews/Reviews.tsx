@@ -125,7 +125,7 @@ function ReviewsView({
 								{stars === 1 ? "star" : "stars"}
 							</span>
 							<Button
-								variant="outline"
+								variant="secondary"
 								size="sm"
 								onClick={() => setStars(undefined)}
 							>
@@ -190,7 +190,7 @@ function ReviewsView({
 					</ul>
 					{matching.length > shown && (
 						<Button
-							variant="outline"
+							variant="secondary"
 							className="mt-8"
 							onClick={() => setShown(shown + limit)}
 						>

@@ -125,7 +125,7 @@ function ConsentBlock({
 			actions={
 				!open && (
 					<Button
-						variant="outline"
+						variant="secondary"
 						size="sm"
 						onClick={() => setOpen(true)}
 					>

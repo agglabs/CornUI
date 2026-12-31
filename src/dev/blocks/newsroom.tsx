@@ -289,7 +289,7 @@ export function LatestNews() {
 				actions={
 					<a
 						href={newsPath}
-						className={buttonVariants({ variant: "outline" })}
+						className={buttonVariants({ variant: "secondary" })}
 					>
 						See all
 					</a>

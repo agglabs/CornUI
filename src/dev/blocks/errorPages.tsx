@@ -22,7 +22,7 @@ export function NotFoundPage() {
 					</a>
 					<a
 						href={here}
-						className={buttonVariants({ variant: "outline" })}
+						className={buttonVariants({ variant: "secondary" })}
 					>
 						Contact us
 					</a>

@@ -84,7 +84,7 @@ function CopyLink() {
 	return (
 		<>
 			<Button
-				variant="outline"
+				variant="secondary"
 				size="sm"
 				leftIcon={<Icon name={state === "copied" ? "check" : "copy"} />}
 				onClick={copy}

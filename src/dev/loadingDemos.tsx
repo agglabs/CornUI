@@ -142,7 +142,7 @@ export function LoadingScreenDemo() {
 							</span>
 							<Button
 								size="sm"
-								variant="outline"
+								variant="secondary"
 								onClick={() => {
 									setCurrent(item);
 									setOpen(true);

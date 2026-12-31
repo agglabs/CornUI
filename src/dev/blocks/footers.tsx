@@ -141,7 +141,7 @@ export function LargeWebsiteFooter() {
 			action={
 				<>
 					<Button>Get in touch</Button>
-					<Button variant="outline">See products</Button>
+					<Button variant="secondary">See products</Button>
 				</>
 			}
 			columns={[

@@ -103,7 +103,6 @@ import {
 	CardContent,
 	CardFooter,
 } from "../components/Card";
-import { cn } from "../lib/cn";
 import { Icon, iconNames, type IconName } from "../components/Icon";
 import { Kbd } from "../components/Kbd";
 import { CommandMenu, type CommandMenuItem } from "../components/CommandMenu";
@@ -116,7 +115,6 @@ type Size = NonNullable<ButtonProps["size"]>;
 const buttonVariants: Variant[] = [
 	"primary",
 	"secondary",
-	"outline",
 	"ghost",
 	"destructive",
 ];
@@ -167,11 +165,7 @@ function ButtonMatrix() {
 								{/* Static preview of the focus-visible outline (color from the primary token). */}
 								<Button
 									variant={variant}
-									className={cn(
-										"outline-2 outline-offset-2 outline-primary",
-										variant === "outline" &&
-											"border-primary",
-									)}
+									className="outline-2 outline-offset-2 outline-primary"
 								>
 									Button
 								</Button>
@@ -501,22 +495,22 @@ function ToastDemo() {
 				</h3>
 				<div className="flex flex-wrap gap-2">
 					<Button
-						variant="outline"
+						variant="secondary"
 						onClick={() => toast.success("Changes saved")}
 					>
 						Success
 					</Button>
 					<Button
-						variant="outline"
+						variant="secondary"
 						onClick={() => toast.warning("Storage almost full")}
 					>
 						Warning
 					</Button>
-					<Button variant="outline" onClick={save}>
+					<Button variant="secondary" onClick={save}>
 						Loading, then success
 					</Button>
 					<Button
-						variant="outline"
+						variant="secondary"
 						onClick={() =>
 							toast("Project archived", {
 								action: {
@@ -530,7 +524,7 @@ function ToastDemo() {
 						With Undo
 					</Button>
 					<Button
-						variant="outline"
+						variant="secondary"
 						onClick={() =>
 							toast("Stays until you close it", {
 								duration: Infinity,
@@ -584,13 +578,13 @@ function TooltipDemo() {
 						</Badge>
 					</Tooltip>
 					<Tooltip content="The text also appears on keyboard focus">
-						<Button variant="outline">Tab and Enter</Button>
+						<Button variant="secondary">Tab and Enter</Button>
 					</Tooltip>
 					<Tooltip
 						content="Assistant"
 						description="Ask questions about your servers and logs"
 					>
-						<Button variant="outline">With a description</Button>
+						<Button variant="secondary">With a description</Button>
 					</Tooltip>
 					<Tooltip
 						content="This action cannot be undone"
@@ -721,14 +715,14 @@ function ProgressDemo() {
 		<div className="space-y-10">
 			<div className="flex flex-wrap items-center gap-3">
 				<Button
-					variant="outline"
+					variant="secondary"
 					size="sm"
 					onClick={() => setValue((v) => Math.max(0, v - 10))}
 				>
 					−10
 				</Button>
 				<Button
-					variant="outline"
+					variant="secondary"
 					size="sm"
 					onClick={() => setValue((v) => Math.min(100, v + 10))}
 				>
@@ -845,7 +839,7 @@ function DropdownDemo() {
 			<div className="flex flex-wrap items-start gap-8">
 				<DropdownMenu
 					align="start"
-					trigger={<Button variant="outline">Actions</Button>}
+					trigger={<Button variant="secondary">Actions</Button>}
 					items={[
 						{
 							label: "Edit",
@@ -896,7 +890,7 @@ function DropdownDemo() {
 							size={size}
 							elevation="elevated"
 							trigger={
-								<Button variant="outline">Size {size}</Button>
+								<Button variant="secondary">Size {size}</Button>
 							}
 							items={[
 								{
@@ -1066,7 +1060,7 @@ function CardDemo() {
 					</p>
 				</CardContent>
 				<CardFooter>
-					<Button variant="outline">Cancel</Button>
+					<Button variant="secondary">Cancel</Button>
 					<Button>Create</Button>
 				</CardFooter>
 			</Card>
@@ -1140,7 +1134,7 @@ function DialogDemo() {
 						Delete project
 					</Button>
 					<Button
-						variant="outline"
+						variant="secondary"
 						onClick={() => setDialog("info")(true)}
 					>
 						Info
@@ -1170,31 +1164,31 @@ function DialogDemo() {
 				<h3 className="mb-4 text-base font-medium">Content</h3>
 				<div className="flex flex-wrap items-center gap-3">
 					<Button
-						variant="outline"
+						variant="secondary"
 						onClick={() => setDialog("form")(true)}
 					>
 						Form
 					</Button>
 					<Button
-						variant="outline"
+						variant="secondary"
 						onClick={() => setDialog("alert")(true)}
 					>
 						Alert inside
 					</Button>
 					<Button
-						variant="outline"
+						variant="secondary"
 						onClick={() => setDialog("progress")(true)}
 					>
 						Progress inside
 					</Button>
 					<Button
-						variant="outline"
+						variant="secondary"
 						onClick={() => setDialog("list")(true)}
 					>
 						Scrollable list
 					</Button>
 					<Button
-						variant="outline"
+						variant="secondary"
 						onClick={() => setDialog("sticky")(true)}
 					>
 						Not closable by backdrop
@@ -1215,7 +1209,7 @@ function DialogDemo() {
 				<DialogClose />
 				<DialogFooter>
 					<Button
-						variant="outline"
+						variant="secondary"
 						onClick={() => {
 							setResult("cancelled");
 							setDialog("confirm")(false);
@@ -1303,7 +1297,7 @@ function DialogDemo() {
 				/>
 				<DialogFooter>
 					<Button
-						variant="outline"
+						variant="secondary"
 						onClick={() => setDialog("form")(false)}
 					>
 						Cancel
@@ -1338,7 +1332,7 @@ function DialogDemo() {
 				</Alert>
 				<DialogFooter>
 					<Button
-						variant="outline"
+						variant="secondary"
 						onClick={() => setDialog("alert")(false)}
 					>
 						Close
@@ -1371,7 +1365,7 @@ function DialogDemo() {
 				</div>
 				<DialogFooter>
 					<Button
-						variant="outline"
+						variant="secondary"
 						onClick={() =>
 							setUploadProgress((v) => Math.min(100, v + 20))
 						}
@@ -2600,7 +2594,7 @@ function KbdDemo() {
 						Save
 					</Button>
 					<Button
-						variant="outline"
+						variant="secondary"
 						size="sm"
 						keybind="e"
 						onClick={() => toast("Edit")}
@@ -2614,7 +2608,7 @@ function KbdDemo() {
 					>
 						Delete
 					</Button>
-					<Button variant="outline" keybind="x" disabled>
+					<Button variant="secondary" keybind="x" disabled>
 						Disabled
 					</Button>
 				</div>
@@ -2628,7 +2622,7 @@ function CommandMenuDemo() {
 	return (
 		<>
 			<Button
-				variant="outline"
+				variant="secondary"
 				leftIcon={<Icon name="search" />}
 				onClick={() => setOpen(true)}
 			>
@@ -2826,13 +2820,13 @@ function SheetDemo() {
 			<Button onClick={() => setOpenSheet("menu")}>Left</Button>
 			<Button onClick={() => setOpenSheet("top")}>Top</Button>
 			<Button onClick={() => setOpenSheet("bottom")}>Bottom</Button>
-			<Button variant="outline" onClick={() => setOpenSheet("log")}>
+			<Button variant="secondary" onClick={() => setOpenSheet("log")}>
 				Long content
 			</Button>
 			{choiceSizeList.map((size) => (
 				<Button
 					key={size}
-					variant="outline"
+					variant="secondary"
 					onClick={() => setOpenSheet(size)}
 				>
 					Size {size}
@@ -2889,7 +2883,7 @@ function SheetDemo() {
 					/>
 				</SheetBody>
 				<SheetFooter>
-					<Button variant="outline" onClick={close}>
+					<Button variant="secondary" onClick={close}>
 						Cancel
 					</Button>
 					<Button onClick={close}>Export</Button>
@@ -2933,7 +2927,7 @@ function SheetDemo() {
 					/>
 				</SheetBody>
 				<SheetFooter>
-					<Button variant="outline" onClick={close}>
+					<Button variant="secondary" onClick={close}>
 						Cancel
 					</Button>
 					<Button onClick={close}>Show results</Button>
@@ -3007,7 +3001,7 @@ function SheetDemo() {
 					</DialogHeader>
 					<DialogFooter>
 						<Button
-							variant="outline"
+							variant="secondary"
 							onClick={() => setConfirm(false)}
 						>
 							Cancel

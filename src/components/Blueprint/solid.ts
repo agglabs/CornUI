@@ -4,5 +4,5 @@
  */
 export const solidClass = [
 	"[--color-tile:color-mix(in_srgb,var(--color-foreground)_4.5%,var(--color-background))]",
-	"[--color-field:color-mix(in_srgb,var(--color-foreground)_4%,var(--color-background))]",
+	"[--color-field:color-mix(in_srgb,var(--color-foreground)_7%,var(--color-background))]",
 ].join(" ");

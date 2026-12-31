@@ -123,7 +123,7 @@ function OrderSummaryView({
 					/>
 					<Button
 						type="submit"
-						variant="outline"
+						variant="secondary"
 						loading={checking}
 						disabled={!code.trim()}
 					>

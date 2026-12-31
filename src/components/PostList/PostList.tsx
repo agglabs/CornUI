@@ -192,7 +192,7 @@ function PostListView({
 			)}
 			{rest.length > limit && (
 				<div className="mt-14 flex justify-center">
-					<Button variant="outline" onClick={showMore}>
+					<Button variant="secondary" onClick={showMore}>
 						Show more
 					</Button>
 				</div>

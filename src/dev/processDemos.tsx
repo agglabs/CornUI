@@ -101,7 +101,7 @@ export function NotificationsPopover() {
 					<Timeline size="sm" items={items} />
 				)}
 				<Button
-					variant="outline"
+					variant="secondary"
 					size="sm"
 					fullWidth
 					className="mt-5"
@@ -149,7 +149,7 @@ export function PopoverDemo() {
 					side={side}
 					align="center"
 					className="w-56"
-					trigger={<Button variant="outline">Side {side}</Button>}
+					trigger={<Button variant="secondary">Side {side}</Button>}
 				>
 					<div className="font-medium">Any content</div>
 					<p className="mt-1 text-muted-foreground">
@@ -266,7 +266,7 @@ export function StepperDemo() {
 					</div>
 					<div className="mt-6 flex justify-between">
 						<Button
-							variant="outline"
+							variant="secondary"
 							disabled={step === 0}
 							onClick={() => setStep(step - 1)}
 						>
@@ -335,7 +335,7 @@ const orderHistory: TimelineItem[] = [
 		icon: icons.truck,
 		variant: "primary",
 		content: (
-			<Button variant="outline" size="sm">
+			<Button variant="secondary" size="sm">
 				Track package
 			</Button>
 		),

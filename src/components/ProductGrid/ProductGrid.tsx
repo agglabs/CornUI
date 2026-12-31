@@ -168,7 +168,7 @@ function ProductGridView({
 			<div className="flex flex-wrap items-center gap-3">
 				{filters.length > 0 && (
 					<Button
-						variant="outline"
+						variant="secondary"
 						leftIcon={<Icon name="sliders" />}
 						aria-haspopup="dialog"
 						onClick={() => setOpen(true)}
@@ -214,7 +214,7 @@ function ProductGridView({
 						{filterList}
 						{active > 0 && (
 							<Button
-								variant="outline"
+								variant="secondary"
 								size="sm"
 								className="mt-8"
 								onClick={clear}
@@ -263,7 +263,7 @@ function ProductGridView({
 				<SheetBody>{filterList}</SheetBody>
 				<SheetFooter>
 					<Button
-						variant="outline"
+						variant="secondary"
 						disabled={active === 0}
 						onClick={clear}
 					>

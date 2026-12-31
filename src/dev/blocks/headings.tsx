@@ -30,7 +30,7 @@ export function HomeHero() {
 					<a
 						href={here}
 						className={buttonVariants({
-							variant: "outline",
+							variant: "secondary",
 							size: "lg",
 						})}
 					>
@@ -56,7 +56,7 @@ export function ProductHero() {
 					</a>
 					<a
 						href={here}
-						className={buttonVariants({ variant: "outline" })}
+						className={buttonVariants({ variant: "secondary" })}
 					>
 						Documentation
 					</a>
@@ -149,7 +149,7 @@ export function SectionTitle() {
 			actions={
 				<a
 					href={here}
-					className={buttonVariants({ variant: "outline" })}
+					className={buttonVariants({ variant: "secondary" })}
 				>
 					See all
 				</a>
@@ -195,7 +195,7 @@ export function AdminTitle() {
 			description="Last picture a moment ago."
 			actions={
 				<>
-					<Button variant="outline" size="sm">
+					<Button variant="secondary" size="sm">
 						Settings
 					</Button>
 					<Button size="sm" leftIcon={<Icon name="camera" />}>

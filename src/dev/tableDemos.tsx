@@ -218,7 +218,7 @@ export function ConfirmDialogDemo() {
 			<Button variant="destructive" onClick={() => setOpen("delete")}>
 				Delete product
 			</Button>
-			<Button variant="outline" onClick={() => setOpen("fail")}>
+			<Button variant="secondary" onClick={() => setOpen("fail")}>
 				Action that fails
 			</Button>
 			<ConfirmDialog

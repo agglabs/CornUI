@@ -80,24 +80,22 @@ export function SsoButtonDemo() {
 				</CardContent>
 			</Card>
 			<div className="grid gap-6">
-				{(["outline", "secondary", "primary"] as const).map(
-					(variant) => (
-						<div key={variant}>
-							<p className="mb-3 text-sm text-muted-foreground">
-								Variant {variant}
-							</p>
-							<div className="flex flex-wrap gap-3">
-								{providers.map((provider) => (
-									<SsoButton
-										key={provider}
-										provider={provider}
-										variant={variant}
-									/>
-								))}
-							</div>
+				{(["secondary", "primary"] as const).map((variant) => (
+					<div key={variant}>
+						<p className="mb-3 text-sm text-muted-foreground">
+							Variant {variant}
+						</p>
+						<div className="flex flex-wrap gap-3">
+							{providers.map((provider) => (
+								<SsoButton
+									key={provider}
+									provider={provider}
+									variant={variant}
+								/>
+							))}
 						</div>
-					),
-				)}
+					</div>
+				))}
 				<div>
 					<p className="mb-3 text-sm text-muted-foreground">
 						Sizes sm and lg, logo only, disabled

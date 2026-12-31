@@ -109,7 +109,7 @@ export function ProductCardDemo() {
 							action={
 								<Button
 									size="sm"
-									variant="outline"
+									variant="secondary"
 									disabled={product.soldOut}
 									aria-label={`Add ${product.name} to cart`}
 									onClick={() =>
@@ -261,7 +261,7 @@ export function CompareTableDemo() {
 					<a
 						href={product.href}
 						className={buttonVariants({
-							variant: "outline",
+							variant: "secondary",
 							size: "sm",
 						})}
 					>
@@ -312,7 +312,7 @@ export function CartSheetDemo() {
 				<Button onClick={() => setOpen(true)}>
 					Open cart ({cart.count})
 				</Button>
-				<Button variant="outline" onClick={() => cart.add(added)}>
+				<Button variant="secondary" onClick={() => cart.add(added)}>
 					Add Sky Camera
 				</Button>
 			</div>
@@ -348,7 +348,7 @@ export function CartButtonDemo() {
 						onClick={() => setCount(count + 1)}
 					/>
 					<Button
-						variant="outline"
+						variant="secondary"
 						size="sm"
 						onClick={() => setCount(0)}
 					>
@@ -360,7 +360,7 @@ export function CartButtonDemo() {
 				<div className="flex items-center gap-4">
 					<CartButton count={0} />
 					<CartButton count={3} size="sm" />
-					<CartButton count={12} variant="outline" />
+					<CartButton count={12} variant="secondary" />
 					<CartButton count={120} variant="secondary" />
 				</div>
 			</Example>
@@ -452,7 +452,7 @@ export function OrderTrackerDemo() {
 					current={2}
 					tracking={{ carrier: "Courier", number: "000 123 456" }}
 					actions={
-						<Button variant="outline" size="sm">
+						<Button variant="secondary" size="sm">
 							Get help
 						</Button>
 					}
@@ -497,12 +497,12 @@ export function ReviewsDemo() {
 		<div className="space-y-20">
 			<Reviews
 				reviews={reviews}
-				action={<Button variant="outline">Write a review</Button>}
+				action={<Button variant="secondary">Write a review</Button>}
 			/>
 			<Example title="No reviews yet">
 				<Reviews
 					reviews={[]}
-					action={<Button variant="outline">Write a review</Button>}
+					action={<Button variant="secondary">Write a review</Button>}
 				/>
 			</Example>
 		</div>

@@ -39,7 +39,7 @@ export function CompanyHome() {
 						<a
 							href="/contact"
 							className={buttonVariants({
-								variant: "outline",
+								variant: "secondary",
 								size: "lg",
 							})}
 						>
@@ -171,7 +171,7 @@ export function ProductHome() {
 						<a
 							href="#features"
 							className={buttonVariants({
-								variant: "outline",
+								variant: "secondary",
 								size: "lg",
 							})}
 						>

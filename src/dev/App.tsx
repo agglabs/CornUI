@@ -250,7 +250,7 @@ export function App() {
 						actions={
 							<>
 								<Button
-									variant="outline"
+									variant="secondary"
 									size="sm"
 									aria-label="Search components"
 									leftIcon={<Icon name="search" />}

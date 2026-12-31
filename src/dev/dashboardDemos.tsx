@@ -175,7 +175,7 @@ export function AnimatedNumberDemo() {
 				className="min-w-40 text-4xl font-medium tracking-tight"
 			/>
 			<Button
-				variant="outline"
+				variant="secondary"
 				onClick={() =>
 					setValue(Math.round(20000 + Math.random() * 60000))
 				}
@@ -195,7 +195,7 @@ export function ResultIconDemo() {
 				<ResultIcon name="error" />
 			</div>
 			<Button
-				variant="outline"
+				variant="secondary"
 				className="justify-self-start"
 				onClick={() => setRound(round + 1)}
 			>
@@ -253,7 +253,7 @@ export function RevealDemo() {
 				<Stat label="Refunds" value={18} />
 			</Reveal>
 			<Button
-				variant="outline"
+				variant="secondary"
 				className="justify-self-start"
 				onClick={() => setRound(round + 1)}
 			>
@@ -413,7 +413,7 @@ export function EmptyStateDemo() {
 					actions={
 						<>
 							<Button>Create order</Button>
-							<Button variant="outline">Import</Button>
+							<Button variant="secondary">Import</Button>
 						</>
 					}
 				/>
@@ -425,7 +425,7 @@ export function EmptyStateDemo() {
 				title="No photos"
 				description="Size sm, for small places."
 				actions={
-					<Button size="sm" variant="outline">
+					<Button size="sm" variant="secondary">
 						Add photo
 					</Button>
 				}

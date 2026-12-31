@@ -31,7 +31,7 @@ function CallToActionDemo() {
 			actions={
 				<>
 					<Button size="lg">Create an account</Button>
-					<Button size="lg" variant="outline">
+					<Button size="lg" variant="secondary">
 						Talk to us
 					</Button>
 				</>
@@ -99,7 +99,7 @@ function FeatureSplitDemo() {
 					icon: <Icon name="check" />,
 				},
 			]}
-			actions={<Button variant="outline">Read more</Button>}
+			actions={<Button variant="secondary">Read more</Button>}
 			media={<Sketch name="lock" />}
 		/>
 	);

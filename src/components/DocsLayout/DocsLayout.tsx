@@ -364,7 +364,7 @@ export function DocsLayout({
 				>
 					<div className="shrink-0 px-0.5 pb-3 pt-10">
 						<Button
-							variant="outline"
+							variant="secondary"
 							size="sm"
 							fullWidth
 							aria-label="Search the docs"

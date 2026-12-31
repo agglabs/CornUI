@@ -78,7 +78,7 @@ export function GitHubButton({ size = "sm" }: { size?: "sm" | "lg" }) {
 			aria-label={
 				stars === undefined ? "GitHub" : `GitHub, ${stars} stars`
 			}
-			className={buttonVariants({ variant: "outline", size })}
+			className={buttonVariants({ variant: "secondary", size })}
 		>
 			<GitHubIcon />
 			{size === "lg" && "Star on GitHub"}

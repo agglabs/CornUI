@@ -100,7 +100,7 @@ export function ConfirmDialog({
 			<DialogFooter className="flex-col-reverse items-stretch sm:flex-row sm:items-center">
 				<Button
 					ref={cancelRef}
-					variant="outline"
+					variant="secondary"
 					disabled={pending}
 					onClick={close}
 				>

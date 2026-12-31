@@ -57,7 +57,7 @@ function CopyText({ text, label }: { text: string; label: string }) {
 
 	return (
 		<>
-			<Button variant="outline" size="sm" onClick={copy}>
+			<Button variant="secondary" size="sm" onClick={copy}>
 				{state || label}
 			</Button>
 			<span role="status" className="sr-only">
@@ -89,7 +89,7 @@ export function AskAi({
 							aria-label={`Open in ${name}`}
 							className={cn(
 								buttonVariants({
-									variant: "outline",
+									variant: "secondary",
 									size: "icon",
 								}),
 								"size-9",
