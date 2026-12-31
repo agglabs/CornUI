@@ -11,9 +11,9 @@ export interface TimelineItem {
 	/** Dokładna data dla przeglądarki, np. „2027-01-15T14:30”. */
 	dateTime?: string;
 	description?: ReactNode;
-	/** Ikona w kółku. Bez niej jest mała kropka. */
+	/** Mała ikona zamiast kropki. */
 	icon?: ReactNode;
-	/** Te same kolory co Button i Badge. Domyślnie `secondary`. */
+	/** `primary` wyróżnia wpis, a `destructive` to błąd. Domyślnie `secondary`. */
 	variant?: "primary" | "secondary" | "destructive";
 	/** Dodatkowa treść pod opisem, np. cytat albo przyciski. */
 	content?: ReactNode;
@@ -29,16 +29,15 @@ export interface TimelineProps {
 }
 
 const iconVariants = {
-	primary: "border-transparent bg-primary text-primary-foreground",
-	secondary: "border-border bg-secondary text-secondary-foreground",
-	destructive:
-		"border-transparent bg-destructive text-destructive-foreground",
+	primary: "text-foreground",
+	secondary: "text-muted-foreground",
+	destructive: "text-destructive-text",
 } as const;
 
 const dotVariants = {
-	primary: "bg-primary",
+	primary: "bg-primary ring-4 ring-primary/15",
 	secondary: "bg-muted-foreground",
-	destructive: "bg-destructive",
+	destructive: "bg-destructive ring-4 ring-destructive/20",
 } as const;
 
 function TimelineView({
@@ -59,26 +58,23 @@ function TimelineView({
 				return (
 					<li
 						key={item.id}
-						className={cn("flex", small ? "gap-3" : "gap-4")}
+						className={cn(
+							"flex",
+							small ? "gap-3 text-sm" : "gap-5",
+						)}
 					>
+						{/* Znak i linia. Znak stoi na wysokości pierwszej linii tytułu. */}
 						<div
 							aria-hidden="true"
-							className={cn(
-								"flex shrink-0 flex-col items-center",
-								small ? "w-7" : "w-9",
-							)}
+							className="flex w-5 shrink-0 flex-col items-center"
 						>
 							<span
 								className={cn(
 									"flex shrink-0 items-center justify-center",
-									small ? "size-7" : "size-9",
-									item.icon && [
-										"rounded-full border",
-										small
-											? "[&_svg]:size-3.5"
-											: "[&_svg]:size-4",
-										iconVariants[variant],
-									],
+									small
+										? "h-5 [&_svg]:size-4"
+										: "h-6 [&_svg]:size-5",
+									iconVariants[variant],
 								)}
 							>
 								{item.icon ?? (
@@ -91,14 +87,13 @@ function TimelineView({
 								)}
 							</span>
 							{!last && (
-								<span className="my-1 w-px flex-1 bg-border" />
+								<span className="my-2 w-px flex-1 rounded-full bg-border-control" />
 							)}
 						</div>
 						<div
 							className={cn(
 								"min-w-0 flex-1",
-								small ? "pt-1 text-xs" : "pt-2 text-sm",
-								!last && (small ? "pb-5" : "pb-7"),
+								!last && (small ? "pb-6" : "pb-9"),
 							)}
 						>
 							<div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
@@ -106,19 +101,27 @@ function TimelineView({
 								{item.time && (
 									<time
 										dateTime={item.dateTime}
-										className="shrink-0 text-xs text-muted-foreground"
+										className={cn(
+											"shrink-0 text-muted-foreground tabular-nums",
+											small ? "text-xs" : "text-sm",
+										)}
 									>
 										{item.time}
 									</time>
 								)}
 							</div>
 							{item.description && (
-								<div className="mt-1 leading-relaxed text-muted-foreground">
+								<div
+									className={cn(
+										"mt-1 leading-relaxed text-pretty text-muted-foreground",
+										!small && "text-sm",
+									)}
+								>
 									{item.description}
 								</div>
 							)}
 							{item.content && (
-								<div className="mt-3">{item.content}</div>
+								<div className="mt-4">{item.content}</div>
 							)}
 						</div>
 					</li>
