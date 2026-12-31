@@ -92,8 +92,8 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
 						aria-busy={loading || undefined}
 						aria-disabled={loading || undefined}
 						className={cn(
-							"peer m-0 block size-full cursor-pointer appearance-none rounded-full border border-foreground/40 bg-field transition-colors",
-							"hover:border-foreground/70 checked:border-primary checked:bg-primary disabled:cursor-not-allowed",
+							"peer m-0 block size-full cursor-pointer appearance-none rounded-full border border-transparent bg-foreground/20 transition-colors",
+							"not-checked:hover:bg-foreground/30 checked:border-primary checked:bg-primary disabled:cursor-not-allowed",
 							loading && "cursor-not-allowed",
 							"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
 						)}
@@ -110,7 +110,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
 					<span
 						aria-hidden="true"
 						className={cn(
-							"pointer-events-none absolute left-[3px] top-[3px] rounded-full bg-muted-foreground transition-[translate,background-color] duration-200 ease-out",
+							"pointer-events-none absolute left-[3px] top-[3px] rounded-full bg-foreground/70 transition-[translate,background-color] duration-200 ease-out",
 							"peer-checked:bg-primary-foreground motion-reduce:transition-none",
 							thumbSizes[size],
 						)}

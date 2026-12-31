@@ -101,8 +101,8 @@ export function RadioGroup({
 							description={option.description}
 							className={cn(
 								variant === "card" && [
-									"flex w-full rounded-panel border border-border bg-field p-4 transition-colors",
-									"not-has-disabled:hover:border-border-control has-checked:border-foreground/60 has-checked:bg-secondary",
+									"flex w-full rounded-panel bg-field p-4 transition-colors",
+									"not-has-disabled:not-has-checked:hover:bg-foreground/10 has-checked:bg-foreground/13",
 								],
 							)}
 						>
@@ -135,7 +135,7 @@ export function RadioGroup({
 									className={cn(
 										choiceBoxClass,
 										// Radio bez wyboru w grupie też pasuje do :indeterminate.
-										"block rounded-full not-checked:indeterminate:border-foreground/40 not-checked:indeterminate:bg-field",
+										"block rounded-full not-checked:indeterminate:border-transparent not-checked:indeterminate:bg-foreground/20",
 										error &&
 											"not-checked:indeterminate:border-destructive-text",
 									)}

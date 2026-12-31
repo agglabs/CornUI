@@ -72,7 +72,7 @@ function DeliveryPickerView({
 								}}
 								className={cn(
 									choiceBoxClass,
-									"block rounded-full not-checked:indeterminate:border-foreground/40 not-checked:indeterminate:bg-field",
+									"block rounded-full not-checked:indeterminate:border-transparent not-checked:indeterminate:bg-foreground/20",
 								)}
 							/>
 							<span

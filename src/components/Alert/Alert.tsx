@@ -14,7 +14,7 @@ export const alertVariants = cva(
 				primary:
 					"border-transparent bg-primary text-primary-foreground",
 				secondary:
-					"border-border bg-secondary text-secondary-foreground",
+					"border-transparent bg-secondary text-secondary-foreground",
 				destructive:
 					"border-transparent bg-destructive text-destructive-foreground",
 			},

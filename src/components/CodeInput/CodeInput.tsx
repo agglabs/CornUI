@@ -113,7 +113,7 @@ export const CodeInput = forwardRef<HTMLInputElement, CodeInputProps>(
 											? "border-destructive-text"
 											: active
 												? "border-foreground/60"
-												: "border-border",
+												: "border-transparent",
 										active &&
 											(error
 												? "ring-3 ring-destructive-text/20"

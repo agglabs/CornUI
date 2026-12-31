@@ -26,10 +26,9 @@ export const buttonVariants = cva(
 					"bg-primary text-primary-foreground hover:bg-primary/90",
 				secondary:
 					"bg-secondary text-secondary-foreground hover:bg-accent",
-				// Pełne tło, żeby nie było przez nie widać linii ani zdjęcia pod spodem.
-				// Po najechaniu ma kolor `secondary`, a ramka zostaje taka sama.
+				// Spokojniejszy niż `secondary`. Pełne tło, żeby nie było przez nie widać zdjęcia pod spodem.
 				outline:
-					"border border-border bg-background hover:bg-secondary hover:text-secondary-foreground focus-visible:border-primary",
+					"bg-[color-mix(in_srgb,var(--color-foreground)_10%,var(--color-background))] text-foreground hover:bg-accent hover:text-accent-foreground",
 				ghost: "bg-transparent hover:bg-accent hover:text-accent-foreground",
 				destructive:
 					"bg-destructive text-destructive-foreground hover:bg-destructive/90",

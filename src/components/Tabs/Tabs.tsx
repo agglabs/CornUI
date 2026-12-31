@@ -20,7 +20,7 @@ export const tabsListVariants = cva("relative flex min-w-0 max-w-full", {
 		variant: {
 			underline: "w-full shadow-[inset_0_-1px_0_var(--color-border)]",
 			// Bez `w-fit`: Safari nie zwęża wtedy paska poniżej szerokości wszystkich zakładek.
-			pill: "justify-self-start rounded-control border border-border bg-field p-1",
+			pill: "justify-self-start rounded-control bg-field p-1",
 		},
 		fullWidth: {
 			true: "w-full",
@@ -251,7 +251,7 @@ export function Tabs({
 							className={cn(
 								"pointer-events-none absolute transition-[left,width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
 								variant === "pill"
-									? "inset-y-0 rounded-control bg-accent"
+									? "inset-y-0 rounded-control bg-foreground/13"
 									: "bottom-0 h-0.5 bg-primary",
 							)}
 							style={{

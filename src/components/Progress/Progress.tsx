@@ -9,9 +9,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/cn";
 
 export const progressTrackVariants = cva(
-	[
-		"relative w-full overflow-hidden rounded-control border border-border bg-secondary",
-	],
+	["relative w-full overflow-hidden rounded-control bg-foreground/13"],
 	{
 		variants: {
 			size: {

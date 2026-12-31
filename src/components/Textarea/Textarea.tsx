@@ -18,7 +18,7 @@ export const textareaVariants = cva(
 			},
 			invalid: {
 				true: "border-destructive-text focus:ring-3 focus:ring-destructive-text/20",
-				false: "border-border hover:border-border-control focus:border-foreground/60 focus:ring-3 focus:ring-foreground/10",
+				false: "border-transparent hover:bg-foreground/10 focus:border-foreground/60 focus:ring-3 focus:ring-foreground/10",
 			},
 			autoGrow: {
 				true: "field-sizing-content resize-none",

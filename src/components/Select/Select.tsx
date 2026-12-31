@@ -29,22 +29,27 @@ export interface SelectOption {
 
 export const selectTriggerVariants = cva(
 	[
-		"inline-flex items-center justify-between gap-2 rounded-control border border-border bg-field text-foreground outline-none transition-colors",
-		"hover:border-border-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+		"inline-flex items-center justify-between gap-2 rounded-control border border-transparent bg-field text-foreground outline-none transition-colors",
+		"hover:bg-foreground/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
 		"disabled:cursor-not-allowed disabled:opacity-50",
 	],
 	{
 		variants: {
 			size: {
 				sm: "h-8 px-3 text-sm",
-				md: "h-10 px-4 text-sm",
-				lg: "h-12 px-5 text-base",
+				md: "h-10 px-5 text-sm",
+				lg: "h-12 px-7 text-base",
 			},
 			fullWidth: {
 				true: "w-full",
-				false: "w-56",
+				false: "max-w-full",
 			},
 		},
+		// Na całą szerokość stoi zwykle obok Inputa, więc tekst zaczyna się w tym samym miejscu.
+		compoundVariants: [
+			{ size: "md", fullWidth: true, className: "px-4" },
+			{ size: "lg", fullWidth: true, className: "px-5" },
+		],
 		defaultVariants: {
 			size: "md",
 			fullWidth: false,
@@ -91,6 +96,7 @@ export interface SelectProps extends FieldOwnProps {
 	onValueChange?: (value: string) => void;
 	placeholder?: string;
 	disabled?: boolean;
+	/** Domyślnie przycisk ma szerokość wybranego tekstu, jak `Button`. */
 	fullWidth?: boolean;
 	size?: "sm" | "md" | "lg";
 	/** Pokazuje spinner w przycisku i komunikat zamiast listy, np. gdy opcje się ładują. */
@@ -314,7 +320,7 @@ export function Select({
 			ref={rootRef}
 			className={cn(
 				"relative inline-flex",
-				fullWidth ? "w-full" : "w-56",
+				fullWidth ? "w-full" : "max-w-full",
 			)}
 			onKeyDown={onKeyDown}
 		>
@@ -393,7 +399,9 @@ export function Select({
 			label={label}
 			hint={hint}
 			error={error}
-			className={fullWidth ? undefined : "w-56"}
+			className={
+				fullWidth ? undefined : "w-fit max-w-full justify-items-start"
+			}
 		>
 			{control}
 		</Field>

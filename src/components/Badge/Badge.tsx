@@ -19,7 +19,7 @@ export const badgeVariants = cva(
 				primary:
 					"border border-transparent bg-primary text-primary-foreground",
 				secondary:
-					"border border-border bg-secondary text-secondary-foreground",
+					"border border-transparent bg-secondary text-secondary-foreground",
 				ghost: "border border-transparent bg-transparent text-foreground",
 				destructive:
 					"border border-transparent bg-destructive text-destructive-foreground",

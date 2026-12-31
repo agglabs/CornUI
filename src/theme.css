@@ -41,7 +41,7 @@
 
 	--color-border: rgb(255 255 255 / 0.12);
 	--color-border-control: rgb(255 255 255 / 0.24);
-	--color-field: rgb(255 255 255 / 0.04);
+	--color-field: rgb(255 255 255 / 0.07);
 	/* Przyciemnienie strony pod oknem i cień okna. */
 	--color-overlay: rgb(0 0 0 / 0.7);
 	--color-shadow: rgb(0 0 0 / 0.9);
@@ -246,7 +246,7 @@
 		--color-chart-3: #948e88;
 		--color-border: rgb(28 25 23 / 0.12);
 		--color-border-control: rgb(28 25 23 / 0.26);
-		--color-field: rgb(28 25 23 / 0.03);
+		--color-field: rgb(28 25 23 / 0.06);
 		--color-overlay: rgb(28 25 23 / 0.35);
 		--color-shadow: rgb(28 25 23 / 0.22);
 	}
@@ -274,7 +274,7 @@
 		--color-chart-3: #6e6e6e;
 		--color-border: rgb(255 255 255 / 0.12);
 		--color-border-control: rgb(255 255 255 / 0.24);
-		--color-field: rgb(255 255 255 / 0.04);
+		--color-field: rgb(255 255 255 / 0.07);
 		--color-overlay: rgb(0 0 0 / 0.7);
 		--color-shadow: rgb(0 0 0 / 0.9);
 	}

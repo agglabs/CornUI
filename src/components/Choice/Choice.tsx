@@ -12,8 +12,8 @@ export const choiceSizes: Record<ChoiceSize, string> = {
 
 /** Wspólny wygląd natywnego inputa w Checkboxie i Radio. */
 export const choiceBoxClass = [
-	"peer m-0 size-full cursor-pointer appearance-none border border-foreground/40 bg-field transition-colors",
-	"hover:border-foreground/70 checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary",
+	"peer m-0 size-full cursor-pointer appearance-none border border-transparent bg-foreground/20 transition-colors",
+	"not-checked:hover:bg-foreground/30 checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary",
 	"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
 	"aria-invalid:border-destructive-text disabled:cursor-not-allowed",
 ];

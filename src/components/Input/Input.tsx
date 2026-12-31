@@ -27,7 +27,7 @@ export const inputVariants = cva(
 			},
 			invalid: {
 				true: "border-destructive-text focus-within:ring-3 focus-within:ring-destructive-text/20",
-				false: "border-border hover:border-border-control focus-within:border-foreground/60 focus-within:ring-3 focus-within:ring-foreground/10",
+				false: "border-transparent hover:bg-foreground/10 focus-within:border-foreground/60 focus-within:ring-3 focus-within:ring-foreground/10",
 			},
 		},
 		defaultVariants: {
