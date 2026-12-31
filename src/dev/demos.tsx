@@ -85,7 +85,7 @@ import { Table, type TableColumn } from "../components/Table";
 import { Textarea } from "../components/Textarea";
 import { Checkbox } from "../components/Checkbox";
 import { RadioGroup } from "../components/Radio";
-import { Switch } from "../components/Switch";
+import { Switch, type SwitchProps } from "../components/Switch";
 import {
 	Dialog,
 	DialogHeader,
@@ -1899,6 +1899,34 @@ function RadioDemo() {
 	);
 }
 
+/** Zmiana, która czeka na odpowiedź. Przy `fails` przełącznik wraca. */
+function SavingSwitch({
+	fails = false,
+	...props
+}: SwitchProps & { fails?: boolean }) {
+	const [checked, setChecked] = useState(false);
+	const [loading, setLoading] = useState(false);
+	return (
+		<Switch
+			reverse
+			{...props}
+			checked={checked}
+			loading={loading}
+			onChange={({ target }) => {
+				const next = target.checked;
+				setChecked(next);
+				setLoading(true);
+				setTimeout(() => {
+					setLoading(false);
+					if (!fails) return;
+					setChecked(!next);
+					toast.error("It was not saved. Try again.");
+				}, 1500);
+			}}
+		/>
+	);
+}
+
 function SwitchDemo() {
 	return (
 		<div className="space-y-8">
@@ -1913,6 +1941,7 @@ function SwitchDemo() {
 				))}
 				<Switch label="Off" />
 				<Switch label="Disabled" disabled defaultChecked />
+				<Switch label="Loading" loading defaultChecked />
 			</div>
 			<div>
 				<h3 className="mb-4 text-base font-medium">Settings list</h3>
@@ -1928,6 +1957,21 @@ function SwitchDemo() {
 						reverse
 						label="Autoplay video"
 						description="Play the stream without a click."
+					/>
+				</Card>
+			</div>
+			<div>
+				<h3 className="mb-4 text-base font-medium">Waits for an answer</h3>
+				<Card className="max-w-lg gap-5 p-6">
+					<SavingSwitch
+						label="Network drive"
+						description="It is locked until the change is saved."
+					/>
+					<Separator />
+					<SavingSwitch
+						fails
+						label="Offline device"
+						description="It goes back when the change fails."
 					/>
 				</Card>
 			</div>

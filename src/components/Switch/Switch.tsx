@@ -30,6 +30,11 @@ export interface SwitchProps extends Omit<
 	size?: ChoiceSize;
 	/** Tekst po lewej, przełącznik przy prawej krawędzi, jak na liście ustawień. */
 	reverse?: boolean;
+	/**
+	 * Zmiana się zapisuje: przełącznik jest wyszarzony i nie da się go zmienić.
+	 * W tym czasie podaj w `checked` nową wartość, a przy błędzie wróć do starej.
+	 */
+	loading?: boolean;
 }
 
 /**
@@ -43,6 +48,9 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
 			description,
 			size = "md",
 			reverse,
+			loading = false,
+			onClick,
+			onChange,
 			id,
 			className,
 			"aria-describedby": describedBy,
@@ -62,7 +70,13 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
 				isTextClickable={false}
 				className={cn(!description && "items-center", className)}
 			>
-				<span className={cn("relative shrink-0", trackSizes[size])}>
+				<span
+					className={cn(
+						"relative shrink-0 transition-opacity",
+						trackSizes[size],
+						loading && "opacity-50",
+					)}
+				>
 					<input
 						ref={ref}
 						type="checkbox"
@@ -75,12 +89,23 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
 								description && `${inputId}-description`,
 							) || undefined
 						}
+						aria-busy={loading || undefined}
+						aria-disabled={loading || undefined}
 						className={cn(
 							"peer m-0 block size-full cursor-pointer appearance-none rounded-full border border-foreground/40 bg-field transition-colors",
 							"hover:border-foreground/70 checked:border-primary checked:bg-primary disabled:cursor-not-allowed",
+							loading && "cursor-not-allowed",
 							"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
 						)}
 						{...props}
+						// Bez `disabled`, bo ono zabrałoby fokus. React zgłasza zmianę także po
+						// zatrzymanym kliknięciu, więc pomijamy ją osobno.
+						onClick={
+							loading
+								? (event) => event.preventDefault()
+								: onClick
+						}
+						onChange={loading ? () => {} : onChange}
 					/>
 					<span
 						aria-hidden="true"
