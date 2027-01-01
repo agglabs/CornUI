@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "../components/Button";
-import { Icon } from "../components/Icon";
+import { Icon, iconNames } from "../components/Icon";
 import { AnimatedNumber } from "../components/AnimatedNumber";
 import { Chart } from "../components/Chart";
 import { EmptyState } from "../components/EmptyState";
@@ -11,6 +11,7 @@ import { SketchFrame } from "../components/SketchFrame";
 import { Stat } from "../components/Stat";
 import { StateDot } from "../components/StateDot";
 import { Table } from "../components/Table";
+import { Tabs } from "../components/Tabs";
 import { Trend } from "../components/Trend";
 
 const icons = {
@@ -186,44 +187,42 @@ export function AnimatedNumberDemo() {
 	);
 }
 
-const resultNames: ResultIconProps["name"][] = [
-	"success",
-	"error",
-	"warning",
-	"info",
-	"question",
-	"pending",
-	"canceled",
-	"refunded",
-	"sent",
-	"locked",
-	"protected",
+type ResultVariant = NonNullable<ResultIconProps["variant"]>;
+
+const resultVariants: { value: ResultVariant; label: string }[] = [
+	{ value: "neutral", label: "Neutral" },
+	{ value: "success", label: "Success" },
+	{ value: "warning", label: "Warning" },
+	{ value: "error", label: "Error" },
 ];
 
 export function ResultIconDemo() {
-	const [round, setRound] = useState(0);
+	const [variant, setVariant] = useState<ResultVariant>("neutral");
 	return (
 		<div className="grid gap-8">
-			<div
-				key={round}
-				className="grid grid-cols-[repeat(auto-fill,minmax(7rem,1fr))] gap-x-4 gap-y-8"
-			>
-				{resultNames.map((name) => (
-					<div key={name} className="grid justify-items-center gap-3">
-						<ResultIcon name={name} />
-						<span className="font-mono text-xs text-muted-foreground">
-							{name}
-						</span>
+			<Tabs
+				aria-label="Variant"
+				variant="pill"
+				size="sm"
+				items={resultVariants}
+				value={variant}
+				onValueChange={(value) => setVariant(value as ResultVariant)}
+			/>
+			<div className="grid grid-cols-[repeat(auto-fill,minmax(7rem,1fr))] gap-x-4 gap-y-8">
+				{iconNames.map((name) => (
+					<div
+						key={name}
+						className="grid justify-items-center gap-3 text-center text-xs text-muted-foreground"
+					>
+						<ResultIcon
+							name={name}
+							variant={variant}
+							className="size-16"
+						/>
+						{name}
 					</div>
 				))}
 			</div>
-			<Button
-				variant="secondary"
-				className="justify-self-start"
-				onClick={() => setRound(round + 1)}
-			>
-				Play again
-			</Button>
 		</div>
 	);
 }
@@ -232,7 +231,7 @@ export function SketchFrameDemo() {
 	return (
 		<SketchFrame className="min-h-96 rounded-panel border border-border p-12">
 			<div className="grid w-64 justify-items-center gap-4 py-6 text-center">
-				<ResultIcon name="success" />
+				<ResultIcon name="check-circle" variant="success" />
 				<div className="text-lg font-medium">Payment successful</div>
 			</div>
 		</SketchFrame>

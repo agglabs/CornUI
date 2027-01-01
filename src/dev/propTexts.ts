@@ -534,7 +534,10 @@ const own: Record<string, Record<string, string>> = {
 		value: "The chosen rating. 0 means none.",
 		label: "The question above the stars.",
 	},
-	ResultIconProps: { name: "Which result to show." },
+	ResultIconProps: {
+		name: "Any icon name, the same as in Icon.",
+		variant: "The color. Use a colored one only when it means something.",
+	},
 	ReviewsProps: {
 		reviews: "What people wrote.",
 		limit: "How many to show at the start.",

@@ -4071,7 +4071,7 @@ export const components: ComponentEntry[] = [
 		id: "result-icon",
 		name: "ResultIcon",
 		description:
-			"Large icon for the end of a payment or a form. It draws itself. Color comes from the result.",
+			"Large version of any icon, for example for the end of a payment or a form. It draws itself, and you choose the color.",
 		render: () => <ResultIconDemo />,
 	},
 	{

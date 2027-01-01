@@ -22,15 +22,15 @@ export interface IconDrawing {
 	hole?: string;
 }
 
-const circle = (x: number, y: number, r: number) =>
+export const circle = (x: number, y: number, r: number) =>
 	`M${x - r} ${y}a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 ${-r * 2} 0Z`;
 
-const box = (x: number, y: number, w: number, h: number, r: number) =>
+export const box = (x: number, y: number, w: number, h: number, r: number) =>
 	`M${x + r} ${y}h${w - r * 2}a${r} ${r} 0 0 1 ${r} ${r}v${h - r * 2}a${r} ${r} 0 0 1 ${-r} ${r}h${r * 2 - w}a${r} ${r} 0 0 1 ${-r} ${-r}v${r * 2 - h}a${r} ${r} 0 0 1 ${r} ${-r}Z`;
 
 const tile = box(3.5, 3.5, 17, 17, 4);
 const disc = circle(12, 12, 8.5);
-const corners =
+export const corners =
 	"M4 9V7a3 3 0 0 1 3-3h2M15 4h2a3 3 0 0 1 3 3v2M20 15v2a3 3 0 0 1-3 3h-2M9 20H7a3 3 0 0 1-3-3v-2";
 const tray = "M4 15v1.5A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5V15";
 
@@ -103,9 +103,8 @@ export const icons = {
 		solid: circle(12, 17.5, 1.9),
 	},
 	key: {
-		body: circle(8, 15.75, 4.5),
-		lines: "M11.3 12.5L19.75 4M15.75 8l3 3",
-		sign: circle(8, 15.75, 1.75),
+		body: "M12.9 14.7A5.75 5.75 0 1 0 9.3 11.1L4.1 16.3a2 2 0 0 0-.6 1.4v1.8a1 1 0 0 0 1 1h2.25a1 1 0 0 0 1-1v-1.25H9a1 1 0 0 0 1-1V16h1.2a1 1 0 0 0 .7-.3Z",
+		sign: circle(16.2, 7.8, 1.6),
 	},
 	more: {
 		solid: circle(5, 12, 2) + circle(12, 12, 2) + circle(19, 12, 2),
@@ -329,9 +328,9 @@ export const icons = {
 	},
 	permissions: {
 		// Osoba i jej klucz, czyli co wolno komu.
-		body: "M3 19.75c.4-3.3 2.8-5 6-5 1.8 0 3.3.5 4.4 1.6v3.4Z",
-		solid: circle(9, 7.75, 3.9),
-		lines: `${circle(18, 10.75, 2.6)}M18 13.35v6.4M18 17h2.4`,
+		body: "M2.5 19.75c.4-3.3 2.8-5 6-5 1.6 0 3 .4 4 1.3v3.7ZM16.2 13.1a3.25 3.25 0 1 1 3.4 0v1.9l1 1-1 1v1.7l-1.7 1.6-1.7-1.6Z",
+		solid: circle(8.5, 7.75, 3.9),
+		sign: circle(17.9, 10.2, 0.9),
 	},
 	"access-tokens": {
 		// Sześciokątny żeton z dziurką od klucza.
@@ -447,9 +446,10 @@ export const icons = {
 	},
 	bluetooth: { lines: "M7 7.5l10 9-5 4.5V3l5 4.5-10 9" },
 	camera: {
-		body: box(3, 7, 18, 13, 4.5),
-		lines: "M9.5 4h5",
-		sign: circle(12, 13.5, 2.9),
+		// Wizjer jest z boku, a pełny element to odblask w obiektywie.
+		body: "M3 11a4 4 0 0 1 3.2-3.92L6.9 5.3A2 2 0 0 1 8.75 4h2.5a2 2 0 0 1 1.85 1.3L13.8 7H17a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z",
+		cut: circle(11.5, 13.25, 3.5),
+		sign: circle(11.5, 13.25, 1.3) + circle(17.6, 10.3, 1),
 	},
 	"ai-model": {
 		// Procesor z iskrą.

@@ -942,9 +942,13 @@ export function ProgressExample() {
 export function ResultIconExample() {
 	return (
 		<div className="flex gap-6">
-			<ResultIcon name="success" className="size-12" />
-			<ResultIcon name="pending" className="size-12" />
-			<ResultIcon name="error" className="size-12" />
+			<ResultIcon
+				name="check-circle"
+				variant="success"
+				className="size-12"
+			/>
+			<ResultIcon name="clock" className="size-12" />
+			<ResultIcon name="x-circle" variant="error" className="size-12" />
 		</div>
 	);
 }
