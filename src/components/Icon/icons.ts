@@ -43,6 +43,7 @@ const octagon =
 export const icons = {
 	// Strzałki i znaki
 	"arrow-right": { lines: "M5 12h13.5M13 6.5l5.5 5.5-5.5 5.5" },
+	"arrow-up": { lines: "M12 20V4.5M4.75 11.75L12 4.5l7.25 7.25" },
 	"arrow-up-right": { lines: "M7.5 16.5l9-9M9 7.5h7.5V15" },
 	check: { lines: "M5 12.8l4.4 4.4L19 7.5" },
 	"chevron-down": { lines: "M6.5 9.25l5.5 5.5 5.5-5.5" },
