@@ -14,6 +14,14 @@
 	--color-background: #131211;
 	--color-surface: #1a1918;
 	--color-popover: #201f1e;
+	/* Okno z przyciskami: rama, karta z treścią i przyciski secondary na ramie. */
+	--color-frame: #0d0c0b;
+	--color-raised: #191817;
+	/* Pola i wiersze w oknie, mocniejsze niż na stronie. */
+	--color-raised-field: rgb(255 255 255 / 0.12);
+	--color-raised-tile: rgb(255 255 255 / 0.08);
+	--color-frame-button: #292827;
+	--color-frame-button-hover: #333130;
 	/* Tło kart. Nie mają ramki, a przezroczystość działa też w oknie. */
 	--color-tile: rgb(255 255 255 / 0.045);
 
@@ -227,6 +235,12 @@
 		--color-background: #ffffff;
 		--color-surface: #faf9f8;
 		--color-popover: #ffffff;
+		--color-frame: #e4e2de;
+		--color-raised: #ffffff;
+		--color-raised-field: rgb(28 25 23 / 0.08);
+		--color-raised-tile: rgb(28 25 23 / 0.06);
+		--color-frame-button: #faf9f8;
+		--color-frame-button-hover: #f0efed;
 		--color-tile: rgb(28 25 23 / 0.045);
 		--color-foreground: #1c1917;
 		--color-muted-foreground: #57534e;
@@ -255,6 +269,14 @@
 		--color-background: #131211;
 		--color-surface: #1a1918;
 		--color-popover: #201f1e;
+		/* Okno z przyciskami: rama, karta z treścią i przyciski secondary na ramie. */
+		--color-frame: #0d0c0b;
+		--color-raised: #191817;
+		/* Pola i wiersze w oknie, mocniejsze niż na stronie. */
+		--color-raised-field: rgb(255 255 255 / 0.12);
+		--color-raised-tile: rgb(255 255 255 / 0.08);
+		--color-frame-button: #292827;
+		--color-frame-button-hover: #333130;
 		--color-tile: rgb(255 255 255 / 0.045);
 		--color-foreground: #fafafa;
 		--color-muted-foreground: #a1a1a1;

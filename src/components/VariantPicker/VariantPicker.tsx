@@ -94,14 +94,14 @@ function VariantPickerView({
 								option.color && !cards
 									? "size-9 rounded-full shadow-[inset_0_0_0_1px_var(--color-border-control)] has-checked:outline-2 has-checked:outline-foreground/60 has-focus-visible:outline-3"
 									: [
-											"border border-border has-checked:border-border-control has-checked:bg-secondary not-has-disabled:not-has-checked:hover:border-border-control",
+											"text-muted-foreground not-has-disabled:not-has-checked:hover:text-foreground has-checked:text-foreground",
 											cards
-												? "flex items-start justify-between gap-4 rounded-panel bg-field p-4"
-												: "flex h-10 min-w-12 items-center justify-center gap-2 rounded-control px-4",
+												? "flex items-start justify-between gap-4 rounded-panel bg-field p-4 has-checked:bg-foreground/13 not-has-disabled:not-has-checked:hover:bg-foreground/10"
+												: "flex h-10 min-w-12 items-center justify-center gap-2 rounded-control bg-secondary px-4 has-checked:bg-foreground/22 not-has-disabled:not-has-checked:hover:bg-accent",
 										],
 								error &&
 									!option.color &&
-									"border-destructive-text not-has-disabled:not-has-checked:hover:border-destructive-text",
+									"shadow-[inset_0_0_0_1px_var(--color-destructive-text)]",
 								option.soldOut && [
 									"overflow-hidden text-muted-foreground",
 									option.color && "opacity-40",

@@ -55,6 +55,9 @@ export interface DialogProps {
  * Okno modalne. Renderuje się w `document.body`, blokuje przewijanie strony i trzyma fokus
  * wewnątrz okna (Tab zapętla). Escape zamyka, a po zamknięciu fokus wraca do elementu,
  * który okno otworzył.
+ *
+ * Z `DialogFooter` treść leży na jaśniejszej karcie, a przyciski na ramie pod nią. Długa
+ * treść się przewija, a przyciski cały czas widać.
  */
 export function Dialog({
 	open,
@@ -92,18 +95,20 @@ export function Dialog({
 					tabIndex={-1}
 					data-sketch={sketch}
 					className={cn(
-						"group/dialog relative z-10 flex w-full flex-col gap-6 rounded-panel border border-border-control bg-surface p-6 text-foreground outline-4 outline-foreground/5",
+						"group/dialog relative z-10 flex max-h-full w-full flex-col overflow-hidden rounded-panel border border-border-control bg-surface text-foreground outline-4 outline-foreground/5 has-data-dialog-footer:bg-frame has-data-dialog-footer:p-1.5",
 						"animate-dialog-in shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_32px_80px_-16px_var(--color-shadow)] motion-reduce:animate-none",
 						dialogSizes[size],
 					)}
 				>
-					{sketch && (
-						<Sketch
-							name={sketch}
-							className="mx-auto h-28 [@media(max-height:480px)]:hidden"
-						/>
-					)}
-					{children}
+					<div className="flex min-h-0 flex-col gap-6 overflow-x-hidden overflow-y-auto p-6 [--color-field:var(--color-raised-field)] [--color-tile:var(--color-raised-tile)] has-data-dialog-footer:rounded-[18px] has-data-dialog-footer:bg-raised has-data-dialog-footer:pb-0">
+						{sketch && (
+							<Sketch
+								name={sketch}
+								className="mx-auto h-28 shrink-0 [@media(max-height:480px)]:hidden"
+							/>
+						)}
+						{children}
+					</div>
 				</div>
 			</div>
 		</DialogContext.Provider>,
@@ -160,14 +165,19 @@ export function DialogDescription({
 	);
 }
 
+/** Przyciski na ramie okna: jeden jest na środku, a dwa i więcej po prawej. */
 export function DialogFooter({
 	className,
 	...props
 }: HTMLAttributes<HTMLDivElement>) {
 	return (
 		<div
+			data-dialog-footer=""
 			className={cn(
-				"flex items-center justify-end gap-2 sm:group-data-sketch/dialog:*:flex-1",
+				"sticky bottom-0 z-10 -mx-6 shrink-0 bg-frame px-3 pb-2 pt-3.5 [--color-accent:var(--color-frame-button-hover)] [--color-secondary:var(--color-frame-button)]",
+				// Dolne rogi karty. Cień zamalowuje to, co wystaje poza zaokrąglenie.
+				"before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-[18px] before:rounded-b-[18px] before:shadow-[0_6px_0_6px_var(--color-frame)]",
+				"flex items-center justify-end gap-2 *:only:mx-auto sm:group-data-sketch/dialog:*:flex-1",
 				className,
 			)}
 			{...props}
