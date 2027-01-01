@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { DocsHeading } from "../../components/DocsLayout";
 import { cn } from "../../lib/cn";
 import { SourceCode, ViewSwitch, type View } from "../SourceCode";
 import { DeviceSwitch } from "./DeviceSwitch";
@@ -28,7 +29,7 @@ export function Block({
 		<section aria-label={title}>
 			<div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
 				<div>
-					<h2 className="font-medium">{title}</h2>
+					<DocsHeading level={3}>{title}</DocsHeading>
 					<p className="mt-1 text-sm text-muted-foreground">
 						{description}
 					</p>

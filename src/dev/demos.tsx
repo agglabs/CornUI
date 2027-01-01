@@ -15,6 +15,7 @@ import { Input } from "../components/Input";
 import { Tabs } from "../components/Tabs";
 import { Combobox } from "../components/Combobox";
 import { Navbar } from "../components/Navbar";
+import { DocsHeading } from "../components/DocsLayout";
 import { AppShell } from "../components/AppShell";
 import {
 	Sidebar,
@@ -193,7 +194,7 @@ function ArrowRightIcon() {
 function ButtonIconMatrix() {
 	return (
 		<div className="mt-10 overflow-x-auto">
-			<h3 className="mb-2 text-base font-medium">Icons and loading</h3>
+			<DocsHeading level={3} className="mb-2">Icons and loading</DocsHeading>
 			<table className="w-full border-separate border-spacing-y-3 text-left text-sm">
 				<thead>
 					<tr className="text-muted-foreground">
@@ -316,9 +317,9 @@ function BadgeMatrix() {
 function BadgeSizeMatrix() {
 	return (
 		<div className="mt-10 overflow-x-auto">
-			<h3 className="mb-2 text-base font-medium">
+			<DocsHeading level={3} className="mb-2">
 				Sizes and icon position
-			</h3>
+			</DocsHeading>
 			<table className="w-full border-separate border-spacing-y-3 text-left text-sm">
 				<thead>
 					<tr className="text-muted-foreground">
@@ -365,7 +366,7 @@ function BadgeInteractive() {
 	const [lastAction, setLastAction] = useState<string | null>(null);
 	return (
 		<div className="mt-10">
-			<h3 className="mb-2 text-base font-medium">Clickable badges</h3>
+			<DocsHeading level={3} className="mb-2">Clickable badges</DocsHeading>
 			<div className="flex flex-wrap items-center gap-3">
 				<Badge
 					variant="ghost"
@@ -462,7 +463,7 @@ function ToastDemo() {
 	return (
 		<div className="space-y-8">
 			<div>
-				<h3 className="mb-4 text-base font-medium">Variants</h3>
+				<DocsHeading level={3} className="mb-4">Variants</DocsHeading>
 				<div className="flex flex-wrap gap-2">
 					<Button
 						variant="primary"
@@ -490,9 +491,9 @@ function ToastDemo() {
 				</div>
 			</div>
 			<div>
-				<h3 className="mb-4 text-base font-medium">
+				<DocsHeading level={3} className="mb-4">
 					With a state or an action
-				</h3>
+				</DocsHeading>
 				<div className="flex flex-wrap gap-2">
 					<Button
 						variant="secondary"
@@ -549,7 +550,7 @@ function TooltipDemo() {
 	return (
 		<div className="space-y-12 py-10">
 			<div>
-				<h3 className="mb-6 text-base font-medium">Positions</h3>
+				<DocsHeading level={3} className="mb-6">Positions</DocsHeading>
 				<div className="flex flex-wrap items-center gap-x-16 gap-y-20 pl-24">
 					{tooltipSides.map((side) => (
 						<Tooltip
@@ -563,9 +564,9 @@ function TooltipDemo() {
 				</div>
 			</div>
 			<div>
-				<h3 className="mb-6 text-base font-medium">
+				<DocsHeading level={3} className="mb-6">
 					On different elements
-				</h3>
+				</DocsHeading>
 				<div className="flex flex-wrap items-center gap-6">
 					<Tooltip content="Add a new item">
 						<Button variant="primary" size="icon" aria-label="Add">
@@ -604,7 +605,7 @@ function HintDemo() {
 	return (
 		<div className="space-y-12 py-10">
 			<div>
-				<h3 className="mb-6 text-base font-medium">Sizes</h3>
+				<DocsHeading level={3} className="mb-6">Sizes</DocsHeading>
 				<div className="flex flex-wrap items-center gap-10">
 					<Hint size="sm" content="Next to small text">
 						<span className="text-xs">Small</span>
@@ -618,9 +619,9 @@ function HintDemo() {
 				</div>
 			</div>
 			<div>
-				<h3 className="mb-6 text-base font-medium">
+				<DocsHeading level={3} className="mb-6">
 					With a description
-				</h3>
+				</DocsHeading>
 				<Hint
 					content="Only open ports can be reached"
 					description="All the others are closed to the internet."
@@ -629,9 +630,9 @@ function HintDemo() {
 				</Hint>
 			</div>
 			<div>
-				<h3 className="mb-6 text-base font-medium">
+				<DocsHeading level={3} className="mb-6">
 					Only the question mark
-				</h3>
+				</DocsHeading>
 				<div className="flex items-center gap-10">
 					{hintSizes.map((size) => (
 						<Hint
@@ -658,7 +659,7 @@ function SkeletonDemo() {
 			</div>
 
 			<div>
-				<h3 className="mb-4 text-base font-medium">Shapes</h3>
+				<DocsHeading level={3} className="mb-4">Shapes</DocsHeading>
 				<div className="grid max-w-xl gap-4">
 					<Skeleton shape="text" className="w-full" />
 					<Skeleton shape="text" className="w-3/4" />
@@ -672,9 +673,9 @@ function SkeletonDemo() {
 			</div>
 
 			<div>
-				<h3 className="mb-4 text-base font-medium">
+				<DocsHeading level={3} className="mb-4">
 					Example: card with content
-				</h3>
+				</DocsHeading>
 				<div
 					aria-busy={!loaded || undefined}
 					className="max-w-md rounded-panel border border-border p-4"
@@ -734,7 +735,7 @@ function ProgressDemo() {
 			</div>
 
 			<div>
-				<h3 className="mb-4 text-base font-medium">Variants</h3>
+				<DocsHeading level={3} className="mb-4">Variants</DocsHeading>
 				<div className="grid max-w-xl gap-4">
 					<Progress
 						aria-label="Progress: primary"
@@ -745,7 +746,7 @@ function ProgressDemo() {
 			</div>
 
 			<div>
-				<h3 className="mb-4 text-base font-medium">Sizes</h3>
+				<DocsHeading level={3} className="mb-4">Sizes</DocsHeading>
 				<div className="grid max-w-xl gap-4">
 					<Progress
 						aria-label="Progress: sm"
@@ -766,16 +767,16 @@ function ProgressDemo() {
 			</div>
 
 			<div>
-				<h3 className="mb-4 text-base font-medium">Bars</h3>
+				<DocsHeading level={3} className="mb-4">Bars</DocsHeading>
 				<div className="max-w-xl">
 					<Progress aria-label="Used space" value={value} bars={90} />
 				</div>
 			</div>
 
 			<div>
-				<h3 className="mb-4 text-base font-medium">
+				<DocsHeading level={3} className="mb-4">
 					Indeterminate mode
-				</h3>
+				</DocsHeading>
 				<div className="max-w-xl">
 					<Progress aria-label="Loading data" />
 				</div>
@@ -788,7 +789,7 @@ function SeparatorDemo() {
 	return (
 		<div className="max-w-xl space-y-10">
 			<div>
-				<h3 className="mb-4 text-base font-medium">Horizontal</h3>
+				<DocsHeading level={3} className="mb-4">Horizontal</DocsHeading>
 				<p className="text-sm text-muted-foreground">
 					Content above the line.
 				</p>
@@ -799,12 +800,12 @@ function SeparatorDemo() {
 			</div>
 
 			<div>
-				<h3 className="mb-4 text-base font-medium">With text</h3>
+				<DocsHeading level={3} className="mb-4">With text</DocsHeading>
 				<Separator>or</Separator>
 			</div>
 
 			<div>
-				<h3 className="mb-4 text-base font-medium">Vertical</h3>
+				<DocsHeading level={3} className="mb-4">Vertical</DocsHeading>
 				<div className="flex h-10 items-stretch gap-4 text-sm">
 					<span>Left</span>
 					<Separator orientation="vertical" />
@@ -813,9 +814,9 @@ function SeparatorDemo() {
 			</div>
 
 			<div>
-				<h3 className="mb-4 text-base font-medium">
+				<DocsHeading level={3} className="mb-4">
 					Semantic (for screen readers)
-				</h3>
+				</DocsHeading>
 				<p className="text-sm text-muted-foreground">
 					With <code>decorative=false</code> screen readers announce
 					the section boundary.
@@ -880,9 +881,9 @@ function DropdownDemo() {
 				/>
 			</div>
 			<div>
-				<h3 className="mb-4 text-base font-medium">
+				<DocsHeading level={3} className="mb-4">
 					Sizes and elevation
-				</h3>
+				</DocsHeading>
 				<div className="flex flex-wrap items-start gap-8">
 					{(["sm", "md", "lg"] as const).map((size) => (
 						<DropdownMenu
@@ -932,7 +933,7 @@ function AvatarDemo() {
 	return (
 		<div className="space-y-10">
 			<div>
-				<h3 className="mb-4 text-base font-medium">Sizes</h3>
+				<DocsHeading level={3} className="mb-4">Sizes</DocsHeading>
 				<div className="flex items-center gap-4">
 					<Avatar
 						name="Anna Kowalska"
@@ -963,9 +964,9 @@ function AvatarDemo() {
 			</div>
 
 			<div>
-				<h3 className="mb-4 text-base font-medium">
+				<DocsHeading level={3} className="mb-4">
 					With photo, without photo and with a broken URL
-				</h3>
+				</DocsHeading>
 				<div className="flex items-center gap-4">
 					<Avatar name="Jan Nowak" src={avatarPeople[1].src} />
 					<Avatar name="Maria Wiśniewska" />
@@ -974,9 +975,9 @@ function AvatarDemo() {
 			</div>
 
 			<div>
-				<h3 className="mb-4 text-base font-medium">
+				<DocsHeading level={3} className="mb-4">
 					Group (max 4, the rest in “+N”)
-				</h3>
+				</DocsHeading>
 				<AvatarGroup max={4} size="md">
 					{avatarPeople.map((person) => (
 						<Avatar
@@ -990,9 +991,9 @@ function AvatarDemo() {
 			</div>
 
 			<div>
-				<h3 className="mb-4 text-base font-medium">
+				<DocsHeading level={3} className="mb-4">
 					Groups in all sizes
-				</h3>
+				</DocsHeading>
 				<div className="flex flex-col items-start gap-4">
 					{(["xs", "sm", "md", "lg", "xl"] as const).map((size) => (
 						<AvatarGroup key={size} max={3} size={size}>
@@ -1010,9 +1011,9 @@ function AvatarDemo() {
 			</div>
 
 			<div>
-				<h3 className="mb-4 text-base font-medium">
+				<DocsHeading level={3} className="mb-4">
 					Small group (no counter)
-				</h3>
+				</DocsHeading>
 				<AvatarGroup max={4} size="sm">
 					{avatarPeople.slice(0, 3).map((person) => (
 						<Avatar
@@ -1125,7 +1126,7 @@ function DialogDemo() {
 	return (
 		<div className="space-y-8">
 			<div>
-				<h3 className="mb-4 text-base font-medium">Basic</h3>
+				<DocsHeading level={3} className="mb-4">Basic</DocsHeading>
 				<div className="flex flex-wrap items-center gap-3">
 					<Button
 						variant="destructive"
@@ -1146,7 +1147,7 @@ function DialogDemo() {
 			</div>
 
 			<div>
-				<h3 className="mb-4 text-base font-medium">Sizes</h3>
+				<DocsHeading level={3} className="mb-4">Sizes</DocsHeading>
 				<div className="flex flex-wrap items-center gap-3">
 					{sizes.map((size) => (
 						<Button
@@ -1161,7 +1162,7 @@ function DialogDemo() {
 			</div>
 
 			<div>
-				<h3 className="mb-4 text-base font-medium">Content</h3>
+				<DocsHeading level={3} className="mb-4">Content</DocsHeading>
 				<div className="flex flex-wrap items-center gap-3">
 					<Button
 						variant="secondary"
@@ -1518,7 +1519,7 @@ function SelectDemo() {
 	return (
 		<div className="space-y-8">
 			<div>
-				<h3 className="mb-4 text-base font-medium">Sizes</h3>
+				<DocsHeading level={3} className="mb-4">Sizes</DocsHeading>
 				<div className="flex flex-wrap items-center gap-4">
 					<Select
 						aria-label="Small"
@@ -1551,7 +1552,7 @@ function SelectDemo() {
 			</div>
 
 			<div>
-				<h3 className="mb-4 text-base font-medium">Group headings</h3>
+				<DocsHeading level={3} className="mb-4">Group headings</DocsHeading>
 				<Select
 					aria-label="Region"
 					placeholder="Choose a region"
@@ -1570,9 +1571,9 @@ function SelectDemo() {
 			</div>
 
 			<div>
-				<h3 className="mb-4 text-base font-medium">
+				<DocsHeading level={3} className="mb-4">
 					Loading and no options
-				</h3>
+				</DocsHeading>
 				<div className="flex flex-wrap items-center gap-4">
 					<Select
 						aria-label="Loading"
@@ -1590,9 +1591,9 @@ function SelectDemo() {
 			</div>
 
 			<div>
-				<h3 className="mb-4 text-base font-medium">
+				<DocsHeading level={3} className="mb-4">
 					Flags and descriptions
-				</h3>
+				</DocsHeading>
 				<div className="flex flex-wrap items-center gap-4">
 					<Select
 						aria-label="Language"
@@ -1607,7 +1608,7 @@ function SelectDemo() {
 			</div>
 
 			<div>
-				<h3 className="mb-4 text-base font-medium">Icons</h3>
+				<DocsHeading level={3} className="mb-4">Icons</DocsHeading>
 				<div className="flex flex-wrap items-center gap-4">
 					<Select
 						aria-label="Plan"
@@ -1639,9 +1640,9 @@ function SelectDemo() {
 			</div>
 
 			<div>
-				<h3 className="mb-4 text-base font-medium">
+				<DocsHeading level={3} className="mb-4">
 					Many options (scrolls, type a letter to jump)
-				</h3>
+				</DocsHeading>
 				<Select
 					aria-label="Translation language"
 					placeholder="Choose a language"
@@ -1655,9 +1656,9 @@ function SelectDemo() {
 			</div>
 
 			<div>
-				<h3 className="mb-4 text-base font-medium">
+				<DocsHeading level={3} className="mb-4">
 					Full width and disabled
-				</h3>
+				</DocsHeading>
 				<div className="grid max-w-md gap-4">
 					<Select
 						aria-label="Billing period"
@@ -1684,7 +1685,7 @@ function InputDemo() {
 	return (
 		<div className="space-y-8">
 			<div>
-				<h3 className="mb-4 text-base font-medium">Sizes</h3>
+				<DocsHeading level={3} className="mb-4">Sizes</DocsHeading>
 				<div className="grid items-center gap-4 md:grid-cols-3">
 					<Input aria-label="Small" size="sm" placeholder="Small" />
 					<Input aria-label="Medium" size="md" placeholder="Medium" />
@@ -1692,9 +1693,9 @@ function InputDemo() {
 				</div>
 			</div>
 			<div>
-				<h3 className="mb-4 text-base font-medium">
+				<DocsHeading level={3} className="mb-4">
 					Label, hint and error
-				</h3>
+				</DocsHeading>
 				<div className="grid items-start gap-6 md:grid-cols-2">
 					<Input
 						label="Mission name"
@@ -1713,9 +1714,9 @@ function InputDemo() {
 				</div>
 			</div>
 			<div>
-				<h3 className="mb-4 text-base font-medium">
+				<DocsHeading level={3} className="mb-4">
 					Icon, unit and disabled
-				</h3>
+				</DocsHeading>
 				<div className="grid gap-4 md:grid-cols-3">
 					<Input
 						aria-label="Search"
@@ -1781,7 +1782,7 @@ function CheckboxDemo() {
 	return (
 		<div className="space-y-8">
 			<div>
-				<h3 className="mb-4 text-base font-medium">Sizes</h3>
+				<DocsHeading level={3} className="mb-4">Sizes</DocsHeading>
 				<div className="flex flex-wrap items-center gap-8">
 					{choiceSizeList.map((size) => (
 						<Checkbox
@@ -1794,7 +1795,7 @@ function CheckboxDemo() {
 				</div>
 			</div>
 			<div>
-				<h3 className="mb-4 text-base font-medium">Select all</h3>
+				<DocsHeading level={3} className="mb-4">Select all</DocsHeading>
 				<div className="grid gap-3">
 					<Checkbox
 						label="All systems"
@@ -1821,9 +1822,9 @@ function CheckboxDemo() {
 				</div>
 			</div>
 			<div>
-				<h3 className="mb-4 text-base font-medium">
+				<DocsHeading level={3} className="mb-4">
 					Description, error and disabled
-				</h3>
+				</DocsHeading>
 				<div className="grid gap-5">
 					<Checkbox
 						label="Weekly report"
@@ -1938,7 +1939,7 @@ function SwitchDemo() {
 				<Switch label="Loading" loading defaultChecked />
 			</div>
 			<div>
-				<h3 className="mb-4 text-base font-medium">Settings list</h3>
+				<DocsHeading level={3} className="mb-4">Settings list</DocsHeading>
 				<Card className="max-w-lg gap-5 p-6">
 					<Switch
 						reverse
@@ -1955,7 +1956,7 @@ function SwitchDemo() {
 				</Card>
 			</div>
 			<div>
-				<h3 className="mb-4 text-base font-medium">Waits for an answer</h3>
+				<DocsHeading level={3} className="mb-4">Waits for an answer</DocsHeading>
 				<Card className="max-w-lg gap-5 p-6">
 					<SavingSwitch
 						label="Network drive"
@@ -2110,7 +2111,7 @@ function TabsDemo() {
 	return (
 		<div className="space-y-14">
 			<div>
-				<h3 className="mb-4 text-base font-medium">Underline</h3>
+				<DocsHeading level={3} className="mb-4">Underline</DocsHeading>
 				<Tabs
 					aria-label="Vehicles"
 					items={rockets.map((rocket) => ({
@@ -2141,9 +2142,9 @@ function TabsDemo() {
 				/>
 			</div>
 			<div>
-				<h3 className="mb-4 text-base font-medium">
+				<DocsHeading level={3} className="mb-4">
 					Pill, without content
-				</h3>
+				</DocsHeading>
 				<div className="flex flex-wrap items-center gap-4">
 					<Tabs
 						aria-label="Time range"
@@ -2163,9 +2164,9 @@ function TabsDemo() {
 				</div>
 			</div>
 			<div>
-				<h3 className="mb-4 text-base font-medium">
+				<DocsHeading level={3} className="mb-4">
 					More tabs than space
-				</h3>
+				</DocsHeading>
 				<div className="grid max-w-sm gap-6">
 					<Tabs
 						aria-label="Radio device"
@@ -2176,9 +2177,9 @@ function TabsDemo() {
 				</div>
 			</div>
 			<div>
-				<h3 className="mb-4 text-base font-medium">
+				<DocsHeading level={3} className="mb-4">
 					Icons, counter and kept text
-				</h3>
+				</DocsHeading>
 				<Tabs
 					aria-label="Project"
 					keepMounted
@@ -2221,9 +2222,9 @@ function TabsDemo() {
 				/>
 			</div>
 			<div>
-				<h3 className="mb-4 text-base font-medium">
+				<DocsHeading level={3} className="mb-4">
 					Sizes and full width
-				</h3>
+				</DocsHeading>
 				<div className="grid gap-4">
 					{choiceSizeList.map((size) => (
 						<Tabs
@@ -2259,11 +2260,11 @@ function PaginationDemo() {
 	return (
 		<div className="space-y-8">
 			<div>
-				<h3 className="mb-4 text-base font-medium">Many pages</h3>
+				<DocsHeading level={3} className="mb-4">Many pages</DocsHeading>
 				<Pagination page={page} pageCount={20} onPageChange={setPage} />
 			</div>
 			<div>
-				<h3 className="mb-4 text-base font-medium">Few pages</h3>
+				<DocsHeading level={3} className="mb-4">Few pages</DocsHeading>
 				<Pagination
 					aria-label="Few pages"
 					page={short}
@@ -2272,7 +2273,7 @@ function PaginationDemo() {
 				/>
 			</div>
 			<div>
-				<h3 className="mb-4 text-base font-medium">Sizes</h3>
+				<DocsHeading level={3} className="mb-4">Sizes</DocsHeading>
 				<div className="grid gap-4">
 					{choiceSizeList.map((size) => (
 						<Pagination
@@ -2443,9 +2444,9 @@ function TableDemo() {
 	return (
 		<div className="space-y-12">
 			<div>
-				<h3 className="mb-4 text-base font-medium">
+				<DocsHeading level={3} className="mb-4">
 					Sorting, selection, search and pages
-				</h3>
+				</DocsHeading>
 				<div className="mb-4 flex flex-wrap items-center justify-between gap-4">
 					<Input
 						aria-label="Search missions"
@@ -2476,7 +2477,7 @@ function TableDemo() {
 				/>
 			</div>
 			<div>
-				<h3 className="text-base font-medium">On a phone</h3>
+				<DocsHeading level={3}>On a phone</DocsHeading>
 				<p className="mb-4 mt-1 text-sm text-muted-foreground">
 					The same table with less space. Tap a row to see the rest.
 				</p>
@@ -2489,7 +2490,7 @@ function TableDemo() {
 				/>
 			</div>
 			<div>
-				<h3 className="mb-4 text-base font-medium">Simple, small</h3>
+				<DocsHeading level={3} className="mb-4">Simple, small</DocsHeading>
 				<Table
 					aria-label="Vehicles"
 					size="sm"
@@ -2561,9 +2562,9 @@ function KbdDemo() {
 				)}
 			</div>
 			<div>
-				<h3 className="mb-4 text-base font-medium">
+				<DocsHeading level={3} className="mb-4">
 					Input: the key puts the cursor in the field
-				</h3>
+				</DocsHeading>
 				<div className="grid gap-4 md:grid-cols-3">
 					<Input
 						aria-label="Search orders"
@@ -2579,9 +2580,9 @@ function KbdDemo() {
 				</div>
 			</div>
 			<div>
-				<h3 className="mb-4 text-base font-medium">
+				<DocsHeading level={3} className="mb-4">
 					Button: the key clicks it
-				</h3>
+				</DocsHeading>
 				<div className="flex flex-wrap items-center gap-3">
 					<Button keybind="n" onClick={() => toast("New order")}>
 						New order
@@ -3652,7 +3653,7 @@ function ButtonDemo() {
 			<ButtonMatrix />
 			<ButtonIconMatrix />
 			<div className="mt-10 max-w-sm">
-				<h3 className="mb-2 text-base font-medium">fullWidth</h3>
+				<DocsHeading level={3} className="mb-2">fullWidth</DocsHeading>
 				<Button fullWidth>Full width</Button>
 			</div>
 		</>
@@ -3693,7 +3694,7 @@ export const components: ComponentEntry[] = [
 		id: "button",
 		name: "Button",
 		description:
-			"Button with variants (primary, secondary, outline, ghost, destructive), sizes (sm, md, lg), disabled state, focus preview, icons (left, right, icon only), loading and fullWidth.",
+			"Runs an action, such as saving or deleting. It can show an icon, a spinner while it works, and a keyboard shortcut.",
 		render: () => <ButtonDemo />,
 	},
 	{
@@ -3707,14 +3708,14 @@ export const components: ComponentEntry[] = [
 		id: "badge",
 		name: "Badge",
 		description:
-			"Rounded label. The status icon is chosen by name: info, success, warning, error, loading. A Badge can be a button (onClick) or a link (href).",
+			"A small label for a state or a category. It can have a status icon, and work as a button or a link.",
 		render: () => <BadgeDemo />,
 	},
 	{
 		id: "alert",
 		name: "Alert",
 		description:
-			"Message styled like buttons: primary, secondary, destructive variants; status icons; loading with a spinner.",
+			"A message on the page, with a status icon and a button on the side.",
 		render: () => <AlertDemo />,
 	},
 	{

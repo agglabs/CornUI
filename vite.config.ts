@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import dts from "vite-plugin-dts";
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { props } from "./vite.props";
 import { sources } from "./vite.sources";
 
 const fromRoot = (path: string) => resolve(import.meta.dirname, path);
@@ -14,6 +15,7 @@ export default defineConfig({
 		tailwindcss(),
 		// Tylko podgląd: biblioteka nie zawiera kodu przykładów.
 		{ ...sources(), apply: "serve" },
+		{ ...props(), apply: "serve" },
 		dts({ include: ["src"], exclude: ["src/dev"], rollupTypes: false }),
 		{
 			// Arkusz dla aplikacji z Tailwindem: same tokeny i wskazanie, gdzie szukać klas.

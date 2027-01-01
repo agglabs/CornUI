@@ -250,12 +250,18 @@ export function DocsLayout({
 			contentRef.current?.querySelectorAll<HTMLElement>(
 				"h2[id], h3[id]",
 			) ?? [],
-			(heading): TocItem => ({
+		)
+			// Bez nagłówków z przykładu, który sam jest dokumentacją.
+			.filter(
+				(heading) =>
+					heading.closest("[data-docs]") ===
+					contentRef.current?.closest("[data-docs]"),
+			)
+			.map((heading): TocItem => ({
 				id: heading.id,
 				label: heading.textContent ?? "",
 				level: heading.tagName === "H3" ? 3 : 2,
-			}),
-		);
+			}));
 		setHeadings((before) =>
 			JSON.stringify(before) === JSON.stringify(found) ? before : found,
 		);
@@ -297,6 +303,7 @@ export function DocsLayout({
 
 	return (
 		<div
+			data-docs=""
 			className={cn("@container w-full text-foreground", className)}
 			style={{ ["--docs-top" as string]: top }}
 		>

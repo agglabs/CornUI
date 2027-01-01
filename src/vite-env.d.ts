@@ -10,3 +10,9 @@ declare module "virtual:sources" {
 	const sources: Record<string, Source>;
 	export default sources;
 }
+
+/** Właściwości komponentów, zob. vite.props.ts. */
+declare module "virtual:props" {
+	const props: import("./dev/propTypes").PropsByFolder;
+	export default props;
+}

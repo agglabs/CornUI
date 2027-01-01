@@ -6,7 +6,7 @@ import { Chart } from "../components/Chart";
 import { EmptyState } from "../components/EmptyState";
 import { FileUpload } from "../components/FileUpload";
 import { Reveal } from "../components/Reveal";
-import { ResultIcon } from "../components/ResultIcon";
+import { ResultIcon, type ResultIconProps } from "../components/ResultIcon";
 import { SketchFrame } from "../components/SketchFrame";
 import { Stat } from "../components/Stat";
 import { StateDot } from "../components/StateDot";
@@ -186,13 +186,36 @@ export function AnimatedNumberDemo() {
 	);
 }
 
+const resultNames: ResultIconProps["name"][] = [
+	"success",
+	"error",
+	"warning",
+	"info",
+	"question",
+	"pending",
+	"canceled",
+	"refunded",
+	"sent",
+	"locked",
+	"protected",
+];
+
 export function ResultIconDemo() {
 	const [round, setRound] = useState(0);
 	return (
 		<div className="grid gap-8">
-			<div key={round} className="flex gap-10">
-				<ResultIcon name="success" />
-				<ResultIcon name="error" />
+			<div
+				key={round}
+				className="grid grid-cols-[repeat(auto-fill,minmax(7rem,1fr))] gap-x-4 gap-y-8"
+			>
+				{resultNames.map((name) => (
+					<div key={name} className="grid justify-items-center gap-3">
+						<ResultIcon name={name} />
+						<span className="font-mono text-xs text-muted-foreground">
+							{name}
+						</span>
+					</div>
+				))}
 			</div>
 			<Button
 				variant="secondary"

@@ -1,4 +1,5 @@
 import { type ReactNode } from "react";
+import { DocsHeading } from "../components/DocsLayout";
 
 /** Jeden przykład z nagłówkiem na stronie komponentu. */
 export function Example({
@@ -10,7 +11,9 @@ export function Example({
 }) {
 	return (
 		<section>
-			<h2 className="mb-5 font-medium">{title}</h2>
+			<DocsHeading level={3} className="mb-5">
+				{title}
+			</DocsHeading>
 			{children}
 		</section>
 	);

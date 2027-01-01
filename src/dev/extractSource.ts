@@ -98,6 +98,10 @@ export function listSources(files: Record<string, string>): string[] {
 		.map(([, text]) => text)
 		.join("\n");
 	return [
+		// Krótkie przykłady z usage.tsx.
+		...[...code.matchAll(/^export function (\w+Example)\(/gm)].map(
+			([, name]) => name,
+		),
 		...[...code.matchAll(/\n\t\tid: "([^"]+)",\n\t\tname/g)]
 			.map(([, id]) => `#${id}`)
 			.filter((id) => pageDemo(files, id)),
