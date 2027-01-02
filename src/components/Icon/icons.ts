@@ -507,6 +507,11 @@ export const icons = {
 		body: circle(12, 12, 3.75),
 		lines: "M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1",
 	},
+	system: {
+		// Jasna i ciemna połowa, bo motyw wybiera system.
+		body: tile,
+		sign: "M18.83 5.17A3.3 3.3 0 0 1 19.8 7.5v9a3.3 3.3 0 0 1-3.3 3.3h-9a3.3 3.3 0 0 1-2.33-.97Z",
+	},
 	thermometer: {
 		body: "M9.25 13.6V5.75a2.75 2.75 0 0 1 5.5 0v7.85a4.25 4.25 0 1 1-5.5 0Z",
 		cut: "M12 9.5v7.35",

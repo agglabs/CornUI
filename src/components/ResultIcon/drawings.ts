@@ -160,6 +160,7 @@ const redrawn: Partial<Record<IconName, ResultDrawing>> = {
 	infrared: { lines: "", cut: icons.infrared.lines },
 	lightbulb: { lines: "", cut: icons.lightbulb.lines },
 	monitor: { cut: "M8.5 20h7" },
+	system: { cut: "M19.33 4.67L4.67 19.33" },
 	radio: { lines: "", cut: icons.radio.lines },
 	remote: { cut: circle(12, 8.25, 1.5) + icons.remote.cut },
 	rocket: { cut: circle(12, 9.75, 1.5) },

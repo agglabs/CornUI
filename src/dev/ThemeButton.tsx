@@ -7,7 +7,7 @@ import { useTheme, type ThemeChoice } from "../lib/useTheme";
 const themes: { value: ThemeChoice; label: string; icon: IconName }[] = [
 	{ value: "dark", label: "Dark", icon: "moon" },
 	{ value: "light", label: "Light", icon: "sun" },
-	{ value: "system", label: "System", icon: "monitor" },
+	{ value: "system", label: "System", icon: "system" },
 ];
 
 /** Każde kliknięcie włącza następny motyw. */
